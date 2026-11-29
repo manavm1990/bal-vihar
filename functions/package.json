@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@bv/typescript-config": "workspace:*",
-    "@sanity/blueprints": "^0.34.1",
+    "@sanity/blueprints": "^0.35.0",
     "typescript": "^7.0.2"
   }
 }

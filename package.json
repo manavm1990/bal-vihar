@@ -22,13 +22,13 @@
     "postinstall": "npx skills update -p -y || echo 'skills update skipped'"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
-    "baseline-browser-mapping": "^2.11.39",
+    "@biomejs/biome": "^2.6.9",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "baseline-browser-mapping": "^2.11.40",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.1",
-    "skills": "^1.9.0",
+    "lint-staged": "^17.6.3",
+    "skills": "^1.9.1",
     "turbo": "^2.11.13"
   },
   "lint-staged": {
