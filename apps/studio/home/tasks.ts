@@ -7,6 +7,7 @@ import { HelpCircleIcon } from "@sanity/icons/HelpCircle";
 import { ImageIcon } from "@sanity/icons/Image";
 import { ImagesIcon } from "@sanity/icons/Images";
 import { StarIcon } from "@sanity/icons/Star";
+import { ThLargeIcon } from "@sanity/icons/ThLarge";
 import { UploadIcon } from "@sanity/icons/Upload";
 import { UsersIcon } from "@sanity/icons/Users";
 import { WarningOutlineIcon } from "@sanity/icons/WarningOutline";
@@ -17,7 +18,7 @@ import { UPLOADS } from "../templates";
 export type TaskTarget =
   | { intent: "create"; params: { type: string } }
   | { intent: "edit"; params: { id: string; type: string; template?: string } }
-  | { pane: string };
+  | { pane: string; path?: string };
 
 export interface Task {
   description: string;
@@ -70,6 +71,13 @@ export const TASK_GROUPS = [
         description: "A short message at the top of every page, such as a closure.",
         icon: WarningOutlineIcon,
         target: { pane: "notice" },
+      },
+      {
+        section: "notice",
+        title: "Change the Find it fast cards",
+        description: "The shortcut cards under the headline on the home page.",
+        icon: ThLargeIcon,
+        target: { pane: "notice", path: "quickLinks" },
       },
       {
         section: "banners",

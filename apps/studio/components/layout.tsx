@@ -24,7 +24,7 @@ export default function Layout(props: LayoutProps) {
   return (
     <>
       <FontFaces />
-      <LargeDescriptions />
+      <LargeStudioText />
       {!viewAs ? (
         studio
       ) : (
@@ -71,9 +71,20 @@ const FontFaces = createGlobalStyle`
   }
 `;
 
-const LargeDescriptions = createGlobalStyle`
+const LargeStudioText = createGlobalStyle`
   div[data-ui="Text"][id^="desc_"] {
     font-size: 1.0625rem;
     line-height: 1.5;
+  }
+
+  button[data-testid="action-publish"] {
+    min-height: 3.5rem;
+    min-width: 12rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  button[data-testid="action-publish"] * {
+    font-size: inherit;
   }
 `;

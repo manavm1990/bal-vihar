@@ -118,7 +118,7 @@ const SECTIONS = [
     create: (S) =>
       createSingletonItem({
         S,
-        title: "Header notice",
+        title: "Home page",
         type: "homePage",
         icon: WarningOutlineIcon,
       }),
