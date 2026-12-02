@@ -6,6 +6,7 @@ import { type InputProps, isObjectInputProps } from "sanity";
 import { type RouterState, useRouter, useRouterState } from "sanity/router";
 import { usePaneRouter } from "sanity/structure";
 import MemberInput from "./member-input";
+import PublishBanner from "./publish-banner";
 
 const MEMBER_TYPE = "studioMember";
 
@@ -22,6 +23,7 @@ export default function FormInput(props: InputProps) {
   ) : (
     <>
       <DocumentNav />
+      <PublishBanner type={props.schemaType.name} />
       {props.renderDefault(props)}
     </>
   );
