@@ -83,8 +83,8 @@ export const NAVIGATION: readonly NavigationItem[] = [
     link: "/questions",
     align: "right",
     items: [
-      { name: "Contact Us", link: "/questions#contact" },
       { name: "Questions & FAQs", link: "/questions" },
+      { name: "Contact Us", link: "/questions#contact" },
     ],
   },
 ];
