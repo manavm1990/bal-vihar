@@ -24,6 +24,7 @@ export default function Layout(props: LayoutProps) {
   return (
     <>
       <FontFaces />
+      <LargeDescriptions />
       {!viewAs ? (
         studio
       ) : (
@@ -67,5 +68,12 @@ const FontFaces = createGlobalStyle`
     font-weight: 400 800;
     font-display: swap;
     src: url("/static/fonts/baloo-2-latin.woff2") format("woff2");
+  }
+`;
+
+const LargeDescriptions = createGlobalStyle`
+  div[data-ui="Text"][id^="desc_"] {
+    font-size: 1.0625rem;
+    line-height: 1.5;
   }
 `;
