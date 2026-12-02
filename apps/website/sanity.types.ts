@@ -613,6 +613,7 @@ export type Faqs = {
   }>;
   contactReasons?: Array<{
     label: string;
+    email?: string;
     _type: "contactReason";
     _key: string;
   }>;
