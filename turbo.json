@@ -13,7 +13,8 @@
       "persistent": true
     },
     "lint": {
-      "dependsOn": ["transit"]
+      "dependsOn": ["transit"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/biome.jsonc", "$TURBO_ROOT$/base.jsonc"]
     },
     "lint:fix": {
       "dependsOn": ["transit"],
