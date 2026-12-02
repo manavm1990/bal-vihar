@@ -1,5 +1,5 @@
 import { type StegaBranded, stegaClean } from "@sanity/client/stega";
-import type { HOME_PAGE_QUERY_RESULT } from "sanity.types";
+import type { HOME_PAGE_QUERY_RESULT, QUICK_LINKS_QUERY_RESULT } from "sanity.types";
 
 export type HomeNotice = NonNullable<ReturnType<typeof mapHomePage>>;
 type SafeHref = `/${string}` | `http://${string}` | `https://${string}` | `mailto:${string}`;
@@ -16,6 +16,17 @@ export function mapHomePage(home: StegaBranded<HOME_PAGE_QUERY_RESULT> | undefin
     noticeUpdatedAt: stegaClean(home._updatedAt),
     noticeUntil: home.noticeUntil ? stegaClean(home.noticeUntil) : null,
   } as const;
+}
+
+export function mapQuickLinks(quickLinks: StegaBranded<QUICK_LINKS_QUERY_RESULT> | undefined) {
+  return (quickLinks?.cards ?? []).flatMap((link) => {
+    const href = parseSafeHref(link.href);
+    const title = link.title?.trim();
+
+    return !href || !title
+      ? []
+      : [{ _key: stegaClean(link._key), href, text: link.text?.trim() ?? null, title }];
+  });
 }
 
 const isSafeHref = (href: string): href is SafeHref => {

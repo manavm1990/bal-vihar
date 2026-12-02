@@ -11,8 +11,9 @@ import {
   getUpcomingCalendarEvents,
   mapCalendarEvents,
 } from "@lib/sanity/map-calendar-events";
+import { mapQuickLinks } from "@lib/sanity/map-home-page";
 import { type GalleryPhoto, mapPhotoGallery } from "@lib/sanity/map-photo-gallery";
-import { CALENDAR_EVENTS_QUERY, PHOTO_GALLERY_QUERY } from "@lib/sanity/queries";
+import { CALENDAR_EVENTS_QUERY, PHOTO_GALLERY_QUERY, QUICK_LINKS_QUERY } from "@lib/sanity/queries";
 import Link from "next/link";
 
 const AUDIENCE_LINKS = [
@@ -65,33 +66,6 @@ const PILLARS = [
     body: "Service projects and outreach teach children to care for others, serve the wider community, and live out shared values.",
   },
 ] as const;
-const QUICK_LINKS = [
-  {
-    title: "Class schedule & rooms",
-    href: "/education/class-schedule",
-    text: "Sunday times and which room each class is in.",
-  },
-  {
-    title: "Class webpages",
-    href: "/education/class-webpages",
-    text: "What your child's class covered, plus homework and links.",
-  },
-  {
-    title: "Calendar",
-    href: "/calendar",
-    text: "Class Sundays, celebrations and special events.",
-  },
-  {
-    title: "Policies & procedures",
-    href: "/about-us/policies-procedures",
-    text: "How the school runs, step by step.",
-  },
-  {
-    title: "Contact & FAQs",
-    href: "/questions",
-    text: "Quick answers, or send us a question.",
-  },
-] as const;
 const STATS = [
   { value: "1992", label: "Serving Metro St. Louis since" },
   { value: "350+", label: "Students" },
@@ -102,9 +76,10 @@ const WHO_WE_ARE =
   "Center for Indian Cultural Education – Bal Vihar of St. Louis is a non-profit organization that has served the Metro St. Louis Indian community since 1992. Our primary focus is Indian cultural education for students ages 5–18, and its application and integration with the global, multicultural society. Students also learn discipline, tolerance and devotion in their daily routine.";
 
 export default async function HomePage() {
-  const [calendar, gallery, now] = await Promise.all([
+  const [calendar, gallery, quickLinks, now] = await Promise.all([
     fetchSanityOrNull(CALENDAR_EVENTS_QUERY, "the calendar"),
     fetchSanityOrNull(PHOTO_GALLERY_QUERY, "the photo gallery"),
+    fetchSanityOrNull(QUICK_LINKS_QUERY, "the Find it fast cards"),
     getCachedNow(),
   ]);
 
@@ -117,7 +92,7 @@ export default async function HomePage() {
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
       <Intro />
-      <QuickLinks />
+      <QuickLinks links={mapQuickLinks(quickLinks?.data)} />
       <PhotoBanner photo={banner} />
       <aside className="lg:col-start-2 lg:row-span-5 lg:row-start-1">
         <UpcomingEvents events={events} />
@@ -282,19 +257,23 @@ function PhotoStrip({ photos }: PhotoStripProps) {
   );
 }
 
-function QuickLinks() {
-  return (
+interface QuickLinksProps {
+  links: ReturnType<typeof mapQuickLinks>;
+}
+
+function QuickLinks({ links }: QuickLinksProps) {
+  return links.length === 0 ? null : (
     <section className="space-y-4 lg:col-start-1">
       <H2 variant="plain">Find it fast</H2>
       <ul className="grid gap-3 sm:grid-cols-2">
-        {QUICK_LINKS.map((link) => (
-          <li key={link.href}>
+        {links.map((link) => (
+          <li key={link._key}>
             <Link
               href={link.href}
               className="bg-background hover:bg-primary-50 focus-visible:ring-ring block h-full min-h-14 rounded-lg border p-4 shadow-sm hover:no-underline focus-visible:ring-2 focus-visible:outline-none"
             >
               <span className="text-secondary block text-lg font-semibold">{link.title}</span>
-              <MutedP className="text-sm">{link.text}</MutedP>
+              {link.text ? <MutedP className="text-sm">{link.text}</MutedP> : null}
             </Link>
           </li>
         ))}

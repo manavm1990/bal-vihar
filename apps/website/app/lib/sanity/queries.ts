@@ -64,6 +64,10 @@ export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{
   noticeUntil
 }`);
 
+export const QUICK_LINKS_QUERY = defineQuery(`*[_id == "quickLinks"][0]{
+  cards[]{ _key, title, href, text }
+}`);
+
 export const IMPACT_AWARD_QUERY = defineQuery(`*[_id == "impactAward"][0]{
   _id,
   awardYear,
