@@ -12,6 +12,7 @@ import { ImageIcon } from "@sanity/icons/Image";
 import { ImagesIcon } from "@sanity/icons/Images";
 import { LockIcon } from "@sanity/icons/Lock";
 import { StarIcon } from "@sanity/icons/Star";
+import { ThLargeIcon } from "@sanity/icons/ThLarge";
 import { UploadIcon } from "@sanity/icons/Upload";
 import { UsersIcon } from "@sanity/icons/Users";
 import { WarningOutlineIcon } from "@sanity/icons/WarningOutline";
@@ -118,9 +119,20 @@ const SECTIONS = [
     create: (S) =>
       createSingletonItem({
         S,
-        title: "Home page",
+        title: "Header notice",
         type: "homePage",
         icon: WarningOutlineIcon,
+      }),
+  },
+  {
+    id: "quickLinks",
+    group: "Now and then",
+    create: (S) =>
+      createSingletonItem({
+        S,
+        title: "Find it fast cards",
+        type: "quickLinks",
+        icon: ThLargeIcon,
       }),
   },
   {

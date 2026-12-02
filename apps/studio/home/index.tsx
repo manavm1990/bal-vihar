@@ -99,15 +99,13 @@ function IntentTaskLink({
 
 function PaneTaskLink({
   pane,
-  path,
   children,
 }: {
   pane: string;
-  path?: string;
   children: (link: LinkProps) => ReactNode;
 }) {
   const { basePath } = useWorkspace();
-  const href = `${basePath.replace(/\/$/, "")}/structure/${pane}${path ? `?path=${path}` : ""}`;
+  const href = `${basePath.replace(/\/$/, "")}/structure/${pane}`;
   const { onClick } = useLink({ href });
 
   return children({ href, onClick });
@@ -148,9 +146,7 @@ function TaskLink({
   children: (link: LinkProps) => ReactNode;
 }) {
   return "pane" in target ? (
-    <PaneTaskLink pane={target.pane} path={target.path}>
-      {children}
-    </PaneTaskLink>
+    <PaneTaskLink pane={target.pane}>{children}</PaneTaskLink>
   ) : (
     <IntentTaskLink target={target}>{children}</IntentTaskLink>
   );

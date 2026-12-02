@@ -39,6 +39,12 @@ export const resolve = {
         locations: [{ title: "Questions & Contact", href: "/questions" }],
       }),
     }),
+    quickLinks: defineLocations({
+      select: { title: "title" },
+      resolve: () => ({
+        locations: [{ title: "Home page", href: "/" }],
+      }),
+    }),
     homePage: defineLocations({
       select: { title: "title" },
       resolve: () => ({

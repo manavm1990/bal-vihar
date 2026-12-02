@@ -18,7 +18,7 @@ import { UPLOADS } from "../templates";
 export type TaskTarget =
   | { intent: "create"; params: { type: string } }
   | { intent: "edit"; params: { id: string; type: string; template?: string } }
-  | { pane: string; path?: string };
+  | { pane: string };
 
 export interface Task {
   description: string;
@@ -73,11 +73,11 @@ export const TASK_GROUPS = [
         target: { pane: "notice" },
       },
       {
-        section: "notice",
+        section: "quickLinks",
         title: "Change the Find it fast cards",
         description: "The shortcut cards under the headline on the home page.",
         icon: ThLargeIcon,
-        target: { pane: "notice", path: "quickLinks" },
+        target: { pane: "quickLinks" },
       },
       {
         section: "banners",

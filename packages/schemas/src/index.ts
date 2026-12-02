@@ -8,6 +8,7 @@ import { photoAlbum } from "./documents/photo-album";
 import { PHOTO_PAGE_OPTIONS, photoGallery } from "./documents/photo-gallery";
 import { policies } from "./documents/policies";
 import { presidentsMessage } from "./documents/presidents-message";
+import { quickLinks } from "./documents/quick-links";
 import { spreadsheetImport } from "./documents/spreadsheet-import";
 import { studioAccess, studioMember } from "./documents/studio-access";
 import { teachingFaculty } from "./documents/teaching-faculty";
@@ -33,6 +34,7 @@ export const SINGLETON_IDS = {
   photoGallery: "photoGallery",
   policies: "policies",
   presidentsMessage: "presidentsMessage",
+  quickLinks: "quickLinks",
   studioAccess: "studioAccess",
   teachingFaculty: "teachingFaculty",
   volunteerRoster: "volunteerRoster",
@@ -59,6 +61,7 @@ export const schemaTypes = [
   photoGallery,
   policies,
   presidentsMessage,
+  quickLinks,
   spreadsheetImport,
   studioAccess,
   studioMember,
@@ -93,6 +96,7 @@ export {
   photoGallery,
   policies,
   presidentsMessage,
+  quickLinks,
   RESERVED_SLUGS,
   STUDIO_ROLES,
   type StudioRole,

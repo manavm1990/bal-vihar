@@ -180,6 +180,22 @@ export type SpreadsheetImport = {
   processedFile?: string;
 };
 
+export type QuickLinks = {
+  _id: string;
+  _type: "quickLinks";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title: string;
+  cards?: Array<{
+    title: string;
+    href: string;
+    text?: string;
+    _type: "quickLink";
+    _key: string;
+  }>;
+};
+
 export type PresidentsMessage = {
   _id: string;
   _type: "presidentsMessage";
@@ -765,6 +781,7 @@ export type AllSanitySchemaTypes =
   | StudioAccess
   | SanityFileAssetReference
   | SpreadsheetImport
+  | QuickLinks
   | PresidentsMessage
   | Policies
   | Slug
@@ -925,6 +942,23 @@ export type HOME_PAGE_QUERY_RESULT =
       noticeHref: string | null;
       noticeLabel: string | null;
       noticeUntil: string | null;
+    }
+  | null;
+
+// Source: ../website/app/lib/sanity/queries.ts
+// Variable: QUICK_LINKS_QUERY
+// Query: *[_id == "quickLinks"][0]{  cards[]{ _key, title, href, text }}
+export type QUICK_LINKS_QUERY_RESULT =
+  | {
+      cards: null;
+    }
+  | {
+      cards: Array<{
+        _key: string;
+        title: string;
+        href: string;
+        text: string | null;
+      }> | null;
     }
   | null;
 
@@ -1597,6 +1631,7 @@ declare global {
     '*[_type == "classPage"] | order(sortOrder asc){\n  _id,\n  title,\n  "slug": slug.current,\n  group,\n  teachers,\n  "hasContent": count(sessions) > 0 || count(links) > 0 || defined(pinnedNote)\n}': CLASS_PAGES_QUERY_RESULT;
     '*[_id == "faqs"][0]{\n  _id,\n  items[]{\n    _key,\n    question,\n    answer\n  }\n}': FAQS_QUERY_RESULT;
     '*[_id == "homePage"][0]{\n  _id,\n  _updatedAt,\n  title,\n  noticeText,\n  noticeHref,\n  noticeLabel,\n  noticeUntil\n}': HOME_PAGE_QUERY_RESULT;
+    '*[_id == "quickLinks"][0]{\n  cards[]{ _key, title, href, text }\n}': QUICK_LINKS_QUERY_RESULT;
     '*[_id == "impactAward"][0]{\n  _id,\n  awardYear,\n  dates{ trackingStart, trackingEnd, intent, touchpointOne, touchpointTwo, apply, awards },\n  coordinator{ name, role, email, phone },\n  tiers{\n    bronze{ teens, youngAdults },\n    silver{ teens, youngAdults },\n    gold{ teens, youngAdults }\n  },\n  teachingHours[]{\n    _key,\n    activity,\n    classesY4,\n    classesY5,\n    prepHours,\n    presentingHours,\n    attendedHours\n  },\n  communityIntro,\n  communityProjects[]{ _key, project, participating, onTheTeam, leading },\n  downloads[]{ _key, label, description, url }\n}': IMPACT_AWARD_QUERY_RESULT;
     '*[_type == "page" && slug.current == $slug][0]{\n  _id,\n  title,\n  "slug": slug.current,\n  description,\n  "endsOn": coalesce(showUntil, event->date),\n  "event": event->{ _id, title, date, time, location },\n  body[]{\n    ...,\n    _type == "mediaImage" => { ..., asset->{ _id, url, metadata { lqip, dimensions { width, height } } } }\n  }\n}': PAGE_QUERY_RESULT;
     '*[_type == "page" && defined(slug.current)] | order(title asc){\n  _id,\n  title,\n  "slug": slug.current,\n  menu,\n  menuLabel,\n  "endsOn": coalesce(showUntil, event->date)\n}': PAGES_QUERY_RESULT;

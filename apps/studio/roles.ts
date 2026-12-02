@@ -14,7 +14,7 @@ type User = { id: string; roles: { name: string }[] } | null | undefined;
 
 export const ROLES = {
   bVision: ["impactAward"],
-  communications: ["calendar", "faqs", "notice", "pages"],
+  communications: ["calendar", "faqs", "notice", "pages", "quickLinks"],
   education: ["adminTeam", "classes", "faculty"],
   photos: ["banners", "photos"],
   president: ["presidentsMessage"],
@@ -50,6 +50,7 @@ export const SECTION_IDS = [
   "photos",
   "policies",
   "presidentsMessage",
+  "quickLinks",
 ] as const;
 
 export const SECTION_TYPES = {
@@ -66,6 +67,7 @@ export const SECTION_TYPES = {
   photos: ["photoAlbum"],
   policies: ["policies"],
   presidentsMessage: ["presidentsMessage"],
+  quickLinks: ["quickLinks"],
 } as const satisfies Record<SectionId, readonly string[]>;
 
 export const UNPUBLISHED_FILTER = '_originalId in path("drafts.**") && _type in $types';
