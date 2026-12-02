@@ -26,7 +26,6 @@ export const NAVIGATION: readonly NavigationItem[] = [
       { name: "Administrative Team", link: "/about-us/administrative-team", group: "Who we are" },
       { name: "Community Outreach", link: "/about-us/community-outreach", group: "Community" },
       { name: "Photos", link: "/photos", group: "Community" },
-      { name: "Donate", link: "/donate", group: "Community" },
     ],
   },
   {
