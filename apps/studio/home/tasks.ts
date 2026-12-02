@@ -1,4 +1,3 @@
-import { SINGLETON_IDS } from "@bv/schemas";
 import { BookIcon } from "@sanity/icons/Book";
 import { CalendarIcon } from "@sanity/icons/Calendar";
 import { DocumentIcon } from "@sanity/icons/Document";
@@ -70,17 +69,14 @@ export const TASK_GROUPS = [
         title: "Post a header notice",
         description: "A short message at the top of every page, such as a closure.",
         icon: WarningOutlineIcon,
-        target: { intent: "edit", params: { id: SINGLETON_IDS.homePage, type: "homePage" } },
+        target: { pane: "notice" },
       },
       {
         section: "banners",
         title: "Change banner photos",
         description: "The home page photo strip and the photos at the top of pages.",
         icon: ImageIcon,
-        target: {
-          intent: "edit",
-          params: { id: SINGLETON_IDS.photoGallery, type: "photoGallery" },
-        },
+        target: { pane: "banners" },
       },
     ],
   },
@@ -106,10 +102,7 @@ export const TASK_GROUPS = [
         title: "Teaching Faculty",
         description: "Who teaches each group, bhajan and yoga.",
         icon: UsersIcon,
-        target: {
-          intent: "edit",
-          params: { id: SINGLETON_IDS.teachingFaculty, type: "teachingFaculty" },
-        },
+        target: { pane: "faculty" },
       },
       {
         section: "eventVolunteers",
@@ -123,41 +116,35 @@ export const TASK_GROUPS = [
         title: "Administrative Team",
         description: "The teams that run Bal Vihar and who is on them.",
         icon: UsersIcon,
-        target: {
-          intent: "edit",
-          params: { id: SINGLETON_IDS.volunteersList, type: "volunteersList" },
-        },
+        target: { pane: "adminTeam" },
       },
       {
         section: "impactAward",
         title: "Impact Award",
         description: "This year's dates, hours and coordinator.",
         icon: StarIcon,
-        target: { intent: "edit", params: { id: SINGLETON_IDS.impactAward, type: "impactAward" } },
+        target: { pane: "impactAward" },
       },
       {
         section: "policies",
         title: "Policies & Procedures",
         description: "Review dates, fees and numbers for the new year.",
         icon: DocumentTextIcon,
-        target: { intent: "edit", params: { id: SINGLETON_IDS.policies, type: "policies" } },
+        target: { pane: "policies" },
       },
       {
         section: "presidentsMessage",
         title: "President's Message",
         description: "The president's letter to families.",
         icon: EnvelopeIcon,
-        target: {
-          intent: "edit",
-          params: { id: SINGLETON_IDS.presidentsMessage, type: "presidentsMessage" },
-        },
+        target: { pane: "presidentsMessage" },
       },
       {
         section: "faqs",
         title: "Questions & Answers",
         description: "The questions parents ask most.",
         icon: HelpCircleIcon,
-        target: { intent: "edit", params: { id: SINGLETON_IDS.faqs, type: "faqs" } },
+        target: { pane: "faqs" },
       },
     ],
   },
