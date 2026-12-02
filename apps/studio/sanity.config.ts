@@ -11,6 +11,7 @@ import UndoUploadAction from "./actions/undo-upload";
 import FormInput from "./components/form-input";
 import Layout from "./components/layout";
 import Logo from "./components/logo";
+import Navbar from "./components/navbar";
 import ToolMenu from "./components/tool-menu";
 import Home from "./home";
 import { resolve } from "./presentation";
@@ -37,7 +38,7 @@ export default defineConfig({
   title: "Bal Vihar CMS",
   icon: Logo,
   theme,
-  studio: { components: { layout: Layout, toolMenu: ToolMenu } },
+  studio: { components: { layout: Layout, navbar: Navbar, toolMenu: ToolMenu } },
   tools: (prev) => [{ name: "home", title: "Home", icon: HomeIcon, component: Home }, ...prev],
   projectId: "x5wq3sbt",
   dataset: "production",
