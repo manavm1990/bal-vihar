@@ -18,6 +18,13 @@ export const homePage = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: "bannerImage",
+      title: "Home page picture (optional)",
+      type: "mediaImage",
+      description:
+        "Leave empty and the home page shows a different Banner photo each visit. Upload a picture here to show that one picture instead. Clear it to go back to a different photo each visit.",
+    }),
+    defineField({
       name: "noticeText",
       title: "Short notice blurb",
       type: "string",

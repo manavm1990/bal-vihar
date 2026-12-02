@@ -486,22 +486,6 @@ export type Page = {
   >;
 };
 
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x: number;
-  y: number;
-  height: number;
-  width: number;
-};
-
 export type ImpactAward = {
   _id: string;
   _type: "impactAward";
@@ -574,10 +558,27 @@ export type HomePage = {
   _updatedAt: string;
   _rev: string;
   title: string;
+  bannerImage?: MediaImage;
   noticeText?: string;
   noticeHref?: string;
   noticeLabel?: string;
   noticeUntil?: string;
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x: number;
+  y: number;
+  height: number;
+  width: number;
 };
 
 export type Faqs = {
@@ -795,10 +796,10 @@ export type AllSanitySchemaTypes =
   | PageAccordion
   | CalendarEventReference
   | Page
-  | SanityImageCrop
-  | SanityImageHotspot
   | ImpactAward
   | HomePage
+  | SanityImageCrop
+  | SanityImageHotspot
   | Faqs
   | ClassPage
   | ClassLink
@@ -905,7 +906,7 @@ export type FAQS_QUERY_RESULT =
 
 // Source: ../website/app/lib/sanity/queries.ts
 // Variable: HOME_PAGE_QUERY
-// Query: *[_id == "homePage"][0]{  _id,  _updatedAt,  title,  noticeText,  noticeHref,  noticeLabel,  noticeUntil}
+// Query: *[_id == "homePage"][0]{  _id,  _updatedAt,  title,  noticeText,  noticeHref,  noticeLabel,  noticeUntil,  bannerImage{ asset->{    _id,    url,    metadata {      lqip,      dimensions { width, height }    }  },  alt,  caption,  hotspot,  crop }}
 export type HOME_PAGE_QUERY_RESULT =
   | {
       _id: "homePage";
@@ -915,6 +916,7 @@ export type HOME_PAGE_QUERY_RESULT =
       noticeHref: null;
       noticeLabel: null;
       noticeUntil: null;
+      bannerImage: null;
     }
   | {
       _id: "homePage";
@@ -924,6 +926,7 @@ export type HOME_PAGE_QUERY_RESULT =
       noticeHref: null;
       noticeLabel: null;
       noticeUntil: null;
+      bannerImage: null;
     }
   | {
       _id: "homePage";
@@ -933,6 +936,7 @@ export type HOME_PAGE_QUERY_RESULT =
       noticeHref: null;
       noticeLabel: null;
       noticeUntil: null;
+      bannerImage: null;
     }
   | {
       _id: "homePage";
@@ -942,6 +946,23 @@ export type HOME_PAGE_QUERY_RESULT =
       noticeHref: string | null;
       noticeLabel: string | null;
       noticeUntil: string | null;
+      bannerImage: {
+        asset: {
+          _id: string;
+          url: string;
+          metadata: {
+            lqip: string | null;
+            dimensions: {
+              width: number;
+              height: number;
+            } | null;
+          } | null;
+        } | null;
+        alt: string;
+        caption: string | null;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+      } | null;
     }
   | null;
 
@@ -1630,7 +1651,7 @@ declare global {
     '*[_type == "classPage" && slug.current == $slug][0]{\n  _id,\n  title,\n  "slug": slug.current,\n  teachers,\n  pinnedNote,\n  links[]{\n    _key,\n    label,\n    url\n  },\n  "sessions": sessions[] | order(date desc){\n    _key,\n    date,\n    covered,\n    homework,\n    links[]{\n      _key,\n      label,\n      url\n    }\n  }\n}': CLASS_PAGE_QUERY_RESULT;
     '*[_type == "classPage"] | order(sortOrder asc){\n  _id,\n  title,\n  "slug": slug.current,\n  group,\n  teachers,\n  "hasContent": count(sessions) > 0 || count(links) > 0 || defined(pinnedNote)\n}': CLASS_PAGES_QUERY_RESULT;
     '*[_id == "faqs"][0]{\n  _id,\n  items[]{\n    _key,\n    question,\n    answer\n  }\n}': FAQS_QUERY_RESULT;
-    '*[_id == "homePage"][0]{\n  _id,\n  _updatedAt,\n  title,\n  noticeText,\n  noticeHref,\n  noticeLabel,\n  noticeUntil\n}': HOME_PAGE_QUERY_RESULT;
+    '*[_id == "homePage"][0]{\n  _id,\n  _updatedAt,\n  title,\n  noticeText,\n  noticeHref,\n  noticeLabel,\n  noticeUntil,\n  bannerImage{ asset->{\n    _id,\n    url,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  alt,\n  caption,\n  hotspot,\n  crop }\n}': HOME_PAGE_QUERY_RESULT;
     '*[_id == "quickLinks"][0]{\n  cards[]{ _key, title, href, text }\n}': QUICK_LINKS_QUERY_RESULT;
     '*[_id == "impactAward"][0]{\n  _id,\n  awardYear,\n  dates{ trackingStart, trackingEnd, intent, touchpointOne, touchpointTwo, apply, awards },\n  coordinator{ name, role, email, phone },\n  tiers{\n    bronze{ teens, youngAdults },\n    silver{ teens, youngAdults },\n    gold{ teens, youngAdults }\n  },\n  teachingHours[]{\n    _key,\n    activity,\n    classesY4,\n    classesY5,\n    prepHours,\n    presentingHours,\n    attendedHours\n  },\n  communityIntro,\n  communityProjects[]{ _key, project, participating, onTheTeam, leading },\n  downloads[]{ _key, label, description, url }\n}': IMPACT_AWARD_QUERY_RESULT;
     '*[_type == "page" && slug.current == $slug][0]{\n  _id,\n  title,\n  "slug": slug.current,\n  description,\n  "endsOn": coalesce(showUntil, event->date),\n  "event": event->{ _id, title, date, time, location },\n  body[]{\n    ...,\n    _type == "mediaImage" => { ..., asset->{ _id, url, metadata { lqip, dimensions { width, height } } } }\n  }\n}': PAGE_QUERY_RESULT;

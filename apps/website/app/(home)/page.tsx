@@ -13,8 +13,15 @@ import {
 } from "@lib/sanity/map-calendar-events";
 import { mapQuickLinks } from "@lib/sanity/map-home-page";
 import { type GalleryPhoto, mapPhotoGallery } from "@lib/sanity/map-photo-gallery";
-import { CALENDAR_EVENTS_QUERY, PHOTO_GALLERY_QUERY, QUICK_LINKS_QUERY } from "@lib/sanity/queries";
+import {
+  CALENDAR_EVENTS_QUERY,
+  HOME_PAGE_QUERY,
+  PHOTO_GALLERY_QUERY,
+  QUICK_LINKS_QUERY,
+} from "@lib/sanity/queries";
 import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
 
 const AUDIENCE_LINKS = [
   {
@@ -76,10 +83,11 @@ const WHO_WE_ARE =
   "Center for Indian Cultural Education – Bal Vihar of St. Louis is a non-profit organization that has served the Metro St. Louis Indian community since 1992. Our primary focus is Indian cultural education for students ages 5–18, and its application and integration with the global, multicultural society. Students also learn discipline, tolerance and devotion in their daily routine.";
 
 export default async function HomePage() {
-  const [calendar, gallery, quickLinks, now] = await Promise.all([
+  const [calendar, gallery, quickLinks, homePage, now] = await Promise.all([
     fetchSanityOrNull(CALENDAR_EVENTS_QUERY, "the calendar"),
     fetchSanityOrNull(PHOTO_GALLERY_QUERY, "the photo gallery"),
     fetchSanityOrNull(QUICK_LINKS_QUERY, "the Find it fast cards"),
+    fetchSanityOrNull(HOME_PAGE_QUERY, "the home page picture"),
     getCachedNow(),
   ]);
 
@@ -87,13 +95,16 @@ export default async function HomePage() {
   const photos = mapPhotoGallery(gallery?.data, { featuredOnly: true }).filter(
     (photo) => photo.image?.asset?._id || photo.image?.asset?.url,
   );
-  const [banner, ...stripPhotos] = photos;
+  const override = homePage?.data?.bannerImage;
+  const bannerOverride = override?.asset?._id || override?.asset?.url ? override : null;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
       <Intro />
       <QuickLinks links={mapQuickLinks(quickLinks?.data)} />
-      <PhotoBanner photo={banner} />
+      <Suspense fallback={<PhotoBannerPlaceholder />}>
+        <PhotoBanner override={bannerOverride} photos={photos} />
+      </Suspense>
       <aside className="lg:col-start-2 lg:row-span-5 lg:row-start-1">
         <UpcomingEvents events={events} />
       </aside>
@@ -104,7 +115,7 @@ export default async function HomePage() {
       </section>
       <LearningPillars />
       <NewToBalVihar />
-      <PhotoStrip photos={stripPhotos.slice(0, 8)} />
+      <PhotoStrip photos={photos.slice(0, 8)} />
     </div>
   );
 }
@@ -199,15 +210,21 @@ function NewToBalVihar() {
 }
 
 interface PhotoBannerProps {
-  photo: GalleryPhoto | undefined;
+  override: GalleryPhoto["image"] | null;
+  photos: GalleryPhoto[];
 }
 
-function PhotoBanner({ photo }: PhotoBannerProps) {
-  return !photo?.image ? null : (
+async function PhotoBanner({ override, photos }: PhotoBannerProps) {
+  if (!override) await connection();
+
+  const photo = override ? undefined : photos[Math.floor(Math.random() * photos.length)];
+  const image = override ?? photo?.image;
+
+  return !image ? null : (
     <figure className="relative aspect-16/7 overflow-hidden rounded-lg border lg:col-start-1">
       <SanityImage
-        value={photo.image}
-        fallbackAlt={photo.title}
+        value={image}
+        fallbackAlt={photo?.title}
         fill
         width={1200}
         height={525}
@@ -217,6 +234,10 @@ function PhotoBanner({ photo }: PhotoBannerProps) {
       />
     </figure>
   );
+}
+
+function PhotoBannerPlaceholder() {
+  return <div className="bg-muted aspect-16/7 rounded-lg border lg:col-start-1" />;
 }
 
 interface PhotoStripProps {

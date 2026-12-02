@@ -1,5 +1,18 @@
 import { defineQuery } from "next-sanity";
 
+const imageFields = `asset->{
+    _id,
+    url,
+    metadata {
+      lqip,
+      dimensions { width, height }
+    }
+  },
+  alt,
+  caption,
+  hotspot,
+  crop`;
+
 export const CALENDAR_EVENTS_QUERY = defineQuery(`*[_type == "calendarEvent"] | order(date asc) {
   _id,
   title,
@@ -61,7 +74,8 @@ export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{
   noticeText,
   noticeHref,
   noticeLabel,
-  noticeUntil
+  noticeUntil,
+  bannerImage{ ${imageFields} }
 }`);
 
 export const QUICK_LINKS_QUERY = defineQuery(`*[_id == "quickLinks"][0]{
@@ -92,18 +106,6 @@ export const IMPACT_AWARD_QUERY = defineQuery(`*[_id == "impactAward"][0]{
   downloads[]{ _key, label, description, url }
 }`);
 
-const imageFields = `asset->{
-    _id,
-    url,
-    metadata {
-      lqip,
-      dimensions { width, height }
-    }
-  },
-  alt,
-  caption,
-  hotspot,
-  crop`;
 export const PAGE_QUERY = defineQuery(`*[_type == "page" && slug.current == $slug][0]{
   _id,
   title,
