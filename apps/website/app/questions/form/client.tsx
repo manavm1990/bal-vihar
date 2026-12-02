@@ -3,10 +3,12 @@
 import { FormField, FormSubmit, Select } from "@components/ui/fields";
 import { FormSuccess } from "@components/ui/form-success.client";
 import type { ContactReasonView } from "@lib/sanity/contact-reasons";
+import { Controller } from "react-hook-form";
 import useContact from "./use-contact";
 
 export default function ContactForm({ reasons }: { reasons: ContactReasonView[] }) {
-  const { register, errors, onSubmit, isPending, successMessage, errorMessage } = useContact();
+  const { register, control, errors, onSubmit, isPending, successMessage, errorMessage } =
+    useContact();
 
   if (successMessage) return <FormSuccess title="Thank you!" message={successMessage} />;
 
@@ -52,12 +54,21 @@ export default function ContactForm({ reasons }: { reasons: ContactReasonView[] 
         />
 
         <div className="sm:col-span-2">
-          <Select
-            id="reason"
-            label="I want to"
-            options={reasons}
-            {...register("reason")}
-            error={errors.reason?.message}
+          <Controller
+            control={control}
+            name="reason"
+            render={({ field, fieldState }) => (
+              <Select
+                id="reason"
+                label="I want to"
+                options={reasons}
+                value={field.value}
+                onValueChange={field.onChange}
+                onBlur={field.onBlur}
+                ref={field.ref}
+                error={fieldState.error?.message}
+              />
+            )}
           />
         </div>
 

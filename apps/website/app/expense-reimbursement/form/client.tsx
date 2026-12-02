@@ -8,10 +8,10 @@ import { Controller, useFieldArray } from "react-hook-form";
 import { EXPENSE_CATEGORIES, MAX_EXPENSES, RECEIPT_TYPES } from "./types";
 import useExpense, { EMPTY_EXPENSE } from "./use-expense";
 
-const CATEGORY_OPTIONS = [
-  { value: "", label: "Select a category…" },
-  ...EXPENSE_CATEGORIES.map((category) => ({ value: category, label: category })),
-];
+const CATEGORY_OPTIONS = EXPENSE_CATEGORIES.map((category) => ({
+  value: category,
+  label: category,
+}));
 const RECEIPT_ACCEPT = RECEIPT_TYPES.join(",");
 
 export default function ExpenseForm() {
@@ -122,13 +122,23 @@ export default function ExpenseForm() {
                     error={itemErrors?.description?.message}
                   />
 
-                  <Select
-                    id={`items-${index}-category`}
-                    label="Category"
-                    required
-                    options={CATEGORY_OPTIONS}
-                    {...register(`items.${index}.category`)}
-                    error={itemErrors?.category?.message}
+                  <Controller
+                    control={control}
+                    name={`items.${index}.category`}
+                    render={({ field, fieldState }) => (
+                      <Select
+                        id={`items-${index}-category`}
+                        label="Category"
+                        required
+                        placeholder="Select a category…"
+                        options={CATEGORY_OPTIONS}
+                        value={field.value}
+                        onValueChange={field.onChange}
+                        onBlur={field.onBlur}
+                        ref={field.ref}
+                        error={fieldState.error?.message}
+                      />
+                    )}
                   />
 
                   <FormField

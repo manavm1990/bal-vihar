@@ -19,10 +19,7 @@ import usePrintRequest from "./use-print-request";
 type ChoiceName = "color" | "layout" | "role";
 
 const FILE_ACCEPT = PRINT_FILE_TYPES.join(",");
-const PAPER_SIZE_OPTIONS = [
-  { value: "", label: "Select a paper size…" },
-  ...PAPER_SIZES.map((size) => ({ value: size, label: size })),
-];
+const PAPER_SIZE_OPTIONS = PAPER_SIZES.map((size) => ({ value: size, label: size }));
 
 export default function PrintRequestForm() {
   const {
@@ -116,13 +113,23 @@ export default function PrintRequestForm() {
               register={register}
               error={errors.color?.message}
             />
-            <Select
-              id="paper-size"
-              label="Paper size"
-              required
-              options={PAPER_SIZE_OPTIONS}
-              {...register("paperSize")}
-              error={errors.paperSize?.message}
+            <Controller
+              control={control}
+              name="paperSize"
+              render={({ field, fieldState }) => (
+                <Select
+                  id="paper-size"
+                  label="Paper size"
+                  required
+                  placeholder="Select a paper size…"
+                  options={PAPER_SIZE_OPTIONS}
+                  value={field.value ?? ""}
+                  onValueChange={field.onChange}
+                  onBlur={field.onBlur}
+                  ref={field.ref}
+                  error={fieldState.error?.message}
+                />
+              )}
             />
             {isCustomSize && (
               <FormField

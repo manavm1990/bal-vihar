@@ -6,6 +6,18 @@ import { H3 } from "@components/ui/typography";
 import { Controller } from "react-hook-form";
 import useAwardApplication from "./use-award-application";
 
+const AGE_GROUP_OPTIONS = [
+  { value: "Teens (11–15)", label: "Teens (11–15)" },
+  { value: "Young adults (16–18)", label: "Young adults (16–18)" },
+];
+const GRADE_OPTIONS = [
+  { value: "Middle school", label: "Middle school" },
+  { value: "High school freshman", label: "High school freshman" },
+  { value: "High school sophomore", label: "High school sophomore" },
+  { value: "High school junior", label: "High school junior" },
+  { value: "High school senior", label: "High school senior" },
+];
+
 export default function AwardApplicationForm() {
   const { register, control, errors, onSubmit, isPending, successMessage, errorMessage } =
     useAwardApplication();
@@ -63,33 +75,42 @@ export default function AwardApplicationForm() {
               error={errors.address?.message}
             />
 
-            <Select
-              id="age-group"
-              label="Age group"
-              required
-              options={[
-                { value: "", label: "Select an age group…" },
-                { value: "Teens (11–15)", label: "Teens (11–15)" },
-                { value: "Young adults (16–18)", label: "Young adults (16–18)" },
-              ]}
-              {...register("ageGroup")}
-              error={errors.ageGroup?.message}
+            <Controller
+              control={control}
+              name="ageGroup"
+              render={({ field, fieldState }) => (
+                <Select
+                  id="age-group"
+                  label="Age group"
+                  required
+                  placeholder="Select an age group…"
+                  options={AGE_GROUP_OPTIONS}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  onBlur={field.onBlur}
+                  ref={field.ref}
+                  error={fieldState.error?.message}
+                />
+              )}
             />
 
-            <Select
-              id="grade"
-              label="Current grade"
-              required
-              options={[
-                { value: "", label: "Select a grade…" },
-                { value: "Middle school", label: "Middle school" },
-                { value: "High school freshman", label: "High school freshman" },
-                { value: "High school sophomore", label: "High school sophomore" },
-                { value: "High school junior", label: "High school junior" },
-                { value: "High school senior", label: "High school senior" },
-              ]}
-              {...register("grade")}
-              error={errors.grade?.message}
+            <Controller
+              control={control}
+              name="grade"
+              render={({ field, fieldState }) => (
+                <Select
+                  id="grade"
+                  label="Current grade"
+                  required
+                  placeholder="Select a grade…"
+                  options={GRADE_OPTIONS}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  onBlur={field.onBlur}
+                  ref={field.ref}
+                  error={fieldState.error?.message}
+                />
+              )}
             />
           </div>
         </section>

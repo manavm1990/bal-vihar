@@ -2,16 +2,18 @@
 
 import { FormField, FormSubmit, Select } from "@components/ui/fields";
 import { FormSuccess } from "@components/ui/form-success.client";
+import { Controller } from "react-hook-form";
 import { GRIEVANCE_ASSOCIATIONS } from "./types";
 import useGrievance from "./use-grievance";
 
-const ASSOCIATION_OPTIONS = [
-  { value: "", label: "Select one…" },
-  ...GRIEVANCE_ASSOCIATIONS.map((association) => ({ value: association, label: association })),
-];
+const ASSOCIATION_OPTIONS = GRIEVANCE_ASSOCIATIONS.map((association) => ({
+  value: association,
+  label: association,
+}));
 
 export default function GrievanceForm() {
-  const { register, errors, onSubmit, isPending, successMessage, errorMessage } = useGrievance();
+  const { register, control, errors, onSubmit, isPending, successMessage, errorMessage } =
+    useGrievance();
 
   if (successMessage) return <FormSuccess title="Grievance submitted" message={successMessage} />;
 
@@ -37,13 +39,23 @@ export default function GrievanceForm() {
           {...register("email")}
           error={errors.email?.message}
         />
-        <Select
-          id="association"
-          label="Your association with Bal Vihar"
-          required
-          options={ASSOCIATION_OPTIONS}
-          {...register("association")}
-          error={errors.association?.message}
+        <Controller
+          control={control}
+          name="association"
+          render={({ field, fieldState }) => (
+            <Select
+              id="association"
+              label="Your association with Bal Vihar"
+              required
+              placeholder="Select one…"
+              options={ASSOCIATION_OPTIONS}
+              value={field.value}
+              onValueChange={field.onChange}
+              onBlur={field.onBlur}
+              ref={field.ref}
+              error={fieldState.error?.message}
+            />
+          )}
         />
         <FormField
           label="Grievance against"
