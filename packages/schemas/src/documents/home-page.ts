@@ -53,12 +53,9 @@ export const homePage = defineType({
       type: "date",
       options: { dateFormat: "YYYY-MM-DD" },
       description:
-        "Last day the notice shows. After that the next class or event shows again automatically, so nobody has to remember to clear it.",
+        "Optional. Leave blank and the notice shows for 24 hours after you publish it, then the next class or event takes over. Pick a day to keep it up longer.",
       hidden: ({ document }) => !document?.["noticeText"],
       validation: (rule) => [
-        rule.custom((value, { document }) =>
-          !value && document?.["noticeText"] ? "Pick the last day this notice should show." : true,
-        ),
         rule
           .custom((value) =>
             !value || value >= getToday()

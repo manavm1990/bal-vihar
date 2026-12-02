@@ -13,6 +13,7 @@ export function mapHomePage(home: StegaBranded<HOME_PAGE_QUERY_RESULT> | undefin
     noticeHref,
     noticeLabel: noticeHref ? (home.noticeLabel?.trim() ?? null) : null,
     noticeText: home.noticeText?.trim() ?? null,
+    noticeUpdatedAt: stegaClean(home._updatedAt),
     noticeUntil: home.noticeUntil ? stegaClean(home.noticeUntil) : null,
   } as const;
 }

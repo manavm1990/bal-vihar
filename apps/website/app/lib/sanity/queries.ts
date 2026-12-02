@@ -56,6 +56,7 @@ export const FAQS_QUERY = defineQuery(`*[_id == "faqs"][0]{
 
 export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{
   _id,
+  _updatedAt,
   title,
   noticeText,
   noticeHref,

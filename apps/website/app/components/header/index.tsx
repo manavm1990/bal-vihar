@@ -22,18 +22,24 @@ interface HeaderNotice {
   text: string;
   href?: string | null;
   label?: string | null;
+  isSpecial?: boolean;
 }
+
+const NOTICE_DEFAULT_MS = 24 * 60 * 60 * 1000;
 
 export default function Header() {
   return (
     <header className="border-b-border relative border-b shadow-sm">
+      <Suspense fallback={null}>
+        <Announcement />
+      </Suspense>
       <div className="bg-navy-900 text-white">
         <div className="container flex flex-col gap-2 px-4 py-2 text-xs font-medium tracking-wide uppercase sm:flex-row sm:items-center sm:justify-between">
           <Suspense fallback={<div className="min-h-8 sm:min-h-4" />}>
             <Notice />
           </Suspense>
 
-          <div className="flex items-center justify-center gap-4 sm:justify-end">
+          <div className="flex items-center justify-center gap-4 sm:ml-auto sm:justify-end">
             <Link
               href="/calendar"
               className="text-primary hover:underline hover:underline-offset-2"
@@ -100,19 +106,45 @@ async function Navs() {
   );
 }
 
-async function Notice() {
+async function Announcement() {
+  const notice = await loadNotice();
+
+  return !notice.isSpecial ? null : (
+    <div className="bg-primary text-primary-foreground">
+      <div className="container flex flex-col items-center justify-center gap-x-4 gap-y-1 px-4 py-3 text-center text-base font-semibold sm:flex-row md:text-lg">
+        <p>{notice.text}</p>
+        {notice.href && notice.label ? (
+          <Link
+            href={notice.href}
+            className="bg-navy-900 rounded-full px-4 py-1 text-sm font-semibold text-white hover:underline"
+          >
+            {notice.label}
+          </Link>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+async function loadNotice() {
   const [home, calendar, now] = await Promise.all([
     fetchSanityOrNull(HOME_PAGE_QUERY, "the home page notice"),
     fetchSanityOrNull(CALENDAR_EVENTS_QUERY, "the calendar"),
     getCachedNow(),
   ]);
-  const notice = getNotice(
+
+  return getNotice(
     mapHomePage(home?.data),
     getUpcomingCalendarEvents(mapCalendarEvents(calendar?.data), { limit: 1, now })[0],
     chicagoToday(now),
+    now,
   );
+}
 
-  return (
+async function Notice() {
+  const notice = await loadNotice();
+
+  return notice.isSpecial ? null : (
     <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
       <span className="text-navy-200">{notice.text}</span>
       {notice.href && notice.label ? (
@@ -128,9 +160,15 @@ function getNotice(
   home: HomeNotice | null,
   nextEvent: CalendarEvent | undefined,
   today: string,
+  now: Date,
 ): HeaderNotice {
-  if (home?.noticeText && !(home.noticeUntil && home.noticeUntil < today))
-    return { text: home.noticeText, href: home.noticeHref, label: home.noticeLabel };
+  if (home?.noticeText && !isNoticeExpired(home, today, now))
+    return {
+      text: home.noticeText,
+      href: home.noticeHref,
+      label: home.noticeLabel,
+      isSpecial: true,
+    };
 
   if (nextEvent)
     return {
@@ -141,3 +179,8 @@ function getNotice(
 
   return { text: "Classes meet on Sundays" };
 }
+
+const isNoticeExpired = (home: HomeNotice, today: string, now: Date) =>
+  home.noticeUntil
+    ? home.noticeUntil < today
+    : now.getTime() > new Date(home.noticeUpdatedAt).getTime() + NOTICE_DEFAULT_MS;
