@@ -35,9 +35,9 @@ const AUDIENCE_LINKS = [
     description: "Check classwork, lessons, and what your class covered.",
   },
   {
-    title: "Teacher",
-    href: "/education/curriculum",
-    description: "See the curriculum, class scope, and teaching materials.",
+    title: "Visitor",
+    href: "/about-us",
+    description: "Curious about Bal Vihar? Learn who we are and what we do.",
   },
   {
     title: "Volunteer",
