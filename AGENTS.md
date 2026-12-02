@@ -70,6 +70,17 @@ Path aliases (`apps/website`): `@components/*` -> `./app/components/*`, `@lib/*`
 - Prefer **omitting braces** on single-statement `if` bodies (including multi-line `return (` … `)`).
 - Prefer **ternary returns** for simple null/branch UI: `return !src ? null : ( <Image … /> );`
 
+## Usability
+
+The Studio and the website are used by volunteers and parents who are not technical. Design for the person who reads nothing and clicks the obvious thing.
+
+- Every card, link and button lands on exactly what its label names; check the destination, not only that it loads.
+- The one action that finishes a task (Publish, Submit, Enroll) is large, labelled in plain words and visible without scrolling or hunting.
+- Help text, descriptions and errors are at least body size; never shrink instructions to the smallest muted size.
+- Optional fields never look like errors when empty. Pick a safe default (such as a notice that expires after 24 hours) instead of requiring a decision, and say the default in the field's description.
+- Say what happens next in plain language ("Your changes are not on the website yet"), not system terms (draft, document, singleton).
+- Studio behaviour that Sanity's defaults get wrong for these users is fixed once in `apps/studio/components/` rather than per field.
+
 ## Agent Skills
 
 Skills live in `.agents/skills/`. Read the matching `SKILL.md` (and only the needed `references/` files) before doing work in that domain.
@@ -82,7 +93,6 @@ Skills live in `.agents/skills/`. Read the matching `SKILL.md` (and only the nee
 | `frontend-ui-engineering`     | Building or changing user-facing UI, layouts, accessibility, component state                                                                                                       |
 | `frontend-design`             | New or reshaped visual design, typography, distinctive aesthetic direction                                                                                                         |
 | `vercel-composition-patterns` | Compound components, boolean-prop cleanup, flexible component APIs, React 19 composition patterns                                                                                  |
-| `web-design-guidelines`       | UI/UX accessibility or interface-guideline audits                                                                                                                                  |
 | `vercel-react-best-practices` | React/Next performance: waterfalls, bundle size, server/client data fetching                                                                                                       |
 - Prefer the single most specific skill first; load a second only when the task truly crosses domains.
 - Sanity content modeling and Studio work -> `sanity-best-practices` (not ad-hoc schema guesses).
