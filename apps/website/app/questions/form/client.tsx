@@ -1,10 +1,11 @@
 "use client";
 
-import { FormField, FormSubmit } from "@components/ui/fields";
+import { FormField, FormSubmit, Select } from "@components/ui/fields";
 import { FormSuccess } from "@components/ui/form-success.client";
+import type { ContactReasonView } from "@lib/sanity/contact-reasons";
 import useContact from "./use-contact";
 
-export default function ContactForm() {
+export default function ContactForm({ reasons }: { reasons: ContactReasonView[] }) {
   const { register, errors, onSubmit, isPending, successMessage, errorMessage } = useContact();
 
   if (successMessage) return <FormSuccess title="Thank you!" message={successMessage} />;
@@ -49,6 +50,16 @@ export default function ContactForm() {
           {...register("phone")}
           error={errors.phone?.message}
         />
+
+        <div className="sm:col-span-2">
+          <Select
+            id="reason"
+            label="I want to"
+            options={reasons}
+            {...register("reason")}
+            error={errors.reason?.message}
+          />
+        </div>
 
         <FormField
           label="Message"

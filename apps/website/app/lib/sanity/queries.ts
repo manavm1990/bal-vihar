@@ -64,7 +64,8 @@ export const FAQS_QUERY = defineQuery(`*[_id == "faqs"][0]{
     _key,
     question,
     answer
-  }
+  },
+  contactReasons[]{ _key, label }
 }`);
 
 export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{

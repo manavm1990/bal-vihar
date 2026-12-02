@@ -611,6 +611,11 @@ export type Faqs = {
     _type: "faqItem";
     _key: string;
   }>;
+  contactReasons?: Array<{
+    label: string;
+    _type: "contactReason";
+    _key: string;
+  }>;
 };
 
 export type ClassPage = {
@@ -871,8 +876,13 @@ export type CLASS_PAGES_QUERY_RESULT = Array<{
 
 // Source: ../website/app/lib/sanity/queries.ts
 // Variable: FAQS_QUERY
-// Query: *[_id == "faqs"][0]{  _id,  items[]{    _key,    question,    answer  }}
+// Query: *[_id == "faqs"][0]{  _id,  items[]{    _key,    question,    answer  },  contactReasons[]{ _key, label }}
 export type FAQS_QUERY_RESULT =
+  | {
+      _id: "faqs";
+      items: null;
+      contactReasons: null;
+    }
   | {
       _id: "faqs";
       items: Array<{
@@ -897,10 +907,10 @@ export type FAQS_QUERY_RESULT =
           _key: string;
         }>;
       }>;
-    }
-  | {
-      _id: "faqs";
-      items: null;
+      contactReasons: Array<{
+        _key: string;
+        label: string;
+      }> | null;
     }
   | null;
 
@@ -1650,7 +1660,7 @@ declare global {
     '*[_type == "calendarEvent"] | order(date asc) {\n  _id,\n  title,\n  date,\n  location,\n  eventType,\n  time,\n  description,\n  isHighlighted,\n  "detailsSlug": *[_type == "page" && (event._ref == ^._id || "drafts." + event._ref == ^._id)][0].slug.current\n}': CALENDAR_EVENTS_QUERY_RESULT;
     '*[_type == "classPage" && slug.current == $slug][0]{\n  _id,\n  title,\n  "slug": slug.current,\n  teachers,\n  pinnedNote,\n  links[]{\n    _key,\n    label,\n    url\n  },\n  "sessions": sessions[] | order(date desc){\n    _key,\n    date,\n    covered,\n    homework,\n    links[]{\n      _key,\n      label,\n      url\n    }\n  }\n}': CLASS_PAGE_QUERY_RESULT;
     '*[_type == "classPage"] | order(sortOrder asc){\n  _id,\n  title,\n  "slug": slug.current,\n  group,\n  teachers,\n  "hasContent": count(sessions) > 0 || count(links) > 0 || defined(pinnedNote)\n}': CLASS_PAGES_QUERY_RESULT;
-    '*[_id == "faqs"][0]{\n  _id,\n  items[]{\n    _key,\n    question,\n    answer\n  }\n}': FAQS_QUERY_RESULT;
+    '*[_id == "faqs"][0]{\n  _id,\n  items[]{\n    _key,\n    question,\n    answer\n  },\n  contactReasons[]{ _key, label }\n}': FAQS_QUERY_RESULT;
     '*[_id == "homePage"][0]{\n  _id,\n  _updatedAt,\n  title,\n  noticeText,\n  noticeHref,\n  noticeLabel,\n  noticeUntil,\n  bannerImage{ asset->{\n    _id,\n    url,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  alt,\n  caption,\n  hotspot,\n  crop }\n}': HOME_PAGE_QUERY_RESULT;
     '*[_id == "quickLinks"][0]{\n  cards[]{ _key, title, href, text }\n}': QUICK_LINKS_QUERY_RESULT;
     '*[_id == "impactAward"][0]{\n  _id,\n  awardYear,\n  dates{ trackingStart, trackingEnd, intent, touchpointOne, touchpointTwo, apply, awards },\n  coordinator{ name, role, email, phone },\n  tiers{\n    bronze{ teens, youngAdults },\n    silver{ teens, youngAdults },\n    gold{ teens, youngAdults }\n  },\n  teachingHours[]{\n    _key,\n    activity,\n    classesY4,\n    classesY5,\n    prepHours,\n    presentingHours,\n    attendedHours\n  },\n  communityIntro,\n  communityProjects[]{ _key, project, participating, onTheTeam, leading },\n  downloads[]{ _key, label, description, url }\n}': IMPACT_AWARD_QUERY_RESULT;

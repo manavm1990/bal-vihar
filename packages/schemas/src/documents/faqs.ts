@@ -60,6 +60,31 @@ export const faqs = defineType({
         }),
       ],
     }),
+    defineField({
+      name: "contactReasons",
+      title: 'Contact form: "I want to" choices',
+      type: "array",
+      description:
+        'The choices in the "I want to" menu on the contact form, in this order. Drag to reorder. "Something else" is always added at the end, so you do not need to add it.',
+      of: [
+        defineArrayMember({
+          name: "contactReason",
+          title: "Choice",
+          type: "object",
+          fields: [
+            defineField({
+              name: "label",
+              title: "What the visitor sees",
+              type: "string",
+              description: 'Start with a verb, e.g. "Volunteer or teach".',
+              validation: (rule) => rule.required().error("Add the wording for this choice."),
+            }),
+          ],
+          preview: { select: { title: "label" } },
+        }),
+      ],
+      validation: (rule) => rule.max(8).warning("More than eight choices is hard to scan."),
+    }),
   ],
   preview: {
     prepare() {

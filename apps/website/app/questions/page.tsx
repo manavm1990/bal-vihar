@@ -9,7 +9,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@comp
 import { BuildingOfficeIcon, PhoneIcon, SchoolIcon } from "@components/ui/icons";
 import { H3, MutedP, P } from "@components/ui/typography";
 import { ADMIN_OFFICE, BASE_TITLE, SCHOOL_LOCATION } from "@lib/constants";
-import { getFaqs } from "@lib/sanity/faqs";
+import { type ContactReasonView, getContactReasons } from "@lib/sanity/contact-reasons";
+import { type FaqItemView, getFaqs } from "@lib/sanity/faqs";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { extractText } from "@lib/sanity/portable-text";
 import { FAQS_QUERY } from "@lib/sanity/queries";
@@ -27,16 +28,18 @@ export const metadata: Metadata = {
     "Frequently asked questions about Bal Vihar of St. Louis, plus contact information and a message form.",
 };
 
-export default function QuestionsPage() {
+export default async function QuestionsPage() {
+  const result = await fetchSanityOrNull(FAQS_QUERY, "the FAQs");
+
   return (
     <div className="space-y-8">
-      <Faq />
-      <Contact />
+      <Faq faqs={getFaqs(result?.data)} />
+      <Contact reasons={getContactReasons(result?.data)} />
     </div>
   );
 }
 
-function Contact() {
+function Contact({ reasons }: { reasons: ContactReasonView[] }) {
   return (
     <Card>
       <CardHeader>
@@ -99,7 +102,7 @@ function Contact() {
           </div>
 
           <div className="flex-1">
-            <ContactForm />
+            <ContactForm reasons={reasons} />
           </div>
         </div>
       </CardContent>
@@ -107,9 +110,7 @@ function Contact() {
   );
 }
 
-async function Faq() {
-  const result = await fetchSanityOrNull(FAQS_QUERY, "the FAQs");
-  const faqs = getFaqs(result?.data);
+function Faq({ faqs }: { faqs: FaqItemView[] }) {
   const structuredData: WithContext<FAQPage> = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
