@@ -2,10 +2,10 @@ import { isStudioRole } from "@bv/schemas";
 import type { SanityClient } from "sanity";
 import type { Person } from "./roles";
 
-let people: ReadonlyMap<string, Person> = new Map();
+const people = new Map<string, Person>();
 let loading: Promise<void> | undefined;
 
-export const getPeople = () => people;
+export const getPeople = (): ReadonlyMap<string, Person> => people;
 
 export function loadPeople(client: SanityClient) {
   loading ??= client
@@ -20,7 +20,7 @@ export function loadPeople(client: SanityClient) {
       { perspective: "published" },
     )
     .then((rows) => {
-      people = parsePeople(rows);
+      for (const [id, person] of parsePeople(rows)) people.set(id, person);
     })
     .catch((error: unknown) => console.error("Could not load Who sees what", error));
 
