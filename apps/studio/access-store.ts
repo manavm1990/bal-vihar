@@ -5,7 +5,7 @@ import type { Person } from "./roles";
 const people = new Map<string, Person>();
 let loading: Promise<void> | undefined;
 
-export const getPeople = (): ReadonlyMap<string, Person> => people;
+export const getPeople = () => people;
 
 export function loadPeople(client: SanityClient) {
   loading ??= client
