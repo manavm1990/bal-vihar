@@ -9,6 +9,12 @@ const BATCH_SIZE = 100;
 
 let loading: Promise<Member[]> | undefined;
 
+/**
+ * "Pick a person…" dropdown input for selecting project members.
+ *
+ * Picks a project member and stores their id and name. A stored person who has
+ * left the project stays selected, marked "no longer in the project".
+ */
 export default function MemberInput(props: ObjectInputProps) {
   const members = use(loadMembers(useClient({ apiVersion })));
   const id = typeof props.value?.["id"] === "string" ? props.value["id"] : "";
