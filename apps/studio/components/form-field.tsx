@@ -8,6 +8,10 @@ export default function FormField(props: FieldProps) {
   return props.renderDefault(
     typeof description !== "string" || description === ""
       ? props
-      : { ...props, description: <Text size={2}>{description}</Text> },
+      : {
+          ...props,
+          // `FieldProps` types `description` as a string, but Sanity renders it with `FormFieldHeaderText`, which takes any ReactNode.
+          description: (<Text size={2}>{description}</Text>) as unknown as string,
+        },
   );
 }
