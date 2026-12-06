@@ -1,5 +1,12 @@
 {
   "skills": {
+    "content-modeling-best-practices": {
+      "commit": "c4ab758a3aaff34052a8d50efd064127a6c3cc1e",
+      "computedHash": "327f5f5e44e831a74b9541ed2dccb4df3d687f54c99de752c74e5cee9c406e7b",
+      "skillPath": "skills/content-modeling-best-practices/SKILL.md",
+      "source": "sanity-io/agent-toolkit",
+      "sourceType": "github"
+    },
     "frontend-design": {
       "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
       "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",

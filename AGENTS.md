@@ -85,17 +85,18 @@ The Studio and the website are used by volunteers and parents who are not techni
 
 Skills live in `.agents/skills/`. Read the matching `SKILL.md` (and only the needed `references/` files) before doing work in that domain.
 
-| Skill                         | Use when                                                                                                                                                                           |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sanity-best-practices`       | Schemas (`defineType` / `defineField`), GROQ / `defineQuery`, TypeGen, Portable Text, images, Studio structure, Visual Editing, Sanity + Next.js integration, Functions/Blueprints |
-| `seo-aeo-best-practices`      | Page/metadata SEO, Open Graph, sitemaps, `robots.txt`, JSON-LD, EEAT, AI-answer (AEO) readiness                                                                                    |
-| `turborepo`                   | `turbo.json`, pipelines, caching, `--filter` / `--affected`, internal packages, monorepo task wiring                                                                               |
-| `frontend-ui-engineering`     | Building or changing user-facing UI, layouts, accessibility, component state                                                                                                       |
-| `frontend-design`             | New or reshaped visual design, typography, distinctive aesthetic direction                                                                                                         |
-| `vercel-composition-patterns` | Compound components, boolean-prop cleanup, flexible component APIs, React 19 composition patterns                                                                                  |
-| `vercel-react-best-practices` | React/Next performance: waterfalls, bundle size, server/client data fetching                                                                                                       |
+| Skill                             | Use when                                                                                                                                                                           |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `content-modeling-best-practices` | Schema architecture: references vs objects, reuse vs nesting, taxonomies, omnichannel models, reviewing page-shaped or presentation-driven schemas                                 |
+| `frontend-design`                 | New or reshaped visual design, typography, distinctive aesthetic direction                                                                                                         |
+| `frontend-ui-engineering`         | Building or changing user-facing UI, layouts, accessibility, component state                                                                                                       |
+| `sanity-best-practices`           | Schemas (`defineType` / `defineField`), GROQ / `defineQuery`, TypeGen, Portable Text, images, Studio structure, Visual Editing, Sanity + Next.js integration, Functions/Blueprints |
+| `seo-aeo-best-practices`          | Page/metadata SEO, Open Graph, sitemaps, `robots.txt`, JSON-LD, EEAT, AI-answer (AEO) readiness                                                                                    |
+| `turborepo`                       | `turbo.json`, pipelines, caching, `--filter` / `--affected`, internal packages, monorepo task wiring                                                                               |
+| `vercel-composition-patterns`     | Compound components, boolean-prop cleanup, flexible component APIs, React 19 composition patterns                                                                                  |
+| `vercel-react-best-practices`     | React/Next performance: waterfalls, bundle size, server/client data fetching                                                                                                       |
 - Prefer the single most specific skill first; load a second only when the task truly crosses domains.
-- Sanity content modeling and Studio work -> `sanity-best-practices` (not ad-hoc schema guesses).
+- Content architecture / field-shape decisions -> `content-modeling-best-practices`; Sanity implementation (defineType, GROQ, Studio, Next) -> `sanity-best-practices`.
 - Public page SEO, metadata or structured data -> `seo-aeo-best-practices`.
 - Monorepo, build or package work -> `turborepo`.
 - UI implementation -> `frontend-ui-engineering`; visual direction -> `frontend-design`; component API shape -> `vercel-composition-patterns`.
