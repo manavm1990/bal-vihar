@@ -1,12 +1,11 @@
 import { PublishIcon } from "@sanity/icons/Publish";
 import { Button, Card, Flex, Text } from "@sanity/ui";
+import { getPublishedId, useFormValue } from "sanity";
 import {
-  getPublishedId,
   useDocumentOperation,
   useDocumentPairPermissions,
   useEditState,
-  useFormValue,
-} from "sanity";
+} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy";
 
 export default function PublishBanner({ type }: { type: string }) {
   const id = useFormValue(["_id"]);
@@ -14,7 +13,12 @@ export default function PublishBanner({ type }: { type: string }) {
   return typeof id === "string" ? <Banner id={getPublishedId(id)} type={type} /> : null;
 }
 
-function Banner({ id, type }: { id: string; type: string }) {
+interface BannerProps {
+  id: string;
+  type: string;
+}
+
+function Banner({ id, type }: BannerProps) {
   const { draft } = useEditState(id, type);
   const { publish } = useDocumentOperation(id, type);
   const [isAllowed] = useDocumentPairPermissions({ id, type, permission: "publish" });
