@@ -56,7 +56,7 @@ export default function Layout(props: LayoutProps) {
 type AccessGateProps = { children: ReactNode };
 
 function AccessGate({ children }: AccessGateProps) {
-  use(loadPeople(useClient({ apiVersion: apiVersion })));
+  use(loadPeople(useClient({ apiVersion })));
 
   return children;
 }

@@ -16,7 +16,7 @@ async function checkSameDayTwin(date: string | undefined, context: ValidationCon
 
   const publishedId = getPublishedId(context.document._id);
   const twin = await context
-    .getClient({ apiVersion: apiVersion })
+    .getClient({ apiVersion })
     .fetch<string | null>(
       `*[_type == "calendarEvent" && date == $date && lower(title) == lower($title) && !(_id in [$published, $draft])][0].title`,
       { date, title: title.trim(), published: publishedId, draft: `drafts.${publishedId}` },

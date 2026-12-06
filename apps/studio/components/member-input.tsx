@@ -10,7 +10,7 @@ const BATCH_SIZE = 100;
 let loading: Promise<Member[]> | undefined;
 
 export default function MemberInput(props: ObjectInputProps) {
-  const members = use(loadMembers(useClient({ apiVersion: apiVersion })));
+  const members = use(loadMembers(useClient({ apiVersion })));
   const id = typeof props.value?.["id"] === "string" ? props.value["id"] : "";
   const storedName = typeof props.value?.["name"] === "string" ? props.value["name"] : id;
   const isMissing = id !== "" && !members.some((member) => member.id === id);

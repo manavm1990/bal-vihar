@@ -6,7 +6,7 @@ import { unpublishedFilter } from "../roles";
 const REFRESH_DELAY_MS = 1500;
 
 export default function useDraftCount(types: readonly string[]) {
-  const client = useClient({ apiVersion: apiVersion });
+  const client = useClient({ apiVersion });
   const [count, setCount] = useState(0);
   const typesKey = types.join(",");
 

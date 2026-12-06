@@ -37,7 +37,7 @@ async function checkSitePage(href: string | undefined, context: ValidationContex
   if (segment === "" || isKnownRoute(segment)) return true;
 
   const pages = await context
-    .getClient({ apiVersion: apiVersion })
+    .getClient({ apiVersion })
     .fetch<number>(`count(*[_type == "page" && slug.current == $slug])`, { slug: segment });
 
   return pages > 0

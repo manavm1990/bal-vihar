@@ -69,7 +69,7 @@ export const page = defineType({
 
           const publishedId = getPublishedId(context.document._id);
           const others = await context
-            .getClient({ apiVersion: apiVersion })
+            .getClient({ apiVersion })
             .fetch<number>(
               `count(*[_type == "page" && event._ref == $event && !(_id in [$published, $draft])])`,
               { event: value._ref, published: publishedId, draft: `drafts.${publishedId}` },

@@ -18,7 +18,7 @@ export default function UndoUploadAction({
   draft,
   published,
 }: DocumentActionProps): DocumentActionDescription | null {
-  const client = useClient({ apiVersion: apiVersion });
+  const client = useClient({ apiVersion });
   const [phase, setPhase] = useState<"idle" | "confirm" | "working" | "failed">("idle");
   const undo = parseUndo(published?.["undoData"]);
 

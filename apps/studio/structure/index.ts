@@ -292,7 +292,7 @@ function createClassesItem({ S, classes, getClient }: SectionContext & { S: Stru
       !onlyClass
         ? list
         : async () => {
-            const id = await getClient({ apiVersion: apiVersion }).fetch<string | null>(
+            const id = await getClient({ apiVersion }).fetch<string | null>(
               `*[_type == "classPage" && slug.current == $slug][0]._id`,
               { slug: onlyClass },
             );
