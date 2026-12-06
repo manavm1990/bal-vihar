@@ -1,23 +1,14 @@
 import { singletonIds } from "@bv/schemas";
 import { apiVersion } from "@bv/schemas/constants";
 import { useState } from "react";
-import type {
-  DocumentActionDescription,
-  DocumentActionProps,
-  SanityClient,
-  SanityDocument,
-} from "sanity";
+import type { DocumentActionProps, SanityClient, SanityDocument } from "sanity";
 import { useClient } from "sanity";
 
 type UndoRecord =
   | { kind: "calendar"; createdIds: string[] }
   | { kind: "volunteerRoster"; draft: SanityDocument | null; published: SanityDocument | null };
 
-export default function UndoUploadAction({
-  id,
-  draft,
-  published,
-}: DocumentActionProps): DocumentActionDescription | null {
+export default function UndoUploadAction({ id, draft, published }: DocumentActionProps) {
   const client = useClient({ apiVersion });
   const [phase, setPhase] = useState<"idle" | "confirm" | "working" | "failed">("idle");
   const undo = parseUndo(published?.["undoData"]);
