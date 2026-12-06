@@ -2,6 +2,13 @@ import { isStudioRole } from "@bv/schemas";
 import type { SanityClient } from "sanity";
 import type { Person } from "./roles";
 
+type AccessRow = {
+  id: string | null;
+  name: string | null;
+  role: string | null;
+  classes: (string | null)[] | null;
+};
+
 const people = new Map<string, Person>();
 let loading: Promise<void> | undefined;
 
@@ -9,7 +16,7 @@ export const getPeople = () => people;
 
 export function loadPeople(client: SanityClient) {
   loading ??= client
-    .fetch<unknown>(
+    .fetch<AccessRow[] | null>(
       `*[_id == "studioAccess"][0].people[]{
         "id": member.id,
         "name": member.name,
@@ -27,19 +34,14 @@ export function loadPeople(client: SanityClient) {
   return loading;
 }
 
-export function parsePeople(rows: unknown) {
-  const entries = (Array.isArray(rows) ? rows : []).flatMap((row: unknown) => {
-    if (typeof row !== "object" || row === null) return [];
-    if (!("id" in row) || typeof row.id !== "string") return [];
-    if (!("role" in row) || !isStudioRole(row.role)) return [];
+export function parsePeople(rows: AccessRow[] | null) {
+  const entries = (rows ?? []).flatMap(({ id, name, role, classes }) => {
+    if (!id || !isStudioRole(role)) return [];
 
-    const classes =
-      row.role === "teacher" && "classes" in row && Array.isArray(row.classes)
-        ? row.classes.filter((slug: unknown) => typeof slug === "string")
-        : undefined;
-    const name = "name" in row && typeof row.name === "string" ? row.name : undefined;
+    const teacherClasses =
+      role === "teacher" ? classes?.filter((slug) => slug !== null) : undefined;
 
-    return [[row.id, { classes, name, role: row.role }] as const];
+    return [[id, { classes: teacherClasses, name: name ?? undefined, role }]] as const;
   });
 
   return new Map<string, Person>(entries);

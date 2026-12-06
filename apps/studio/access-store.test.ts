@@ -13,7 +13,10 @@ test("teachers keep their classes and other roles ignore any left over", () => {
 });
 
 test("rows without a person or with an unknown role are skipped", () => {
-  const people = parsePeople([{ role: "teacher" }, { id: "x", role: "janitor" }, null, "x"]);
+  const people = parsePeople([
+    { id: null, name: null, role: "teacher", classes: null },
+    { id: "x", name: null, role: "janitor", classes: null },
+  ]);
 
   deepStrictEqual([...people.keys()], []);
 });
