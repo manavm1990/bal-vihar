@@ -8,6 +8,7 @@ import { presentationTool } from "sanity/presentation";
 import { structureTool } from "sanity/structure";
 import { createDuplicateWithoutSlug } from "./actions/duplicate-without-slug";
 import UndoUploadAction from "./actions/undo-upload";
+import FormField from "./components/form-field";
 import FormInput from "./components/form-input";
 import Layout from "./components/layout";
 import Logo from "./components/logo";
@@ -64,7 +65,7 @@ export default defineConfig({
     ...(isDev ? [visionTool()] : []),
   ],
 
-  form: { components: { input: FormInput } },
+  form: { components: { field: FormField, input: FormInput } },
 
   schema: {
     types: [...schemaTypes],

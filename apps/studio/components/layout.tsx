@@ -7,8 +7,37 @@ import { loadPeople } from "../access-store";
 import { demoViews } from "../roles";
 import useViewAs from "./use-view-as";
 
+const FontFaces = createGlobalStyle`
+  @font-face {
+    font-family: "Baloo 2";
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url("/static/fonts/baloo-2-latin.woff2") format("woff2");
+  }
+`;
+
+/** Makes Publish, the one action that finishes an edit, large enough to spot without hunting. */
+const LargeStudioText = createGlobalStyle`
+  button[data-testid="action-publish"] {
+    min-height: 3.5rem;
+    min-width: 12rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  button[data-testid="action-publish"] * {
+    font-size: inherit;
+  }
+`;
+
+/**
+ * Wraps the Studio: loads the people list before anything renders and, while
+ * previewing another role, shows a banner with a way back to the full view.
+ */
 export default function Layout(props: LayoutProps) {
   const { switchView, viewAs } = useViewAs();
+
   const studio = (
     <Suspense
       fallback={
@@ -53,38 +82,8 @@ export default function Layout(props: LayoutProps) {
   );
 }
 
-type AccessGateProps = { children: ReactNode };
-
-function AccessGate({ children }: AccessGateProps) {
+function AccessGate({ children }: { children: ReactNode }) {
   use(loadPeople(useClient({ apiVersion })));
 
   return children;
 }
-
-const FontFaces = createGlobalStyle`
-  @font-face {
-    font-family: "Baloo 2";
-    font-style: normal;
-    font-weight: 400 800;
-    font-display: swap;
-    src: url("/static/fonts/baloo-2-latin.woff2") format("woff2");
-  }
-`;
-
-const LargeStudioText = createGlobalStyle`
-  div[data-ui="Text"][id^="desc_"] {
-    font-size: 1.0625rem;
-    line-height: 1.5;
-  }
-
-  button[data-testid="action-publish"] {
-    min-height: 3.5rem;
-    min-width: 12rem;
-    font-size: 1.25rem;
-    font-weight: 600;
-  }
-
-  button[data-testid="action-publish"] * {
-    font-size: inherit;
-  }
-`;
