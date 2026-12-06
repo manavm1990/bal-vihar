@@ -1,3 +1,4 @@
+import { singletonIds } from "@bv/schemas";
 import { apiVersion } from "@bv/schemas/constants";
 import { useState } from "react";
 import type {
@@ -12,14 +13,12 @@ type UndoRecord =
   | { kind: "calendar"; createdIds: string[] }
   | { kind: "volunteerRoster"; draft: SanityDocument | null; published: SanityDocument | null };
 
-const ROSTER_ID = "volunteerRoster";
-
 export default function UndoUploadAction({
   id,
   draft,
   published,
 }: DocumentActionProps): DocumentActionDescription | null {
-  const client = useClient({ apiVersion });
+  const client = useClient({ apiVersion: apiVersion });
   const [phase, setPhase] = useState<"idle" | "confirm" | "working" | "failed">("idle");
   const undo = parseUndo(published?.["undoData"]);
 
@@ -27,12 +26,12 @@ export default function UndoUploadAction({
 
   const close = () => setPhase("idle");
 
-  const description: DocumentActionDescription = {
+  const description = {
     label: "Undo last upload",
     tone: "caution",
     disabled: phase === "working",
     onHandle: () => setPhase("confirm"),
-  };
+  } as const;
 
   if (phase === "confirm")
     return {
@@ -56,7 +55,7 @@ export default function UndoUploadAction({
             .catch(() => setPhase("failed"));
         },
       },
-    };
+    } as const;
 
   if (phase === "failed")
     return {
@@ -70,7 +69,7 @@ export default function UndoUploadAction({
             : "Nothing was changed. Please try again in a minute.",
         onClose: close,
       },
-    };
+    } as const;
 
   return description;
 }
@@ -121,10 +120,10 @@ async function runUndo({
     for (const eventId of undo.createdIds) transaction.delete(eventId).delete(`drafts.${eventId}`);
   else {
     if (undo.published) transaction.createOrReplace(restoreDocument(undo.published));
-    else transaction.delete(ROSTER_ID);
+    else transaction.delete(singletonIds.volunteerRoster);
 
     if (undo.draft) transaction.createOrReplace(restoreDocument(undo.draft));
-    else transaction.delete(`drafts.${ROSTER_ID}`);
+    else transaction.delete(`drafts.${singletonIds.volunteerRoster}`);
   }
 
   const undone = `${new Date().toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "America/Chicago" })}: The last upload was undone.`;
