@@ -19,7 +19,7 @@ interface PolicyTableValue {
   footer?: string;
 }
 
-const POLICY_TEXT_COMPONENTS: ComponentProps<typeof PortableText>["components"] = {
+const policyTextComponents: ComponentProps<typeof PortableText>["components"] = {
   block: {
     normal: ({ children }) => <P>{children}</P>,
     h5: ({ children }) => <H5>{children}</H5>,
@@ -114,5 +114,5 @@ interface PolicyTextProps {
 }
 
 export function PolicyText({ value }: PolicyTextProps) {
-  return <PortableText value={value} components={POLICY_TEXT_COMPONENTS} />;
+  return <PortableText value={value} components={policyTextComponents} />;
 }

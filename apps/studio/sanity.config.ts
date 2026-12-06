@@ -1,4 +1,4 @@
-import { SINGLETON_TYPES, schemaTypes } from "@bv/schemas";
+import { schemaTypes, singletonTypes } from "@bv/schemas";
 import { DesktopIcon } from "@sanity/icons/Desktop";
 import { EditIcon } from "@sanity/icons/Edit";
 import { HomeIcon } from "@sanity/icons/Home";
@@ -20,13 +20,13 @@ import { structure } from "./structure";
 import { templates } from "./templates";
 import { theme } from "./theme";
 
-const CREATABLE_TYPES = new Map<string, SectionId>([
+const creatableTypes = new Map<string, SectionId>([
   ["calendarEvent", "calendar"],
   ["page", "pages"],
   ["photoAlbum", "photos"],
 ]);
-const EDIT_ONLY_ACTIONS = new Set(["publish", "discardChanges", "restore"]);
-const EDIT_ONLY_TYPE_SET = new Set<string>([...SINGLETON_TYPES, "classPage", "spreadsheetImport"]);
+const editOnlyActions = new Set(["publish", "discardChanges", "restore"]);
+const editOnlyTypeSet = new Set<string>([...singletonTypes, "classPage", "spreadsheetImport"]);
 
 const isDev = process.env["NODE_ENV"] === "development";
 
@@ -76,13 +76,13 @@ export default defineConfig({
       const { canSee } = getAccess(currentUser);
 
       return prev.filter((item) => {
-        const section = CREATABLE_TYPES.get(item.templateId);
+        const section = creatableTypes.get(item.templateId);
         return section !== undefined && canSee(section);
       });
     },
     actions: (prev, { schemaType }) => {
-      const allowed = EDIT_ONLY_TYPE_SET.has(schemaType)
-        ? prev.filter(({ action }) => action && EDIT_ONLY_ACTIONS.has(action))
+      const allowed = editOnlyTypeSet.has(schemaType)
+        ? prev.filter(({ action }) => action && editOnlyActions.has(action))
         : prev.map((action) =>
             action.action === "duplicate" ? createDuplicateWithoutSlug(action) : action,
           );

@@ -2,11 +2,11 @@ import { deepStrictEqual } from "node:assert/strict";
 import { test } from "node:test";
 import { createSanitySearchDocuments } from "./sanity-documents";
 
-const EMPTY = { albums: [], classes: [], events: [], faqs: null, policies: null } as const;
+const empty = { albums: [], classes: [], events: [], faqs: null, policies: null } as const;
 
 test("current editor pages are searchable by description and body text; archived ones are not", () => {
   const documents = createSanitySearchDocuments({
-    ...EMPTY,
+    ...empty,
     now: new Date("2026-11-17T18:00:00Z"),
     pages: [
       {

@@ -1,24 +1,24 @@
 import Article from "@components/article";
 import PageBody from "@components/page-body";
 import { H3, MutedP } from "@components/ui/typography";
-import { BASE_TITLE } from "@lib/constants";
-import { PAGE_DESCRIPTIONS } from "@lib/page-descriptions";
+import { baseTitle } from "@lib/constants";
+import { pageDescriptions } from "@lib/page-descriptions";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { PRESIDENTS_MESSAGE_QUERY } from "@lib/sanity/queries";
 import { stegaClean } from "@sanity/client/stega";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-const TITLE = "President's Message";
+const pageTitle = "President's Message";
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | ${TITLE} 📜`,
-  description: PAGE_DESCRIPTIONS.presidentsMessage,
+  title: `${baseTitle} | ${pageTitle} 📜`,
+  description: pageDescriptions.presidentsMessage,
 };
 
 export default function PresidentsMessagePage() {
   return (
-    <Article title={TITLE}>
+    <Article title={pageTitle}>
       <Suspense fallback={<MutedP>Loading the message…</MutedP>}>
         <PresidentsMessage />
       </Suspense>

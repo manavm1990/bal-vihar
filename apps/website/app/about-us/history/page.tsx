@@ -1,14 +1,14 @@
 import Article from "@components/article";
 import { Bq, P, Strong } from "@components/ui/typography";
-import { PAGE_DESCRIPTIONS } from "@lib/page-descriptions";
+import { pageDescriptions } from "@lib/page-descriptions";
 import type { Metadata } from "next";
-import { ABOUT_US_TITLE } from "../constants";
+import { aboutUsTitle } from "../constants";
 
-const TITLE = "History 📜";
+const pageTitle = "History 📜";
 
 export const metadata: Metadata = {
-  title: `${ABOUT_US_TITLE} | ${TITLE}`,
-  description: PAGE_DESCRIPTIONS.history,
+  title: `${aboutUsTitle} | ${pageTitle}`,
+  description: pageDescriptions.history,
 };
 
 export default function HistoryPage() {

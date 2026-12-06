@@ -6,20 +6,20 @@ import { H2 } from "@components/ui/typography";
 import { cn } from "@lib/utils";
 import { Controller, type UseFormRegister } from "react-hook-form";
 import {
-  COLOR_OPTIONS,
-  PAPER_LAYOUTS,
-  PAPER_SIZES,
-  PRINT_FILE_TYPES,
-  PRINT_OPTIONS,
+  colorOptions,
   type PrintRequestInputs,
-  REQUESTER_ROLES,
+  paperLayouts,
+  paperSizes,
+  printFileTypes,
+  printOptions,
+  requesterRoles,
 } from "./types";
 import usePrintRequest from "./use-print-request";
 
 type ChoiceName = "color" | "layout" | "role";
 
-const FILE_ACCEPT = PRINT_FILE_TYPES.join(",");
-const PAPER_SIZE_OPTIONS = PAPER_SIZES.map((size) => ({ value: size, label: size }));
+const fileAccept = printFileTypes.join(",");
+const paperSizeOptions = paperSizes.map((size) => ({ value: size, label: size }));
 
 export default function PrintRequestForm() {
   const {
@@ -64,7 +64,7 @@ export default function PrintRequestForm() {
             <ChoiceGroup
               legend="Your role"
               name="role"
-              choices={REQUESTER_ROLES}
+              choices={requesterRoles}
               register={register}
               error={errors.role?.message}
               className="sm:col-span-2"
@@ -102,14 +102,14 @@ export default function PrintRequestForm() {
             <ChoiceGroup
               legend="Paper layout"
               name="layout"
-              choices={PAPER_LAYOUTS}
+              choices={paperLayouts}
               register={register}
               error={errors.layout?.message}
             />
             <ChoiceGroup
               legend="Color option"
               name="color"
-              choices={COLOR_OPTIONS}
+              choices={colorOptions}
               register={register}
               error={errors.color?.message}
             />
@@ -122,7 +122,7 @@ export default function PrintRequestForm() {
                   label="Paper size"
                   required
                   placeholder="Select a paper size…"
-                  options={PAPER_SIZE_OPTIONS}
+                  options={paperSizeOptions}
                   value={field.value ?? ""}
                   onValueChange={field.onChange}
                   onBlur={field.onBlur}
@@ -142,7 +142,7 @@ export default function PrintRequestForm() {
             <fieldset className="min-w-0 space-y-3 sm:col-span-2">
               <legend className="text-foreground text-sm/6 font-semibold">Other options</legend>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {PRINT_OPTIONS.map((option) => (
+                {printOptions.map((option) => (
                   <Checkbox
                     key={option}
                     id={`option-${option}`.replaceAll(" ", "-").toLowerCase()}
@@ -160,7 +160,7 @@ export default function PrintRequestForm() {
                 <FileField
                   label="File to be printed"
                   name={field.name}
-                  accept={FILE_ACCEPT}
+                  accept={fileAccept}
                   required
                   className="sm:col-span-2"
                   hint="PDF, Word, PowerPoint, JPG or PNG, under 3.5 MB."

@@ -7,7 +7,7 @@ import { useIntentLink, useLink } from "sanity/router";
 import { css, keyframes, styled } from "styled-components";
 import { getAccess } from "../roles";
 import { BRAND } from "../theme";
-import { TASK_GROUPS, type Task, type TaskTarget } from "./tasks";
+import { type Task, type TaskTarget, taskGroups } from "./tasks";
 import useDraftCount from "./use-draft-count";
 
 type LinkProps = { href: string; onClick: MouseEventHandler<HTMLElement> };
@@ -20,10 +20,12 @@ export default function Home() {
   const { canSee, types } = getAccess(user);
   const draftCount = useDraftCount(types);
   const firstName = user?.name?.split(" ")[0];
-  const groups = TASK_GROUPS.map((group) => ({
-    ...group,
-    tasks: group.tasks.filter((task) => canSee(task.section)),
-  })).filter((group) => group.tasks.length > 0);
+  const groups = taskGroups
+    .map((group) => ({
+      ...group,
+      tasks: group.tasks.filter((task) => canSee(task.section)),
+    }))
+    .filter((group) => group.tasks.length > 0);
   const groupStarts = groups.map((_, index) =>
     groups.slice(0, index).reduce((total, group) => total + group.tasks.length, 0),
   );

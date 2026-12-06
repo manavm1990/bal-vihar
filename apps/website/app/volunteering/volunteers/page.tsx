@@ -1,16 +1,16 @@
 import Article from "@components/article";
 import { MutedP } from "@components/ui/typography";
-import { BASE_TITLE } from "@lib/constants";
+import { baseTitle } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { VOLUNTEER_ROSTER_QUERY } from "@lib/sanity/queries";
 import { getVolunteerRosterView } from "@lib/sanity/volunteer-roster";
 import type { Metadata } from "next";
 import VolunteerRoster from "./volunteer-roster.client";
 
-const TITLE = "Our Volunteers";
+const pageTitle = "Our Volunteers";
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | ${TITLE}`,
+  title: `${baseTitle} | ${pageTitle}`,
   description:
     "Thank you to the volunteers who helped run Bal Vihar's events, classes and administration, listed by event and A to Z.",
 };
@@ -20,7 +20,7 @@ export default async function VolunteersPage() {
   const view = getVolunteerRosterView(result?.data);
 
   return (
-    <Article title={TITLE} subtitle={view.schoolYear ?? undefined} className="md:columns-1">
+    <Article title={pageTitle} subtitle={view.schoolYear ?? undefined} className="md:columns-1">
       {view.activities.length === 0 ? (
         <MutedP>Coming soon.</MutedP>
       ) : (

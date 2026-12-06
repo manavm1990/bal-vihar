@@ -4,7 +4,7 @@ import { defineLive, type LivePerspective, resolvePerspectiveFromCookies } from 
 import { client } from "./client";
 import { apiVersion, sanityReadToken } from "./env";
 
-export const SANITY_CONTENT_TAG = "sanity-content"; // * Next cache tag
+export const sanityContentTag = "sanity-content"; // * Next cache tag
 
 export interface DynamicFetchOptions {
   perspective: LivePerspective;
@@ -44,7 +44,7 @@ export async function sanityFetchStaticParams<const QueryString extends string>(
     params,
     perspective: "published",
     stega: false,
-    tags: [SANITY_CONTENT_TAG],
+    tags: [sanityContentTag],
   });
 
   return { data } as const;

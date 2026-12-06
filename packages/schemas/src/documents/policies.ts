@@ -1,7 +1,7 @@
 import { DocumentTextIcon } from "@sanity/icons/DocumentText";
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { describeUnevenRows } from "../field-rules";
-import { createLinkRules, LINK_ANNOTATION } from "../objects/link-annotation";
+import { createLinkRules, linkAnnotation } from "../objects/link-annotation";
 
 const policyBody = () => [
   defineArrayMember({
@@ -16,7 +16,7 @@ const policyBody = () => [
         { title: "Bold", value: "strong" },
         { title: "Italic", value: "em" },
       ],
-      annotations: [LINK_ANNOTATION],
+      annotations: [linkAnnotation],
     },
   }),
   defineArrayMember({

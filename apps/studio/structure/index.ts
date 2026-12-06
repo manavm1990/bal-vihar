@@ -1,5 +1,5 @@
-import { getToday, isAdminView, SINGLETON_IDS } from "@bv/schemas";
-import { API_VERSION } from "@bv/schemas/constants";
+import { getToday, isAdminView, singletonIds } from "@bv/schemas";
+import { apiVersion } from "@bv/schemas/constants";
 import { BookIcon } from "@sanity/icons/Book";
 import { CalendarIcon } from "@sanity/icons/Calendar";
 import { ClockIcon } from "@sanity/icons/Clock";
@@ -23,8 +23,8 @@ import type {
   StructureResolver,
   StructureResolverContext,
 } from "sanity/structure";
-import { getAccess, type SectionId, UNPUBLISHED_FILTER } from "../roles";
-import { UPLOADS } from "../templates";
+import { getAccess, type SectionId, unpublishedFilter } from "../roles";
+import { uploads } from "../templates";
 
 interface SectionContext {
   classes: readonly string[] | null;
@@ -33,13 +33,13 @@ interface SectionContext {
 
 interface Section {
   create: (S: StructureBuilder, context: SectionContext) => ListItemBuilder;
-  group: (typeof GROUPS)[number];
+  group: (typeof groups)[number];
   id: SectionId;
 }
 
-const GROUPS = ["After each class", "Now and then", "Once a year"] as const;
-const PAGE_END = "coalesce(showUntil, event->date)";
-const SECTIONS = [
+const groups = ["After each class", "Now and then", "Once a year"] as const;
+const pageEnd = "coalesce(showUntil, event->date)";
+const sections = [
   {
     id: "classes",
     group: "After each class",
@@ -82,7 +82,7 @@ const SECTIONS = [
               createUploadItem({
                 S,
                 title: "Add events from a spreadsheet",
-                upload: UPLOADS.calendar,
+                upload: uploads.calendar,
               }),
             ]),
         ),
@@ -102,13 +102,13 @@ const SECTIONS = [
                 S,
                 title: "Current",
                 type: "page",
-                filter: `!defined(${PAGE_END}) || ${PAGE_END} >= $today`,
+                filter: `!defined(${pageEnd}) || ${pageEnd} >= $today`,
               }),
               createDatedItem({
                 S,
                 title: "Archived",
                 type: "page",
-                filter: `${PAGE_END} < $today`,
+                filter: `${pageEnd} < $today`,
               }),
             ]),
         ),
@@ -182,7 +182,7 @@ const SECTIONS = [
               createUploadItem({
                 S,
                 title: "Replace the whole list from a spreadsheet",
-                upload: UPLOADS.volunteerRoster,
+                upload: uploads.volunteerRoster,
               }),
             ]),
         ),
@@ -236,7 +236,7 @@ const SECTIONS = [
 
 export const structure: StructureResolver = (S, { currentUser, getClient }) => {
   const { canSee, classes, types } = getAccess(currentUser);
-  const visible = SECTIONS.filter(({ id }) => canSee(id));
+  const visible = sections.filter(({ id }) => canSee(id));
 
   return S.list()
     .title("Edit the website")
@@ -248,11 +248,11 @@ export const structure: StructureResolver = (S, { currentUser, getClient }) => {
         .child(
           S.documentList()
             .title("Edits waiting for Publish")
-            .filter(UNPUBLISHED_FILTER)
+            .filter(unpublishedFilter)
             .params({ types })
             .defaultOrdering([{ field: "_updatedAt", direction: "desc" }]),
         ),
-      ...GROUPS.flatMap((group) => {
+      ...groups.flatMap((group) => {
         const items = visible.filter((section) => section.group === group);
 
         return !items.length
@@ -292,7 +292,7 @@ function createClassesItem({ S, classes, getClient }: SectionContext & { S: Stru
       !onlyClass
         ? list
         : async () => {
-            const id = await getClient({ apiVersion: API_VERSION }).fetch<string | null>(
+            const id = await getClient({ apiVersion: apiVersion }).fetch<string | null>(
               `*[_type == "classPage" && slug.current == $slug][0]._id`,
               { slug: onlyClass },
             );
@@ -336,13 +336,13 @@ const createSingletonItem = ({
 }: {
   S: StructureBuilder;
   title: string;
-  type: keyof typeof SINGLETON_IDS;
+  type: keyof typeof singletonIds;
   icon: typeof UsersIcon;
 }) =>
   S.listItem()
     .title(title)
     .icon(icon)
-    .child(S.document().schemaType(type).documentId(SINGLETON_IDS[type]).title(title));
+    .child(S.document().schemaType(type).documentId(singletonIds[type]).title(title));
 
 const createUploadItem = ({
   S,
@@ -351,7 +351,7 @@ const createUploadItem = ({
 }: {
   S: StructureBuilder;
   title: string;
-  upload: (typeof UPLOADS)[keyof typeof UPLOADS];
+  upload: (typeof uploads)[keyof typeof uploads];
 }) =>
   S.listItem()
     .title(title)

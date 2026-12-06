@@ -1,4 +1,4 @@
-import { ADMIN_OFFICE, ORGANIZATION_NAME, REGISTRATION_URL, SCHOOL_LOCATION } from "@lib/constants";
+import { adminOffice, organizationName, registrationUrl, schoolLocation } from "@lib/constants";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { Small } from "../ui/typography";
@@ -6,13 +6,13 @@ import Links from "./links.client";
 
 const LINK_CLASS_NAME = "text-primary underline-offset-4 hover:underline";
 
-const QUICK_LINKS = [
+const quickLinks = [
   { href: "/new-families", label: "New families" },
   { href: "/about-us", label: "About us" },
   { href: "/education", label: "Programs" },
   { href: "/volunteering", label: "Volunteer" },
   { href: "/questions", label: "Contact" },
-  { href: REGISTRATION_URL, label: "Enroll" },
+  { href: registrationUrl, label: "Enroll" },
 ] as const;
 
 export default async function Footer() {
@@ -27,12 +27,12 @@ export default async function Footer() {
             Bal Vihar of St. Louis
           </h2>
           <address className="not-italic text-sm text-navy-200">
-            {SCHOOL_LOCATION.name}
+            {schoolLocation.name}
             <br />
-            {SCHOOL_LOCATION.streetAddress}
+            {schoolLocation.streetAddress}
             <br />
-            {SCHOOL_LOCATION.addressLocality}, {SCHOOL_LOCATION.addressRegion}{" "}
-            {SCHOOL_LOCATION.postalCode}
+            {schoolLocation.addressLocality}, {schoolLocation.addressRegion}{" "}
+            {schoolLocation.postalCode}
             <br />
             <a
               href="https://maps.google.com/?q=Hindu+Temple+Community+Center+725+Weidman+Road+Ballwin+MO+63011"
@@ -52,8 +52,8 @@ export default async function Footer() {
             </a>
           </p>
           <p className="text-sm text-navy-200">
-            <a href={`tel:${ADMIN_OFFICE.phoneHref}`} className={LINK_CLASS_NAME}>
-              {ADMIN_OFFICE.phoneDisplay}
+            <a href={`tel:${adminOffice.phoneHref}`} className={LINK_CLASS_NAME}>
+              {adminOffice.phoneDisplay}
             </a>
           </p>
         </div>
@@ -61,7 +61,7 @@ export default async function Footer() {
         <div className="space-y-3">
           <h2 className="font-display text-xl text-white">Quick links</h2>
           <ul className="space-y-2 text-sm">
-            {QUICK_LINKS.map((link) => (
+            {quickLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={LINK_CLASS_NAME}>
                   {link.label}
@@ -77,9 +77,9 @@ export default async function Footer() {
 
         <div className="space-y-4">
           <div className="space-y-1">
-            <p>{ORGANIZATION_NAME} is a 501(c)(3) nonprofit organization.</p>
+            <p>{organizationName} is a 501(c)(3) nonprofit organization.</p>
             <p>
-              © {new Date().getFullYear()} {ORGANIZATION_NAME}. All rights reserved.
+              © {new Date().getFullYear()} {organizationName}. All rights reserved.
             </p>
           </div>
 

@@ -3,7 +3,7 @@ import type { QueryParams } from "next-sanity";
 import {
   type DynamicFetchOptions,
   getDynamicFetchOptions,
-  SANITY_CONTENT_TAG,
+  sanityContentTag,
   sanityFetch,
 } from "./live";
 
@@ -11,7 +11,7 @@ interface FetchOptions {
   stega?: boolean;
 }
 
-const PUBLISHED: DynamicFetchOptions = { perspective: "published", stega: false };
+const publishedOptions: DynamicFetchOptions = { perspective: "published", stega: false };
 
 async function fetchCachedSanity<const QueryString extends string>(
   query: QueryString,
@@ -20,7 +20,7 @@ async function fetchCachedSanity<const QueryString extends string>(
 ) {
   "use cache";
 
-  const { data } = await sanityFetch({ query, params, tags: [SANITY_CONTENT_TAG], ...options });
+  const { data } = await sanityFetch({ query, params, tags: [sanityContentTag], ...options });
 
   return { data } as const;
 }
@@ -42,7 +42,7 @@ async function fetchSanityResult<const QueryString extends string>(
   { stega = true }: FetchOptions = {},
 ) {
   const { isEnabled: isDraftMode } = await draftMode();
-  const dynamic = isDraftMode ? await getDynamicFetchOptions() : PUBLISHED;
+  const dynamic = isDraftMode ? await getDynamicFetchOptions() : publishedOptions;
 
   return fetchCachedSanity(query, params, { ...dynamic, stega: dynamic.stega && stega });
 }

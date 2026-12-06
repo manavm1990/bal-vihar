@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs";
 import { basename, join, sep } from "node:path";
 import { getCachedNow } from "@lib/clock";
-import { SITE_URL } from "@lib/constants";
+import { siteUrl } from "@lib/constants";
 import { client } from "@lib/sanity/client";
 import { getCurrentPages } from "@lib/sanity/pages";
 import {
@@ -12,7 +12,7 @@ import {
 } from "@lib/sanity/queries";
 import type { MetadataRoute } from "next";
 
-const APP_DIR = join(process.cwd(), "app");
+const appDir = join(process.cwd(), "app");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [classPages, events, albums, pages, now] = await Promise.all([
@@ -35,7 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [...getStaticRoutes(), ...classRoutes, ...pageRoutes, ...eventRoutes, ...photoRoutes].map(
     (route) => ({
-      url: `${SITE_URL}${route === "/" ? "" : route}`,
+      url: `${siteUrl}${route === "/" ? "" : route}`,
     }),
   );
 }
@@ -48,7 +48,7 @@ const getRoutePath = (pageFile: string) =>
     .join("/")}`;
 
 const getStaticRoutes = () =>
-  readdirSync(APP_DIR, { encoding: "utf8", recursive: true })
+  readdirSync(appDir, { encoding: "utf8", recursive: true })
     .filter((file) => basename(file) === "page.tsx" && !file.includes("["))
     .map(getRoutePath)
     .sort();

@@ -1,12 +1,12 @@
 type User = { roles: { name: string }[] } | null | undefined;
 
-const HAS_SCHEME = /^[a-z][a-z0-9+.-]*:/i;
-const SITE_HOSTS = ["balvihar-stlouis.com", "www.balvihar-stlouis.com"];
+const hasScheme = /^[a-z][a-z0-9+.-]*:/i;
+const siteHosts = ["balvihar-stlouis.com", "www.balvihar-stlouis.com"];
 
-export const VIEW_AS_KEY = "bv-studio-view-as";
+export const viewAsKey = "bv-studio-view-as";
 
 export const describeMissingSlash = (href: unknown) =>
-  typeof href !== "string" || href === "" || HAS_SCHEME.test(href) || /^[/#]/.test(href)
+  typeof href !== "string" || href === "" || hasScheme.test(href) || /^[/#]/.test(href)
     ? null
     : "Start links to this site with /, like /calendar. For other sites, paste the full address starting with https://.";
 
@@ -41,7 +41,7 @@ export const getFirstSegment = (path: string) => path.split(/[/?#]/)[1] ?? "";
 
 export function getViewAs() {
   try {
-    return globalThis.localStorage?.getItem(VIEW_AS_KEY) ?? null;
+    return globalThis.localStorage?.getItem(viewAsKey) ?? null;
   } catch {
     return null;
   }
@@ -61,7 +61,7 @@ export function parseSitePath(href: unknown) {
   if (!URL.canParse(href)) return null;
 
   const { hash, hostname, pathname, search } = new URL(href);
-  return SITE_HOSTS.includes(hostname) ? `${pathname}${search}${hash}` : null;
+  return siteHosts.includes(hostname) ? `${pathname}${search}${hash}` : null;
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

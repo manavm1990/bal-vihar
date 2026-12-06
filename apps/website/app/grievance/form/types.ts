@@ -1,7 +1,7 @@
 import { BaseFormSchema } from "@lib/form";
 import * as v from "valibot";
 
-export const GRIEVANCE_ASSOCIATIONS = ["Teacher", "Parent", "Volunteer", "Other"] as const;
+export const grievanceAssociations = ["Teacher", "Parent", "Volunteer", "Other"] as const;
 
 export const GrievanceFormSchema = v.object({
   fullName: v.pipe(
@@ -13,7 +13,7 @@ export const GrievanceFormSchema = v.object({
   email: BaseFormSchema.entries.email,
   association: v.pipe(
     v.string(),
-    v.picklist(GRIEVANCE_ASSOCIATIONS, "Please choose your association with Bal Vihar."),
+    v.picklist(grievanceAssociations, "Please choose your association with Bal Vihar."),
   ),
   grievanceAgainst: v.pipe(
     v.string(),

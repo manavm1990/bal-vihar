@@ -1,7 +1,7 @@
 import { DisableDraftMode } from "@components/disable-draft-mode.client";
 import Footer from "@components/footer";
 import Header from "@components/header";
-import { BASE_TITLE, DESCRIPTION, ORGANIZATION_LEGAL_NAME, SITE_URL } from "@lib/constants";
+import { baseTitle, organizationLegalName, siteDescription, siteUrl } from "@lib/constants";
 import { SanityLive } from "@lib/sanity/live";
 import { createJsonLd } from "@lib/utils";
 import type { Metadata } from "next";
@@ -10,8 +10,8 @@ import { draftMode } from "next/headers";
 import { VisualEditing } from "next-sanity/visual-editing";
 import "./globals.css";
 
-const TITLE = ORGANIZATION_LEGAL_NAME;
-const FULL_TITLE = `${BASE_TITLE} | ${TITLE}`;
+const siteTitle = organizationLegalName;
+const fullTitle = `${baseTitle} | ${siteTitle}`;
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -26,15 +26,15 @@ const baloo = Baloo_2({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: FULL_TITLE,
-  description: DESCRIPTION,
-  applicationName: BASE_TITLE,
+  metadataBase: new URL(siteUrl),
+  title: fullTitle,
+  description: siteDescription,
+  applicationName: baseTitle,
   alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: BASE_TITLE,
+    siteName: baseTitle,
   },
 };
 
@@ -48,7 +48,7 @@ export default async function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
       <body className={`${poppins.variable} ${baloo.variable} font-sans`}>
-        <script type="application/ld+json">{JSON.stringify(createJsonLd(TITLE))}</script>
+        <script type="application/ld+json">{JSON.stringify(createJsonLd(siteTitle))}</script>
 
         <a
           href="#main-content"

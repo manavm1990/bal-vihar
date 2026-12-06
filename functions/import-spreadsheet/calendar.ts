@@ -15,7 +15,7 @@ export interface Problem {
   row: number;
 }
 
-const EVENT_TYPES = new Map([
+const eventTypes = new Map([
   ["celebration", "celebration"],
   ["holiday", "holiday"],
   ["project", "project"],
@@ -27,7 +27,7 @@ const EVENT_TYPES = new Map([
   ["special event", "special"],
 ]);
 
-const GENERIC_WORDS = new Set(["class", "classes", "event", "regular", "special"]);
+const genericWords = new Set(["class", "classes", "event", "regular", "special"]);
 
 function formatDate(year: number, month: number, day: number) {
   const date = new Date(Date.UTC(year, month - 1, day));
@@ -52,7 +52,7 @@ const listNameWords = (title: string) =>
   title
     .toLowerCase()
     .split(/[^a-z0-9]+/)
-    .filter((word) => word.length >= 4 && !GENERIC_WORDS.has(word));
+    .filter((word) => word.length >= 4 && !genericWords.has(word));
 
 const padTwo = (value: number) => String(value).padStart(2, "0");
 
@@ -126,7 +126,7 @@ export function parseCalendarEvents(rows: Row[]) {
     const title = toText(row[titleColumn]);
     const date = parseDate(row[dateColumn]);
     const kind = toText(row[kindColumn]);
-    const eventType = kind ? EVENT_TYPES.get(kind.toLowerCase()) : "regular";
+    const eventType = kind ? eventTypes.get(kind.toLowerCase()) : "regular";
 
     if (!title) problems.push({ row: sheetRow, reason: "it has no name" });
     else if (!date) problems.push({ row: sheetRow, reason: "the date is missing or not a date" });

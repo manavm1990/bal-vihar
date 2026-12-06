@@ -1,10 +1,10 @@
 import { cn } from "@lib/utils";
-import { SVG_PROPS } from "./constants";
+import { svgProps } from "./constants";
 import type { IconProps } from "./icons.types";
 
 export default function BuildingOffice({ className }: IconProps) {
   return (
-    <svg {...SVG_PROPS} className={cn("inline-block size-6", className)}>
+    <svg {...svgProps} className={cn("inline-block size-6", className)}>
       <title>Building office</title>
       <path
         strokeLinecap="round"

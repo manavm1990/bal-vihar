@@ -12,7 +12,7 @@ interface Area {
   note?: string;
 }
 
-const LEFT_COLUMN: readonly Area[] = [
+const leftColumn: readonly Area[] = [
   { id: "room-6", name: "Room 6" },
   { id: "room-5", name: "Room 5" },
   { id: "room-4", name: "Room 4" },
@@ -21,7 +21,7 @@ const LEFT_COLUMN: readonly Area[] = [
   { id: "room-1", name: "Room 1", note: "Y3" },
 ];
 
-const RIGHT_COLUMN: readonly Area[] = [
+const rightColumn: readonly Area[] = [
   { id: "room-9", name: "Room 9" },
   { name: "Teachers’ lounge" },
   { id: "room-10", name: "Room 10" },
@@ -30,15 +30,15 @@ const RIGHT_COLUMN: readonly Area[] = [
   { id: "room-13", name: "Room 13", note: "Y1" },
 ];
 
-const BOTTOM_ROW: readonly Area[] = [
+const bottomRow: readonly Area[] = [
   { name: "Library" },
   { name: "Y4 community service" },
   { name: "Parents’ lounge" },
 ];
 
-const NAMED_AREAS: readonly Area[] = [
-  ...LEFT_COLUMN,
-  ...RIGHT_COLUMN,
+const namedAreas: readonly Area[] = [
+  ...leftColumn,
+  ...rightColumn,
   { id: "room-8", name: "Room 8 (stage)" },
   { id: "hall-1", name: "Hall area 1" },
   { id: "hall-2", name: "Hall area 2" },
@@ -54,7 +54,7 @@ export default function FloorPlan({ groupLabel, labels }: FloorPlanProps) {
     <figure className="max-w-3xl space-y-3">
       <figcaption className="font-medium">{describe(groupLabel, labels)}</figcaption>
       <div aria-hidden="true" className="grid grid-cols-[1fr_2fr_1fr] gap-x-2 sm:gap-x-6">
-        <Column areas={LEFT_COLUMN} labels={labels} />
+        <Column areas={leftColumn} labels={labels} />
         <div className="flex flex-col justify-between gap-4">
           <div className="space-y-2">
             <Tile area={{ id: "room-8", name: "Stage area, Room 8" }} labels={labels} />
@@ -62,12 +62,12 @@ export default function FloorPlan({ groupLabel, labels }: FloorPlanProps) {
             <Tile area={{ id: "hall-2", name: "Hall area 2" }} labels={labels} />
           </div>
           <div className="grid grid-cols-3 gap-2">
-            {BOTTOM_ROW.map((area) => (
+            {bottomRow.map((area) => (
               <Tile key={area.name} area={area} labels={labels} />
             ))}
           </div>
         </div>
-        <Column areas={RIGHT_COLUMN} labels={labels} />
+        <Column areas={rightColumn} labels={labels} />
       </div>
     </figure>
   );
@@ -114,7 +114,7 @@ function Tile({ area, labels }: TileProps) {
 }
 
 function describe(groupLabel: string, labels: RoomLabels) {
-  const parts = NAMED_AREAS.flatMap((area) => {
+  const parts = namedAreas.flatMap((area) => {
     const roomLabels = area.id ? labels[area.id] : undefined;
     return roomLabels?.length ? [`${area.name} (${roomLabels.join(", ")})`] : [];
   });

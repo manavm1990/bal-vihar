@@ -1,4 +1,4 @@
-const AUGUST = 8;
+const august = 8;
 
 const formatSchoolYear = (start: number) => `${start}-${String(start + 1).slice(2)}`;
 
@@ -17,10 +17,10 @@ function getStartYear(date: string) {
   const year = Number(date.slice(0, 4));
   const month = Number(date.slice(5, 7));
 
-  return month >= AUGUST ? year : year - 1;
+  return month >= august ? year : year - 1;
 }
 
-export const SCHOOL_YEARS = [
+export const schoolYears = [
   formatSchoolYear(getStartYear(getToday()) + 1),
   formatSchoolYear(getStartYear(getToday())),
   formatSchoolYear(getStartYear(getToday()) - 1),

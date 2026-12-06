@@ -1,18 +1,18 @@
 import PolicySection from "@components/policy-section";
 import SectionNav from "@components/section-nav";
 import { H1, LeadP, MutedP } from "@components/ui/typography";
-import { PAGE_DESCRIPTIONS } from "@lib/page-descriptions";
+import { pageDescriptions } from "@lib/page-descriptions";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { getPolicies } from "@lib/sanity/policies";
 import { POLICIES_QUERY } from "@lib/sanity/queries";
 import type { Metadata } from "next";
-import { ABOUT_US_TITLE } from "../constants";
+import { aboutUsTitle } from "../constants";
 
-const TITLE = "Policies & Procedures 📜";
+const pageTitle = "Policies & Procedures 📜";
 
 export const metadata: Metadata = {
-  title: `${ABOUT_US_TITLE} | ${TITLE}`,
-  description: PAGE_DESCRIPTIONS.policies,
+  title: `${aboutUsTitle} | ${pageTitle}`,
+  description: pageDescriptions.policies,
 };
 
 export default async function PoliciesProceduresPage() {
@@ -21,7 +21,7 @@ export default async function PoliciesProceduresPage() {
 
   return (
     <div className="space-y-8 [&_h5]:mt-2 [&_ul]:my-2">
-      <H1>{TITLE}</H1>
+      <H1>{pageTitle}</H1>
 
       {intro && <LeadP>{intro}</LeadP>}
 

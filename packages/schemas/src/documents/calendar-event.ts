@@ -1,8 +1,8 @@
 import { CalendarIcon } from "@sanity/icons/Calendar";
 import { defineField, defineType, getPublishedId, type ValidationContext } from "sanity";
-import { API_VERSION } from "../constants";
+import { apiVersion } from "../constants";
 
-const EVENT_TYPES = [
+const eventTypes = [
   { title: "Regular classes", value: "regular", label: "Classes" },
   { title: "Special event", value: "special", label: "Special" },
   { title: "Celebration", value: "celebration", label: "Celebration" },
@@ -16,7 +16,7 @@ async function checkSameDayTwin(date: string | undefined, context: ValidationCon
 
   const publishedId = getPublishedId(context.document._id);
   const twin = await context
-    .getClient({ apiVersion: API_VERSION })
+    .getClient({ apiVersion: apiVersion })
     .fetch<string | null>(
       `*[_type == "calendarEvent" && date == $date && lower(title) == lower($title) && !(_id in [$published, $draft])][0].title`,
       { date, title: title.trim(), published: publishedId, draft: `drafts.${publishedId}` },
@@ -86,7 +86,7 @@ export const calendarEvent = defineType({
       type: "string",
       description: "Used for grouping on the site.",
       options: {
-        list: EVENT_TYPES.map(({ title, value }) => ({ title, value })),
+        list: eventTypes.map(({ title, value }) => ({ title, value })),
         layout: "radio",
       },
       initialValue: "regular",
@@ -124,7 +124,7 @@ export const calendarEvent = defineType({
             year: "numeric",
           })
         : "No date";
-      const kind = EVENT_TYPES.find((type) => type.value === eventType)?.label ?? "Classes";
+      const kind = eventTypes.find((type) => type.value === eventType)?.label ?? "Classes";
       return {
         title: title || "Untitled event",
         subtitle: `${eventDate} · ${location || "Location TBD"} · ${kind}`,

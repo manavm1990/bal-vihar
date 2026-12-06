@@ -5,14 +5,14 @@ import { FileField, FormField, FormSubmit, Select } from "@components/ui/fields"
 import { FormSuccess } from "@components/ui/form-success.client";
 import { H2 } from "@components/ui/typography";
 import { Controller, useFieldArray } from "react-hook-form";
-import { EXPENSE_CATEGORIES, MAX_EXPENSES, RECEIPT_TYPES } from "./types";
-import useExpense, { EMPTY_EXPENSE } from "./use-expense";
+import { expenseCategories, MAX_EXPENSES, receiptTypes } from "./types";
+import useExpense, { emptyExpense } from "./use-expense";
 
-const CATEGORY_OPTIONS = EXPENSE_CATEGORIES.map((category) => ({
+const categoryOptions = expenseCategories.map((category) => ({
   value: category,
   label: category,
 }));
-const RECEIPT_ACCEPT = RECEIPT_TYPES.join(",");
+const receiptAccept = receiptTypes.join(",");
 
 export default function ExpenseForm() {
   const expense = useExpense();
@@ -131,7 +131,7 @@ export default function ExpenseForm() {
                         label="Category"
                         required
                         placeholder="Select a category…"
-                        options={CATEGORY_OPTIONS}
+                        options={categoryOptions}
                         value={field.value}
                         onValueChange={field.onChange}
                         onBlur={field.onBlur}
@@ -154,7 +154,7 @@ export default function ExpenseForm() {
                       <FileField
                         label="Receipt"
                         name={receipt.name}
-                        accept={RECEIPT_ACCEPT}
+                        accept={receiptAccept}
                         required
                         className="sm:col-span-2"
                         hint="JPG, PNG or PDF. All receipts together must be under 3.5 MB."
@@ -194,7 +194,7 @@ export default function ExpenseForm() {
             variant="outline"
             disabled={fields.length >= MAX_EXPENSES}
             onClick={() => {
-              append(EMPTY_EXPENSE);
+              append(emptyExpense);
             }}
           >
             Add another expense

@@ -34,7 +34,7 @@ interface PageCardsValue {
   cards?: { _key: string; title?: string; text?: string; href?: string }[];
 }
 
-const PAGE_BODY_COMPONENTS: ComponentProps<typeof PortableText>["components"] = {
+const pageBodyComponents: ComponentProps<typeof PortableText>["components"] = {
   block: {
     normal: ({ children }) => <P>{children}</P>,
     h2: ({ children }) => (
@@ -80,7 +80,7 @@ interface PageBodyProps {
 export default function PageBody({ value }: PageBodyProps) {
   return (
     <div className="space-y-4">
-      <PortableText value={value} components={PAGE_BODY_COMPONENTS} />
+      <PortableText value={value} components={pageBodyComponents} />
     </div>
   );
 }
@@ -102,7 +102,7 @@ function PageAccordion({ accordion }: PageAccordionProps) {
         <AccordionItem key={item._key} value={item._key}>
           <AccordionTrigger>{item.title}</AccordionTrigger>
           <AccordionContent className="space-y-3 pr-4 sm:pr-12">
-            <PortableText value={item.body ?? []} components={PAGE_BODY_COMPONENTS} />
+            <PortableText value={item.body ?? []} components={pageBodyComponents} />
           </AccordionContent>
         </AccordionItem>
       ))}

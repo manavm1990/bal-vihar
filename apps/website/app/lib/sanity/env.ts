@@ -1,4 +1,4 @@
-import { API_VERSION } from "@bv/schemas/constants";
+import { apiVersion } from "@bv/schemas/constants";
 
 const DEFAULT_DATASET = "production";
 const DATASET = process.env["NEXT_PUBLIC_SANITY_DATASET"] ?? DEFAULT_DATASET;
@@ -8,7 +8,7 @@ const PROJECT_ID = process.env["NEXT_PUBLIC_SANITY_PROJECT_ID"] ?? DEFAULT_PROJE
 const SANITY_READ_TOKEN = process.env["SANITY_API_READ_TOKEN"];
 
 export {
-  API_VERSION as apiVersion,
+  apiVersion,
   DATASET as dataset,
   PROJECT_ID as projectId,
   SANITY_READ_TOKEN as sanityReadToken,

@@ -8,7 +8,7 @@ import { usePaneRouter } from "sanity/structure";
 import MemberInput from "./member-input";
 import PublishBanner from "./publish-banner";
 
-const MEMBER_TYPE = "studioMember";
+const memberType = "studioMember";
 
 export default function FormInput(props: InputProps) {
   if (isObjectInputProps(props) && isMemberType(props.schemaType))
@@ -43,6 +43,6 @@ function DocumentNav() {
 }
 
 const isMemberType = (schemaType: { name: string; type?: { name: string } }) =>
-  schemaType.name === MEMBER_TYPE || schemaType.type?.name === MEMBER_TYPE;
+  schemaType.name === memberType || schemaType.type?.name === memberType;
 
 const selectTool = (state: RouterState) => state["tool"];

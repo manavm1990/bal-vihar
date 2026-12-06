@@ -3,13 +3,13 @@ import { type DefaultValues, useWatch } from "react-hook-form";
 import { submitPrintRequest } from "./actions";
 import { createPrintRequestFormData } from "./data";
 import {
-  CUSTOM_PAPER_SIZE,
+  customPaperSize,
   type PrintRequestInputs,
   type PrintRequestOutput,
   PrintRequestSchema,
 } from "./types";
 
-const DEFAULT_VALUES: DefaultValues<PrintRequestInputs> = {
+const defaultValues: DefaultValues<PrintRequestInputs> = {
   name: "",
   email: "",
   dueDate: "",
@@ -24,10 +24,10 @@ const DEFAULT_VALUES: DefaultValues<PrintRequestInputs> = {
 export default function usePrintRequest() {
   const form = useActionForm<PrintRequestInputs, PrintRequestOutput>({
     schema: PrintRequestSchema,
-    defaultValues: DEFAULT_VALUES,
+    defaultValues: defaultValues,
     action: (values) => submitPrintRequest(createPrintRequestFormData(values)),
   });
   const paperSize = useWatch({ control: form.control, name: "paperSize" });
 
-  return { ...form, isCustomSize: paperSize === CUSTOM_PAPER_SIZE } as const;
+  return { ...form, isCustomSize: paperSize === customPaperSize } as const;
 }

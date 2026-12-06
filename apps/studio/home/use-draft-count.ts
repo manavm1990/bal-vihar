@@ -1,12 +1,12 @@
-import { API_VERSION } from "@bv/schemas/constants";
+import { apiVersion } from "@bv/schemas/constants";
 import { useEffect, useState } from "react";
 import { useClient } from "sanity";
-import { UNPUBLISHED_FILTER } from "../roles";
+import { unpublishedFilter } from "../roles";
 
 const REFRESH_DELAY_MS = 1500;
 
 export default function useDraftCount(types: readonly string[]) {
-  const client = useClient({ apiVersion: API_VERSION });
+  const client = useClient({ apiVersion: apiVersion });
   const [count, setCount] = useState(0);
   const typesKey = types.join(",");
 
@@ -18,7 +18,7 @@ export default function useDraftCount(types: readonly string[]) {
     function refresh() {
       const request = ++latestRequest;
       return client
-        .fetch<number>(`count(*[${UNPUBLISHED_FILTER}])`, params, { perspective: "drafts" })
+        .fetch<number>(`count(*[${unpublishedFilter}])`, params, { perspective: "drafts" })
         .then(
           (next) => {
             if (request === latestRequest) setCount(next);

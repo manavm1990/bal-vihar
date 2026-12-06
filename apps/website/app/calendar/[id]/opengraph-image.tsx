@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { BASE_TITLE, ORGANIZATION_LEGAL_NAME } from "@lib/constants";
+import { baseTitle, organizationLegalName } from "@lib/constants";
 import { fetchCalendarEvent } from "@lib/sanity/calendar-event";
 import { formatCalendarEventMeta } from "@lib/sanity/map-calendar-events";
 import { ImageResponse } from "next/og";
@@ -8,7 +8,7 @@ import DefaultImage, { size } from "../../opengraph-image";
 
 export { contentType, size } from "../../opengraph-image";
 
-export const alt = `${BASE_TITLE} calendar event`;
+export const alt = `${baseTitle} calendar event`;
 
 const COLORS = {
   saffron: "#FF9933",
@@ -72,8 +72,8 @@ export default async function Image({ params }: ImageProps) {
       >
         <img src={logoSrc} alt="" width={78} height={75} />
         <div style={{ display: "flex", flexDirection: "column", fontSize: 28, color: COLORS.gray }}>
-          <div style={{ fontWeight: 700, color: COLORS.navy }}>{BASE_TITLE}</div>
-          <div>{ORGANIZATION_LEGAL_NAME}</div>
+          <div style={{ fontWeight: 700, color: COLORS.navy }}>{baseTitle}</div>
+          <div>{organizationLegalName}</div>
         </div>
       </div>
     </div>,

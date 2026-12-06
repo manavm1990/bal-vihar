@@ -2,9 +2,9 @@ import { LockIcon } from "@sanity/icons/Lock";
 import { UserIcon } from "@sanity/icons/User";
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { isAdministrator } from "../field-rules";
-import { STUDIO_ROLES } from "../studio-roles";
+import { studioRoles } from "../studio-roles";
 
-const MEMBER_FIELDS = [
+const memberFields = [
   defineField({ name: "id", title: "Sanity user ID", type: "string" }),
   defineField({ name: "name", title: "Name", type: "string" }),
 ];
@@ -20,13 +20,13 @@ const getMemberId = (person: unknown) =>
     ? person.member.id
     : null;
 
-const getRoleTitle = (role: unknown) => STUDIO_ROLES.find(({ value }) => value === role)?.title;
+const getRoleTitle = (role: unknown) => studioRoles.find(({ value }) => value === role)?.title;
 
 export const studioMember = defineType({
   name: "studioMember",
   title: "Person",
   type: "object",
-  fields: MEMBER_FIELDS,
+  fields: memberFields,
   validation: (rule) =>
     rule.custom((value) => (getMemberId({ member: value }) ? true : "Pick a person.")),
 });
@@ -62,7 +62,7 @@ export const studioAccess = defineType({
               name: "role",
               title: "Sees",
               type: "string",
-              options: { list: [...STUDIO_ROLES], layout: "radio" },
+              options: { list: [...studioRoles], layout: "radio" },
               validation: (rule) => rule.required().error("Pick what this person sees."),
             }),
             defineField({

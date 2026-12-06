@@ -1,7 +1,7 @@
 import { ImagesIcon } from "@sanity/icons/Images";
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { hasSlug, isAdminView } from "../field-rules";
-import { getCurrentSchoolYear, SCHOOL_YEARS } from "../school-years";
+import { getCurrentSchoolYear, schoolYears } from "../school-years";
 
 const describePhotoCount = (photos: unknown) => {
   const count = Array.isArray(photos) ? photos.length : 0;
@@ -42,7 +42,7 @@ export const photoAlbum = defineType({
       type: "string",
       description:
         "Starts as the current school year. The newest year is listed first on the Photos page.",
-      options: { list: SCHOOL_YEARS, layout: "dropdown" },
+      options: { list: schoolYears, layout: "dropdown" },
       initialValue: getCurrentSchoolYear,
       validation: (rule) => rule.required().error("Pick the school year."),
     }),

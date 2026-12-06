@@ -1,18 +1,18 @@
 import { defineArrayMember, defineField, type UrlRule, type ValidationContext } from "sanity";
-import { API_VERSION } from "../constants";
+import { apiVersion } from "../constants";
 import { describeMissingSlash, getFirstSegment, parseSitePath } from "../field-rules";
-import { RESERVED_SLUGS } from "../route-config";
+import { reservedSlugs } from "../route-config";
 
-const LINK_SCHEMES = ["http", "https", "mailto", "tel"];
-const PUBLIC_FOLDERS = ["documents"];
+const linkSchemes = ["http", "https", "mailto", "tel"];
+const publicFolders = ["documents"];
 
 export const createLinkRules = (rule: UrlRule) => [
-  rule.uri({ allowRelative: true, scheme: LINK_SCHEMES }),
+  rule.uri({ allowRelative: true, scheme: linkSchemes }),
   rule.custom((href) => describeMissingSlash(href) ?? true),
   rule.custom(checkSitePage).warning(),
 ];
 
-export const LINK_ANNOTATION = defineArrayMember({
+export const linkAnnotation = defineArrayMember({
   name: "link",
   title: "Link",
   type: "object",
@@ -37,7 +37,7 @@ async function checkSitePage(href: string | undefined, context: ValidationContex
   if (segment === "" || isKnownRoute(segment)) return true;
 
   const pages = await context
-    .getClient({ apiVersion: API_VERSION })
+    .getClient({ apiVersion: apiVersion })
     .fetch<number>(`count(*[_type == "page" && slug.current == $slug])`, { slug: segment });
 
   return pages > 0
@@ -46,4 +46,4 @@ async function checkSitePage(href: string | undefined, context: ValidationContex
 }
 
 const isKnownRoute = (segment: string) =>
-  PUBLIC_FOLDERS.includes(segment) || RESERVED_SLUGS.some((route) => route === segment);
+  publicFolders.includes(segment) || reservedSlugs.some((route) => route === segment);

@@ -3,10 +3,10 @@
 import { FormField, FormSubmit, Select } from "@components/ui/fields";
 import { FormSuccess } from "@components/ui/form-success.client";
 import { Controller } from "react-hook-form";
-import { GRIEVANCE_ASSOCIATIONS } from "./types";
+import { grievanceAssociations } from "./types";
 import useGrievance from "./use-grievance";
 
-const ASSOCIATION_OPTIONS = GRIEVANCE_ASSOCIATIONS.map((association) => ({
+const associationOptions = grievanceAssociations.map((association) => ({
   value: association,
   label: association,
 }));
@@ -48,7 +48,7 @@ export default function GrievanceForm() {
               label="Your association with Bal Vihar"
               required
               placeholder="Select one…"
-              options={ASSOCIATION_OPTIONS}
+              options={associationOptions}
               value={field.value}
               onValueChange={field.onChange}
               onBlur={field.onBlur}

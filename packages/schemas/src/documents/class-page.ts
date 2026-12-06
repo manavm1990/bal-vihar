@@ -9,7 +9,7 @@ import {
 import { describeRepeatedDates, isAdminView } from "../field-rules";
 import { getToday } from "../school-years";
 
-const GROUP_OPTIONS = [
+const groupOptions = [
   { title: "Grade levels (K–7)", value: "grade" },
   { title: "Youth", value: "youth" },
   { title: "Enrichment", value: "enrichment" },
@@ -33,7 +33,7 @@ const formatSessionDate = (date: unknown) =>
     : "No date";
 
 const getGroupTitle = (value: unknown) =>
-  GROUP_OPTIONS.find((option) => option.value === value)?.title;
+  groupOptions.find((option) => option.value === value)?.title;
 
 const isLockedForEditors = ({ currentUser }: ConditionalPropertyCallbackContext) =>
   !isAdminView(currentUser);
@@ -157,7 +157,7 @@ export const classPage = defineType({
       type: "string",
       readOnly: isLockedForEditors,
       fieldset: "setup",
-      options: { list: GROUP_OPTIONS, layout: "radio" },
+      options: { list: groupOptions, layout: "radio" },
       validation: (rule) => rule.required().error("Pick a section."),
     }),
     defineField({

@@ -6,7 +6,7 @@ import { FormSuccess } from "@components/ui/form-success.client";
 import { H2, H3 } from "@components/ui/typography";
 import { motion, useReducedMotion } from "motion/react";
 import type { UseFormRegister } from "react-hook-form";
-import { VOLUNTEER_INTERESTS, type VolunteerApplicationInputs } from "./types";
+import { type VolunteerApplicationInputs, volunteerInterests } from "./types";
 import useVolunteerApplication from "./use-volunteer-application";
 
 export default function VolunteerApplicationForm() {
@@ -116,7 +116,7 @@ function InterestChoices({ register, error }: InterestChoicesProps) {
         </span>
       </legend>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
-        {VOLUNTEER_INTERESTS.map((interest) => (
+        {volunteerInterests.map((interest) => (
           <label key={interest} className="relative block">
             <input
               type="radio"

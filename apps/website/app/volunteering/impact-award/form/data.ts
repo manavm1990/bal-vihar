@@ -1,6 +1,6 @@
 import type { AwardApplicationInputs } from "./types";
 
-const DOCUMENT_KEYS = ["trackingLog", "signOffProof", "outsideProof"] as const;
+const documentKeys = ["trackingLog", "signOffProof", "outsideProof"] as const;
 
 export function createAwardFormData({
   trackingLog,
@@ -13,7 +13,7 @@ export function createAwardFormData({
 
   formData.set("fields", JSON.stringify(fields));
 
-  for (const key of DOCUMENT_KEYS) {
+  for (const key of documentKeys) {
     const document = documents[key];
     if (document) formData.set(key, document);
   }
@@ -36,6 +36,6 @@ export function parseAwardFormData(formData: FormData): unknown {
 
   return {
     ...fields,
-    ...Object.fromEntries(DOCUMENT_KEYS.map((key) => [key, formData.get(key) ?? undefined])),
+    ...Object.fromEntries(documentKeys.map((key) => [key, formData.get(key) ?? undefined])),
   } as const;
 }

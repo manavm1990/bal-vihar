@@ -1,16 +1,16 @@
 import { BaseFormSchema } from "@lib/form";
 import * as v from "valibot";
 
-export const COLOR_OPTIONS = ["Black & White", "Color"] as const;
-export const CUSTOM_PAPER_SIZE = "Custom paper size";
-export const PAPER_LAYOUTS = ["Portrait", "Landscape"] as const;
-export const PAPER_SIZES = [
+export const colorOptions = ["Black & White", "Color"] as const;
+export const customPaperSize = "Custom paper size";
+export const paperLayouts = ["Portrait", "Landscape"] as const;
+export const paperSizes = [
   "Letter (8.5 x 11)",
   "Legal (8.5 x 14)",
   "Ledger (11 x 17)",
-  CUSTOM_PAPER_SIZE,
+  customPaperSize,
 ] as const;
-export const PRINT_FILE_TYPES = [
+export const printFileTypes = [
   "application/pdf",
   "application/msword",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -19,8 +19,8 @@ export const PRINT_FILE_TYPES = [
   "image/jpeg",
   "image/png",
 ] as const;
-export const PRINT_OPTIONS = ["Two-sided printing", "Stapled", "Booklet format"] as const;
-export const REQUESTER_ROLES = ["Teacher", "Admin Staff"] as const;
+export const printOptions = ["Two-sided printing", "Stapled", "Booklet format"] as const;
+export const requesterRoles = ["Teacher", "Admin Staff"] as const;
 
 const CountSchema = (message: string) =>
   v.pipe(v.string(), v.trim(), v.regex(/^[1-9]\d{0,3}$/, message));
@@ -29,7 +29,7 @@ const getToday = () => new Date().toLocaleDateString("en-CA", { timeZone: "Ameri
 
 export const PrintRequestSchema = v.pipe(
   v.object({
-    color: v.picklist(COLOR_OPTIONS, "Please choose color or black & white."),
+    color: v.picklist(colorOptions, "Please choose color or black & white."),
     comments: v.optional(
       v.pipe(
         v.string(),
@@ -56,20 +56,20 @@ export const PrintRequestSchema = v.pipe(
     email: BaseFormSchema.entries.email,
     file: v.pipe(
       v.file("Please attach the file to be printed."),
-      v.mimeType(PRINT_FILE_TYPES, "The file must be a PDF, Word, PowerPoint, JPG or PNG file."),
+      v.mimeType(printFileTypes, "The file must be a PDF, Word, PowerPoint, JPG or PNG file."),
       v.maxSize(3.5 * 1024 * 1024, "This file is too large. It must be under 3.5 MB."),
     ),
-    layout: v.picklist(PAPER_LAYOUTS, "Please choose a paper layout."),
+    layout: v.picklist(paperLayouts, "Please choose a paper layout."),
     name: v.pipe(v.string(), v.trim(), v.nonEmpty("Please enter your full name.")),
-    options: v.optional(v.array(v.picklist(PRINT_OPTIONS)), []),
+    options: v.optional(v.array(v.picklist(printOptions)), []),
     pages: CountSchema("Please enter a whole number of pages, from 1 to 9999."),
-    paperSize: v.picklist(PAPER_SIZES, "Please choose a paper size."),
-    role: v.picklist(REQUESTER_ROLES, "Please choose your role."),
+    paperSize: v.picklist(paperSizes, "Please choose a paper size."),
+    role: v.picklist(requesterRoles, "Please choose your role."),
     website: v.optional(v.string(), ""),
   }),
   v.forward(
     v.check(
-      (input) => input.paperSize !== CUSTOM_PAPER_SIZE || input.customPaperSize !== "",
+      (input) => input.paperSize !== customPaperSize || input.customPaperSize !== "",
       "Please enter the custom paper size.",
     ),
     ["customPaperSize"],

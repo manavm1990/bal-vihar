@@ -2,9 +2,9 @@ import { deepStrictEqual, equal } from "node:assert/strict";
 import { test } from "node:test";
 import { createPageDocuments } from "./crawl-pages";
 
-const PAGE = { path: "/new-families", title: "New families", section: "Education" };
+const page = { path: "/new-families", title: "New families", section: "Education" };
 
-const HTML = `<html><body><header>Site header</header><main id="main-content">
+const html = `<html><body><header>Site header</header><main id="main-content">
 <article><h1>New Families</h1><p>Everything you need before your <b>first</b> Sunday.</p>
 <script>self.__next_f.push([1,"noise"])</script>
 <section id="arrival"><h2 id="arrival-heading" class="x">Arrival and pick-up</h2>
@@ -14,7 +14,7 @@ const HTML = `<html><body><header>Site header</header><main id="main-content">
 </article></main><footer>Site footer</footer></body></html>`;
 
 test("the page is split at each h2, and the intro keeps the page title", () => {
-  const docs = createPageDocuments(PAGE, HTML);
+  const docs = createPageDocuments(page, html);
 
   deepStrictEqual(
     docs.map(({ title }) => title),
@@ -23,7 +23,7 @@ test("the page is split at each h2, and the intro keeps the page title", () => {
 });
 
 test("a heading id becomes the link anchor, and a heading without one links to the page", () => {
-  const docs = createPageDocuments(PAGE, HTML);
+  const docs = createPageDocuments(page, html);
 
   deepStrictEqual(
     docs.map(({ href }) => href),
@@ -32,7 +32,7 @@ test("a heading id becomes the link anchor, and a heading without one links to t
 });
 
 test("text drops scripts, tags and comments, and decodes entities", () => {
-  const [intro, arrival, give] = createPageDocuments(PAGE, HTML);
+  const [intro, arrival, give] = createPageDocuments(page, html);
 
   equal(intro?.text, "New Families Everything you need before your first Sunday.");
   equal(
@@ -43,7 +43,7 @@ test("text drops scripts, tags and comments, and decodes entities", () => {
 });
 
 test("the site header and footer outside main are left out", () => {
-  const all = createPageDocuments(PAGE, HTML)
+  const all = createPageDocuments(page, html)
     .map(({ text }) => text)
     .join(" ");
 
@@ -51,5 +51,5 @@ test("the site header and footer outside main are left out", () => {
 });
 
 test("a page with no usable text gives no documents", () => {
-  deepStrictEqual(createPageDocuments(PAGE, "<main></main>"), []);
+  deepStrictEqual(createPageDocuments(page, "<main></main>"), []);
 });

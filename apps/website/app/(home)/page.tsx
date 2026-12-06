@@ -4,7 +4,7 @@ import TypicalSunday from "@components/typical-sunday";
 import { Button } from "@components/ui/button";
 import { Bq, H1, H2, LeadP, MutedP, P } from "@components/ui/typography";
 import { getCachedNow } from "@lib/clock";
-import { REGISTRATION_URL } from "@lib/constants";
+import { registrationUrl } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import {
   type CalendarEvent,
@@ -23,7 +23,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-const AUDIENCE_LINKS = [
+const audienceLinks = [
   {
     title: "Parent / family",
     href: "/new-families",
@@ -45,9 +45,9 @@ const AUDIENCE_LINKS = [
     description: "Explore the ways families can help support Bal Vihar.",
   },
 ] as const;
-const MISSION =
+const mission =
   "To throw the light of cultural knowledge on every child, to make every child an outstanding citizen and to spread the song of peace and harmony around the world.";
-const PILLARS = [
+const pillars = [
   {
     title: "History & geography",
     body: "Students learn where India is, how its people and landscapes shaped the nation, and the stories that carry its identity forward.",
@@ -73,13 +73,13 @@ const PILLARS = [
     body: "Service projects and outreach teach children to care for others, serve the wider community, and live out shared values.",
   },
 ] as const;
-const STATS = [
+const stats = [
   { value: "1992", label: "Serving Metro St. Louis since" },
   { value: "350+", label: "Students" },
   { value: "70+", label: "Volunteer teachers and assistants" },
   { value: "501(c)(3)", label: "All-volunteer non-profit" },
 ] as const;
-const WHO_WE_ARE =
+const whoWeAre =
   "Center for Indian Cultural Education – Bal Vihar of St. Louis is a non-profit organization that has served the Metro St. Louis Indian community since 1992. Our primary focus is Indian cultural education for students ages 5–18, and its application and integration with the global, multicultural society. Students also learn discipline, tolerance and devotion in their daily routine.";
 
 export default async function HomePage() {
@@ -127,7 +127,7 @@ function Intro() {
         Sunday School • Ages 5–18 • Since 1992
       </p>
       <H1 className="text-4xl sm:text-5xl">Roots to grow on.</H1>
-      <LeadP className="max-w-prose text-base whitespace-pre-line sm:text-xl">{WHO_WE_ARE}</LeadP>
+      <LeadP className="max-w-prose text-base whitespace-pre-line sm:text-xl">{whoWeAre}</LeadP>
       <P>
         Bal Vihar classes meet on select Sundays, usually every other week, from August through May
         at the Hindu Temple Community Center, 2nd floor. See the{" "}
@@ -135,7 +135,7 @@ function Intro() {
       </P>
       <div className="flex flex-wrap gap-3">
         <Button asChild size="lg">
-          <a href={REGISTRATION_URL}>Enroll</a>
+          <a href={registrationUrl}>Enroll</a>
         </Button>
       </div>
       <div className="space-y-2">
@@ -149,7 +149,7 @@ function Intro() {
           aria-labelledby="audience-links-title"
           className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {AUDIENCE_LINKS.map((audience) => (
+          {audienceLinks.map((audience) => (
             <li key={audience.title} className="list-none">
               <Link
                 href={audience.href}
@@ -162,7 +162,7 @@ function Intro() {
           ))}
         </ul>
       </div>
-      <Bq>{MISSION}</Bq>
+      <Bq>{mission}</Bq>
     </section>
   );
 }
@@ -172,7 +172,7 @@ function LearningPillars() {
     <section className="space-y-4 lg:col-start-1">
       <H2 variant="plain">What children learn</H2>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {PILLARS.map((pillar) => (
+        {pillars.map((pillar) => (
           <div key={pillar.title} className="bg-background rounded-lg border p-4 shadow-sm">
             <h3 className="text-secondary text-lg font-semibold">{pillar.title}</h3>
             <P className="mt-2 text-sm leading-6">{pillar.body}</P>
@@ -198,7 +198,7 @@ function NewToBalVihar() {
         </div>
         <div className="flex flex-wrap gap-3">
           <Button asChild>
-            <a href={REGISTRATION_URL}>Enroll</a>
+            <a href={registrationUrl}>Enroll</a>
           </Button>
           <Button asChild variant="secondary">
             <Link href="/new-families">New families</Link>
@@ -306,7 +306,7 @@ function QuickLinks({ links }: QuickLinksProps) {
 function Stats() {
   return (
     <dl className="bg-navy grid grid-cols-2 gap-4 rounded-lg p-6 md:grid-cols-4 lg:col-start-1">
-      {STATS.map((stat) => (
+      {stats.map((stat) => (
         <div key={stat.label} className="space-y-1">
           <dt className="font-display text-primary text-3xl font-bold">{stat.value}</dt>
           <dd className="text-sm text-white">{stat.label}</dd>

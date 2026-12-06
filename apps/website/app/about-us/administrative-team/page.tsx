@@ -5,12 +5,12 @@ import { VOLUNTEERS_LIST_QUERY } from "@lib/sanity/queries";
 import { getVolunteerContactLinks, type VolunteerTeam } from "@lib/sanity/volunteers-list";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ABOUT_US_TITLE } from "../constants";
+import { aboutUsTitle } from "../constants";
 
-const TITLE = "Administrative Team 👨‍🏫";
+const pageTitle = "Administrative Team 👨‍🏫";
 
 export const metadata: Metadata = {
-  title: `${ABOUT_US_TITLE} | ${TITLE}`,
+  title: `${aboutUsTitle} | ${pageTitle}`,
   description: "Meet the volunteer teams that run Bal Vihar and what each team does.",
 };
 
@@ -19,7 +19,7 @@ export default async function AdministrativeTeamPage() {
   const teams = result?.data?.teams ?? [];
 
   return (
-    <Article title={TITLE} className="md:columns-1">
+    <Article title={pageTitle} className="md:columns-1">
       <P>
         Bal Vihar of St. Louis has a well organized structure comprised of different teams working
         together for smooth delivery of education, execution of operations and various events. These

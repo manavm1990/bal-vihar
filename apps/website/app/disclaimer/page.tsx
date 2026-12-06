@@ -1,21 +1,21 @@
 import Article from "@components/article";
 import { Card, CardContent } from "@components/ui/card";
 import { P } from "@components/ui/typography";
-import { BASE_TITLE } from "@lib/constants";
+import { baseTitle } from "@lib/constants";
 import type { Metadata } from "next";
 import DisclaimerForm from "./form/client";
 
-const TITLE = "Disclaimer Form";
+const pageTitle = "Disclaimer Form";
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | ${TITLE}`,
+  title: `${baseTitle} | ${pageTitle}`,
   description:
     "Parent consent and liability disclaimer for Bal Vihar of St. Louis school activities.",
 };
 
 export default function DisclaimerPage() {
   return (
-    <Article title={TITLE} className="md:columns-1">
+    <Article title={pageTitle} className="md:columns-1">
       <div className="grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-12">
         <div className="space-y-3 text-sm sm:text-base">
           <P>

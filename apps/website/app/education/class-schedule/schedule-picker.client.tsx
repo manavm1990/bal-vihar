@@ -30,7 +30,7 @@ interface Group {
   slots: readonly Slot[];
 }
 
-const PARENTS_LOUNGE_NOTE = "Pick-up is from the Parents’ lounge.";
+const parentsLoungeNote = "Pick-up is from the Parents’ lounge.";
 
 const slot = (time: string, kind: SlotKind, title: string, spot?: Spot): Slot => ({
   time,
@@ -73,27 +73,27 @@ const upperDay = (
   slot("12:30 p.m.", "end", "Dismissal"),
 ];
 
-const HALL_1: Spot = { room: "hall-1", where: "Hall Area 1" };
-const HALL_2: Spot = { room: "hall-2", where: "Hall Area 2" };
-const STAGE: Spot = { room: "room-8", where: "Stage Area Center (Room #8)" };
-const STAGE_LEFT: Spot = { room: "room-9", where: "Stage Area Left (Room #9)" };
+const hall1: Spot = { room: "hall-1", where: "Hall Area 1" };
+const hall2: Spot = { room: "hall-2", where: "Hall Area 2" };
+const stage: Spot = { room: "room-8", where: "Stage Area Center (Room #8)" };
+const stageLeft: Spot = { room: "room-9", where: "Stage Area Left (Room #9)" };
 
-const DEFAULT_GROUP: Group = {
+const defaultGroup: Group = {
   id: "K",
   label: "K",
-  note: PARENTS_LOUNGE_NOTE,
+  note: parentsLoungeNote,
   slots: lowerDay(classroom(5), { room: "room-6", where: "Stage Right, Room #6" }, [
     "Bhajan",
     "Yoga",
   ]),
 };
 
-const GROUPS: readonly Group[] = [
-  DEFAULT_GROUP,
+const groups: readonly Group[] = [
+  defaultGroup,
   {
     id: "1",
     label: "1",
-    note: PARENTS_LOUNGE_NOTE,
+    note: parentsLoungeNote,
     slots: lowerDay(classroom(10), { room: "room-9", where: "Stage Left, Room #9" }, [
       "Yoga",
       "Bhajan",
@@ -110,27 +110,27 @@ const GROUPS: readonly Group[] = [
   {
     id: "3",
     label: "3",
-    slots: lowerDay(classroom(4), HALL_1, ["Yoga", "Bhajan"]),
+    slots: lowerDay(classroom(4), hall1, ["Yoga", "Bhajan"]),
   },
   {
     id: "4",
     label: "4",
-    slots: upperDay(STAGE, ["Bhajan", STAGE], ["Yoga", STAGE], classroom(10)),
+    slots: upperDay(stage, ["Bhajan", stage], ["Yoga", stage], classroom(10)),
   },
   {
     id: "5",
     label: "5",
-    slots: upperDay(HALL_1, ["Yoga", HALL_1], ["Bhajan", classroom(3)], classroom(3)),
+    slots: upperDay(hall1, ["Yoga", hall1], ["Bhajan", classroom(3)], classroom(3)),
   },
   {
     id: "6",
     label: "6",
-    slots: upperDay(HALL_2, ["Yoga", HALL_2], ["Bhajan", classroom(2)], classroom(2)),
+    slots: upperDay(hall2, ["Yoga", hall2], ["Bhajan", classroom(2)], classroom(2)),
   },
   {
     id: "7",
     label: "7",
-    slots: upperDay(STAGE_LEFT, ["Bhajan", STAGE_LEFT], ["Yoga", STAGE_LEFT], classroom(11)),
+    slots: upperDay(stageLeft, ["Bhajan", stageLeft], ["Yoga", stageLeft], classroom(11)),
   },
 ];
 
@@ -152,7 +152,7 @@ export default function SchedulePicker() {
       <fieldset className="min-w-0 space-y-2">
         <legend className="mb-2 font-medium">Tap your child’s group</legend>
         <div className="flex flex-wrap gap-2">
-          {GROUPS.map((item) => (
+          {groups.map((item) => (
             <Button
               key={item.id}
               type="button"
@@ -207,8 +207,8 @@ function getRoomLabels(slots: readonly Slot[]) {
 }
 
 function useSelectedGroup() {
-  const [selectedId, setSelectedId] = useState(DEFAULT_GROUP.id);
-  const group = GROUPS.find((item) => item.id === selectedId) ?? DEFAULT_GROUP;
+  const [selectedId, setSelectedId] = useState(defaultGroup.id);
+  const group = groups.find((item) => item.id === selectedId) ?? defaultGroup;
   const [hasPicked, setHasPicked] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const fadeIn =

@@ -1,7 +1,7 @@
 import { BaseFormSchema, PhoneSchema } from "@lib/form";
 import * as v from "valibot";
 
-export const VOLUNTEER_INTERESTS = [
+export const volunteerInterests = [
   "Annual Picnic",
   "Diwali",
   "Family Night",
@@ -17,7 +17,7 @@ export const VolunteerApplicationSchema = v.object({
   phone: PhoneSchema,
   interest: v.pipe(
     v.string(),
-    v.picklist(VOLUNTEER_INTERESTS, "Please choose what you are interested in."),
+    v.picklist(volunteerInterests, "Please choose what you are interested in."),
   ),
   comments: v.optional(
     v.pipe(

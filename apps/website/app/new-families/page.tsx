@@ -5,20 +5,20 @@ import SectionNav from "@components/section-nav";
 import TypicalSunday from "@components/typical-sunday";
 import { Button } from "@components/ui/button";
 import { H1, H3, LeadP, P, Ul } from "@components/ui/typography";
-import { BASE_TITLE, SUNDAY_BRING_ITEMS } from "@lib/constants";
+import { baseTitle, sundayBringItems } from "@lib/constants";
 import { CheckIcon } from "@radix-ui/react-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const TITLE = "New Families";
+const pageTitle = "New Families";
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | ${TITLE}`,
+  title: `${baseTitle} | ${pageTitle}`,
   description:
     "Everything new Bal Vihar families need: what a Sunday looks like, drop-off and pick-up, what to bring, and who to ask.",
 };
 
-const EVENTS = [
+const events = [
   "Diwali",
   "Holi",
   "Picnic and Family Night",
@@ -26,7 +26,7 @@ const EVENTS = [
   "Variety Show",
 ] as const;
 
-const GROUND_RULES = [
+const groundRules = [
   {
     title: "In class",
     rules: [
@@ -58,7 +58,7 @@ const GROUND_RULES = [
   },
 ] as const;
 
-const SECTIONS = {
+const sections = {
   sunday: "Your Sunday",
   arrival: "Arrival and pick-up",
   bring: "What to bring",
@@ -72,7 +72,7 @@ const SECTIONS = {
   contact: "Staying in touch",
 } as const;
 
-const YOGA_WEAR_ITEMS = [
+const yogaWearItems = [
   "Loose, comfortable clothes",
   "No jeans, belts, necklaces and the like",
   "Shorts or tights under a skirt or dress",
@@ -82,7 +82,7 @@ export default function NewFamiliesPage() {
   return (
     <article className="space-y-10">
       <header className="space-y-4">
-        <H1>{TITLE}</H1>
+        <H1>{pageTitle}</H1>
         <LeadP className="max-w-prose">
           Everything you need before your first Sunday: what the day looks like, what to bring, how
           drop-off and pick-up work, and who to ask.
@@ -97,7 +97,7 @@ export default function NewFamiliesPage() {
 
       <SectionNav
         label="On this page"
-        links={Object.entries(SECTIONS).map(([id, title]) => ({ href: `#${id}`, title }))}
+        links={Object.entries(sections).map(([id, title]) => ({ href: `#${id}`, title }))}
       />
 
       <Section id="sunday">
@@ -136,10 +136,10 @@ export default function NewFamiliesPage() {
       <Section id="bring">
         <div className="grid gap-4 md:grid-cols-2">
           <InfoCard title="In the backpack">
-            <CheckList items={SUNDAY_BRING_ITEMS} />
+            <CheckList items={sundayBringItems} />
           </InfoCard>
           <InfoCard title="What to wear for yoga">
-            <CheckList items={YOGA_WEAR_ITEMS} />
+            <CheckList items={yogaWearItems} />
           </InfoCard>
         </div>
       </Section>
@@ -150,7 +150,7 @@ export default function NewFamiliesPage() {
           educational place.
         </P>
         <div className="grid gap-4 sm:grid-cols-2">
-          {GROUND_RULES.map((group) => (
+          {groundRules.map((group) => (
             <InfoCard key={group.title} title={group.title}>
               <Ul>
                 {group.rules.map((rule) => (
@@ -288,7 +288,7 @@ export default function NewFamiliesPage() {
       <Section id="events">
         <P>Learning comes to life at our celebrations.</P>
         <Ul variant="unstyled" className="flex flex-wrap gap-2">
-          {EVENTS.map((event) => (
+          {events.map((event) => (
             <li key={event} className="bg-primary-50 rounded-full border px-4 py-1.5 text-sm">
               {event}
             </li>
@@ -347,13 +347,13 @@ function CheckList({ items }: CheckListProps) {
 }
 
 interface SectionProps {
-  id: keyof typeof SECTIONS;
+  id: keyof typeof sections;
   children: React.ReactNode;
 }
 
 function Section({ id, children }: SectionProps) {
   return (
-    <ContentSection id={id} title={SECTIONS[id]}>
+    <ContentSection id={id} title={sections[id]}>
       {children}
     </ContentSection>
   );

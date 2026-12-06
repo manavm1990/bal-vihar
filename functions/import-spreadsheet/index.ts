@@ -33,14 +33,14 @@ type UndoRecord =
   | { kind: "calendar"; createdIds: string[] }
   | { kind: "volunteerRoster"; draft: SanityDocument | null; published: SanityDocument | null };
 
-const API_VERSION = "2025-05-08";
-const FETCH_TIMEOUT_MS = 30_000;
-const MAX_LISTED_PROBLEMS = 20;
-const ROSTER_ID = "volunteerRoster";
+const apiVersion = "2025-05-08";
+const fetchTimeoutMs = 30_000;
+const maxListedProblems = 20;
+const rosterId = "volunteerRoster";
 
 export const handler = documentEventHandler<SpreadsheetImportEvent>(async ({ context, event }) => {
   const { _id, fileRef } = event.data;
-  const client = createClient({ ...context.clientOptions, apiVersion: API_VERSION, useCdn: false });
+  const client = createClient({ ...context.clientOptions, apiVersion, useCdn: false });
   const isDryRun = context.local === true;
 
   const { report, undo } = await runImport(client, event.data, isDryRun).catch(describeFailure);
@@ -144,8 +144,8 @@ async function importVolunteerRoster(
   if (activities.length === 0) throw new SheetError("no volunteers with events were found.");
 
   const [published, draft] = await Promise.all([
-    client.getDocument(ROSTER_ID),
-    client.getDocument(`drafts.${ROSTER_ID}`),
+    client.getDocument(rosterId),
+    client.getDocument(`drafts.${rosterId}`),
   ]);
 
   if (!isDryRun) await replaceRoster(client, schoolYear, activities, draft !== undefined);
@@ -163,15 +163,15 @@ async function importVolunteerRoster(
 
 const listProblems = (problems: Problem[]) => [
   ...problems
-    .slice(0, MAX_LISTED_PROBLEMS)
+    .slice(0, maxListedProblems)
     .map(({ row, reason }) => `Skipped row ${row}: ${reason}.`),
-  ...(problems.length > MAX_LISTED_PROBLEMS
-    ? [`…and ${problems.length - MAX_LISTED_PROBLEMS} more rows skipped.`]
+  ...(problems.length > maxListedProblems
+    ? [`…and ${problems.length - maxListedProblems} more rows skipped.`]
     : []),
 ];
 
 async function readRows(fileUrl: string) {
-  const response = await fetch(fileUrl, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+  const response = await fetch(fileUrl, { signal: AbortSignal.timeout(fetchTimeoutMs) });
   if (!response.ok) throw new SheetError(`the file could not be downloaded (${response.status}).`);
 
   try {
@@ -193,9 +193,9 @@ async function replaceRoster(
   const fields = { schoolYear, activities: activities.map(toActivity) };
   const transaction = client
     .transaction()
-    .createOrReplace({ _id: ROSTER_ID, _type: "volunteerRoster", ...fields });
+    .createOrReplace({ _id: rosterId, _type: "volunteerRoster", ...fields });
 
-  if (hasDraft) transaction.patch(`drafts.${ROSTER_ID}`, { set: fields });
+  if (hasDraft) transaction.patch(`drafts.${rosterId}`, { set: fields });
 
   await transaction.commit();
 }

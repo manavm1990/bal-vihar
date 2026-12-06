@@ -5,7 +5,7 @@ import { homePage } from "./documents/home-page";
 import { impactAward } from "./documents/impact-award";
 import { page } from "./documents/page";
 import { photoAlbum } from "./documents/photo-album";
-import { PHOTO_PAGE_OPTIONS, photoGallery } from "./documents/photo-gallery";
+import { photoGallery, photoPageOptions } from "./documents/photo-gallery";
 import { policies } from "./documents/policies";
 import { presidentsMessage } from "./documents/presidents-message";
 import { quickLinks } from "./documents/quick-links";
@@ -14,7 +14,7 @@ import { studioAccess, studioMember } from "./documents/studio-access";
 import { teachingFaculty } from "./documents/teaching-faculty";
 import { volunteerRoster } from "./documents/volunteer-roster";
 import { volunteersList } from "./documents/volunteers-list";
-import { getViewAs, isAdministrator, isAdminView, VIEW_AS_KEY } from "./field-rules";
+import { getViewAs, isAdministrator, isAdminView, viewAsKey } from "./field-rules";
 import { albumPhoto } from "./objects/album-photo";
 import { classLink } from "./objects/class-link";
 import { mediaImage } from "./objects/media-image";
@@ -23,11 +23,11 @@ import { pageButton } from "./objects/page-button";
 import { pageCallout } from "./objects/page-callout";
 import { pageCards } from "./objects/page-cards";
 import { youthAssistant } from "./objects/youth-assistant";
-import { HEADER_MENUS, RESERVED_SLUGS } from "./route-config";
+import { headerMenus, reservedSlugs } from "./route-config";
 import { getToday } from "./school-years";
-import { isStudioRole, STUDIO_ROLES, type StudioRole } from "./studio-roles";
+import { isStudioRole, type StudioRole, studioRoles } from "./studio-roles";
 
-export const SINGLETON_IDS = {
+export const singletonIds = {
   faqs: "faqs",
   homePage: "homePage",
   impactAward: "impactAward",
@@ -41,7 +41,7 @@ export const SINGLETON_IDS = {
   volunteersList: "volunteersList",
 } as const;
 
-export const SINGLETON_TYPES = Object.keys(SINGLETON_IDS) as (keyof typeof SINGLETON_IDS)[];
+export const singletonTypes = Object.keys(singletonIds) as (keyof typeof singletonIds)[];
 
 export const schemaTypes = [
   albumPhoto,
@@ -79,14 +79,13 @@ export {
   faqs,
   getToday,
   getViewAs,
-  HEADER_MENUS,
+  headerMenus,
   homePage,
   impactAward,
   isAdministrator,
   isAdminView,
   isStudioRole,
   mediaImage,
-  PHOTO_PAGE_OPTIONS,
   page,
   pageAccordion,
   pageButton,
@@ -94,17 +93,18 @@ export {
   pageCards,
   photoAlbum,
   photoGallery,
+  photoPageOptions,
   policies,
   presidentsMessage,
   quickLinks,
-  RESERVED_SLUGS,
-  STUDIO_ROLES,
+  reservedSlugs,
   type StudioRole,
   spreadsheetImport,
   studioAccess,
   studioMember,
+  studioRoles,
   teachingFaculty,
-  VIEW_AS_KEY,
+  viewAsKey,
   volunteerRoster,
   volunteersList,
   youthAssistant,

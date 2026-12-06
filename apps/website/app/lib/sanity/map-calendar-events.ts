@@ -1,6 +1,6 @@
 import { type StegaBranded, stegaClean } from "@sanity/client/stega";
 import type { CALENDAR_EVENTS_QUERY_RESULT } from "sanity.types";
-import { SITE_URL } from "../constants";
+import { siteUrl } from "../constants";
 import { createWhatsAppShareUrl } from "../share";
 
 export type CalendarEvent = Omit<CalendarRow, "date" | "detailsSlug" | "eventType"> & {
@@ -32,7 +32,7 @@ export const createCalendarEventShareUrl = (event: CalendarEvent) =>
   createWhatsAppShareUrl([
     event.title,
     formatCalendarEventMeta(event),
-    `${SITE_URL}/calendar/${event._id}`,
+    `${siteUrl}/calendar/${event._id}`,
   ]);
 
 export const formatCalendarEventMeta = (event: CalendarEvent) =>

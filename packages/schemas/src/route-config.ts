@@ -1,4 +1,4 @@
-export const HEADER_MENUS = [
+export const headerMenus = [
   "About",
   "Programs",
   "Parents",
@@ -7,7 +7,7 @@ export const HEADER_MENUS = [
   "Contact",
 ] as const;
 
-export const RESERVED_SLUGS = [
+export const reservedSlugs = [
   "about-us",
   "admin-resources",
   "api",

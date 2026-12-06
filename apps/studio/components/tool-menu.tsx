@@ -4,10 +4,10 @@ import { Button, Flex } from "@sanity/ui";
 import { Menu, MenuButton, MenuDivider, MenuItem } from "@sanity/ui/menu";
 import type { Tool, ToolMenuProps } from "sanity";
 import { useStateLink } from "sanity/router";
-import { DEMO_VIEWS, isDemoView } from "../roles";
+import { demoViews, isDemoView } from "../roles";
 import useViewAs from "./use-view-as";
 
-const VIEW_IDS = Object.keys(DEMO_VIEWS).filter(isDemoView);
+const viewIds = Object.keys(demoViews).filter(isDemoView);
 
 export default function ToolMenu(props: ToolMenuProps) {
   const { canSwitch } = useViewAs();
@@ -58,7 +58,7 @@ function ViewAsMenu() {
         <Button
           icon={EyeOpenIcon}
           mode={viewAs ? "default" : "bleed"}
-          text={viewAs ? DEMO_VIEWS[viewAs].title : "View as"}
+          text={viewAs ? demoViews[viewAs].title : "View as"}
           tone={viewAs ? "caution" : "default"}
         />
       }
@@ -71,13 +71,13 @@ function ViewAsMenu() {
             text="Everyone (full view)"
           />
           <MenuDivider />
-          {VIEW_IDS.map((id) => (
+          {viewIds.map((id) => (
             <MenuItem
               key={id}
               iconRight={viewAs === id ? CheckmarkIcon : undefined}
               onClick={() => switchView(id)}
               pressed={viewAs === id}
-              text={DEMO_VIEWS[id].title}
+              text={demoViews[id].title}
             />
           ))}
         </Menu>

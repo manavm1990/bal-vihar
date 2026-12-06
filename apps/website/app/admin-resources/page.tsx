@@ -1,25 +1,25 @@
 import Article from "@components/article";
 import { H2, MutedP, P, Ul } from "@components/ui/typography";
-import { ADMIN_DOCUMENTS, ADMIN_FORMS } from "@lib/admin-resources-content";
-import { BASE_TITLE } from "@lib/constants";
+import { adminDocuments, adminForms } from "@lib/admin-resources-content";
+import { baseTitle } from "@lib/constants";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const TITLE = "Admin Resources";
+const pageTitle = "Admin Resources";
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | ${TITLE}`,
+  title: `${baseTitle} | ${pageTitle}`,
   description:
     "Forms for teachers and staff, and the incorporation, tax-exempt status and financial review documents of Bal Vihar of St. Louis.",
 };
 
 export default function AdminResourcesPage() {
   return (
-    <Article title={TITLE} className="md:columns-1">
+    <Article title={pageTitle} className="md:columns-1">
       <section className="space-y-4">
         <H2>Forms</H2>
         <Ul variant="unstyled" className="divide-border divide-y">
-          {ADMIN_FORMS.map((form) => (
+          {adminForms.map((form) => (
             <li key={form.href} className="py-4 first:pt-0">
               <Link href={form.href} className="text-lg font-semibold">
                 {form.title}
@@ -37,7 +37,7 @@ export default function AdminResourcesPage() {
           organization. These are copies of the original documents.
         </P>
         <Ul variant="unstyled" className="divide-border divide-y">
-          {ADMIN_DOCUMENTS.map((document) => (
+          {adminDocuments.map((document) => (
             <li key={document.href} className="py-4 first:pt-0">
               <a
                 href={document.href}

@@ -1,4 +1,4 @@
-import { getViewAs, isAdministrator, VIEW_AS_KEY } from "@bv/schemas";
+import { getViewAs, isAdministrator, viewAsKey } from "@bv/schemas";
 import { useCurrentUser } from "sanity";
 import { type DemoView, isDemoView } from "../roles";
 
@@ -16,8 +16,8 @@ export default function useViewAs() {
 
 function switchView(view: DemoView | null) {
   try {
-    if (view) localStorage.setItem(VIEW_AS_KEY, view);
-    else localStorage.removeItem(VIEW_AS_KEY);
+    if (view) localStorage.setItem(viewAsKey, view);
+    else localStorage.removeItem(viewAsKey);
   } catch {
     return;
   }

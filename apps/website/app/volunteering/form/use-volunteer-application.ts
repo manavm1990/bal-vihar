@@ -2,7 +2,7 @@ import useActionForm from "@lib/hooks/use-action-form";
 import { submitVolunteerApplication } from "./actions";
 import { VolunteerApplicationSchema } from "./types";
 
-const DEFAULT_VALUES = {
+const defaultValues = {
   name: "",
   email: "",
   phone: "",
@@ -13,7 +13,7 @@ const DEFAULT_VALUES = {
 export default function useVolunteerApplication() {
   return useActionForm({
     schema: VolunteerApplicationSchema,
-    defaultValues: DEFAULT_VALUES,
+    defaultValues: defaultValues,
     action: submitVolunteerApplication,
   });
 }

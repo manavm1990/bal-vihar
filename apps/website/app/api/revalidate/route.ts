@@ -1,4 +1,4 @@
-import { SANITY_CONTENT_TAG } from "@lib/sanity/live";
+import { sanityContentTag } from "@lib/sanity/live";
 import { revalidateTag } from "next/cache";
 import type { NextRequest } from "next/server";
 import { parseBody } from "next-sanity/webhook";
@@ -16,7 +16,7 @@ export const POST = async (request: NextRequest) => {
   if (!isValidSignature) return Response.json({ error: "Invalid signature" }, { status: 401 });
 
   // * `expire: 0` - next visit already shows the published change.
-  revalidateTag(SANITY_CONTENT_TAG, { expire: 0 });
+  revalidateTag(sanityContentTag, { expire: 0 });
 
   return Response.json({ revalidated: true });
 };

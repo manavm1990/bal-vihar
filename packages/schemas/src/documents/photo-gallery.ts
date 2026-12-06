@@ -1,8 +1,8 @@
 import { ImagesIcon } from "@sanity/icons/Images";
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { getCurrentSchoolYear, SCHOOL_YEARS } from "../school-years";
+import { getCurrentSchoolYear, schoolYears } from "../school-years";
 
-export const PHOTO_PAGE_OPTIONS = [
+export const photoPageOptions = [
   { title: "About Us → History", value: "/about-us/history" },
   { title: "About Us → Community Outreach", value: "/about-us/community-outreach" },
   { title: "Education", value: "/education" },
@@ -46,7 +46,7 @@ export const photoGallery = defineType({
               name: "schoolYear",
               title: "School year",
               type: "string",
-              options: { list: SCHOOL_YEARS, layout: "dropdown" },
+              options: { list: schoolYears, layout: "dropdown" },
               initialValue: getCurrentSchoolYear,
             }),
             defineField({
@@ -78,7 +78,7 @@ export const photoGallery = defineType({
               description:
                 "Optional. Pick pages that should show this photo at the top. If two photos pick the same page, the first one in this list wins.",
               of: [defineArrayMember({ type: "string" })],
-              options: { list: PHOTO_PAGE_OPTIONS },
+              options: { list: photoPageOptions },
             }),
           ],
           preview: {

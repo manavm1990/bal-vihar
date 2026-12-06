@@ -1,4 +1,4 @@
-import { API_VERSION } from "@bv/schemas/constants";
+import { apiVersion } from "@bv/schemas/constants";
 import { useState } from "react";
 import type {
   DocumentActionDescription,
@@ -19,7 +19,7 @@ export default function UndoUploadAction({
   draft,
   published,
 }: DocumentActionProps): DocumentActionDescription | null {
-  const client = useClient({ apiVersion: API_VERSION });
+  const client = useClient({ apiVersion });
   const [phase, setPhase] = useState<"idle" | "confirm" | "working" | "failed">("idle");
   const undo = parseUndo(published?.["undoData"]);
 

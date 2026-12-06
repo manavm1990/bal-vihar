@@ -1,10 +1,10 @@
-import { API_VERSION } from "@bv/schemas/constants";
+import { apiVersion } from "@bv/schemas/constants";
 import { Button, Card, Flex, Spinner, Text } from "@sanity/ui";
 import { type ReactNode, Suspense, use } from "react";
 import { type LayoutProps, useClient } from "sanity";
 import { createGlobalStyle } from "styled-components";
 import { loadPeople } from "../access-store";
-import { DEMO_VIEWS } from "../roles";
+import { demoViews } from "../roles";
 import useViewAs from "./use-view-as";
 
 export default function Layout(props: LayoutProps) {
@@ -32,7 +32,7 @@ export default function Layout(props: LayoutProps) {
           <Card borderBottom padding={2} tone="caution">
             <Flex align="center" gap={3} justify="center" wrap="wrap">
               <Text size={1}>
-                Viewing as <strong>{DEMO_VIEWS[viewAs].title}</strong>: their menus and locked
+                Viewing as <strong>{demoViews[viewAs].title}</strong>: their menus and locked
                 fields.
               </Text>
               <Button
@@ -56,7 +56,7 @@ export default function Layout(props: LayoutProps) {
 type AccessGateProps = { children: ReactNode };
 
 function AccessGate({ children }: AccessGateProps) {
-  use(loadPeople(useClient({ apiVersion: API_VERSION })));
+  use(loadPeople(useClient({ apiVersion: apiVersion })));
 
   return children;
 }

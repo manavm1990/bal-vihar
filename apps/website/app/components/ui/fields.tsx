@@ -320,7 +320,7 @@ export function Label({ htmlFor, required, children, ...props }: LabelProps) {
  *       id="category"
  *       label="Category"
  *       placeholder="Select a category…"
- *       options={CATEGORY_OPTIONS}
+ *       options={categoryOptions}
  *       value={field.value}
  *       onValueChange={field.onChange}
  *       onBlur={field.onBlur}

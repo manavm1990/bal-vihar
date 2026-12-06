@@ -2,13 +2,13 @@ import Article from "@components/article";
 import { SanityImage } from "@components/sanity-image";
 import { Card, CardContent } from "@components/ui/card";
 import { MutedP, P } from "@components/ui/typography";
-import { BASE_TITLE } from "@lib/constants";
+import { baseTitle } from "@lib/constants";
 import { fetchPhotoAlbums, type PhotoAlbumSummary } from "@lib/sanity/photo-albums";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | Photos`,
+  title: `${baseTitle} | Photos`,
   description: "Community photos from Bal Vihar events, celebrations, and service projects.",
 };
 

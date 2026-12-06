@@ -1,6 +1,6 @@
-export type StudioRole = (typeof STUDIO_ROLES)[number]["value"];
+export type StudioRole = (typeof studioRoles)[number]["value"];
 
-export const STUDIO_ROLES = [
+export const studioRoles = [
   { title: "B-VISION coordinator", value: "bVision" },
   { title: "Communications", value: "communications" },
   { title: "Education lead", value: "education" },
@@ -11,4 +11,4 @@ export const STUDIO_ROLES = [
 ] as const;
 
 export const isStudioRole = (value: unknown): value is StudioRole =>
-  STUDIO_ROLES.some((role) => role.value === value);
+  studioRoles.some((role) => role.value === value);

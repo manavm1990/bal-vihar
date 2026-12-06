@@ -1,1 +1,1 @@
-export const API_VERSION = "2025-05-08";
+export const apiVersion = "2025-05-08";

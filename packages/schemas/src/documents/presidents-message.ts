@@ -1,6 +1,6 @@
 import { EnvelopeIcon } from "@sanity/icons/Envelope";
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { LINK_ANNOTATION } from "../objects/link-annotation";
+import { linkAnnotation } from "../objects/link-annotation";
 
 export const presidentsMessage = defineType({
   name: "presidentsMessage",
@@ -32,7 +32,7 @@ export const presidentsMessage = defineType({
               { title: "Bold", value: "strong" },
               { title: "Italic", value: "em" },
             ],
-            annotations: [LINK_ANNOTATION],
+            annotations: [linkAnnotation],
           },
         }),
       ],

@@ -2,7 +2,7 @@ import useActionForm from "@lib/hooks/use-action-form";
 import { submitDisclaimer } from "./actions";
 import { DisclaimerFormSchema } from "./types";
 
-const DEFAULT_VALUES = {
+const defaultValues = {
   address: "",
   agreed: false,
   childrenNames: "",
@@ -15,7 +15,7 @@ const DEFAULT_VALUES = {
 export default function useDisclaimer() {
   return useActionForm({
     schema: DisclaimerFormSchema,
-    defaultValues: DEFAULT_VALUES,
+    defaultValues: defaultValues,
     action: submitDisclaimer,
   });
 }

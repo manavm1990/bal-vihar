@@ -3,26 +3,26 @@ import { submitExpense } from "./actions";
 import { createExpenseFormData } from "./data";
 import { type ExpenseFormInputs, ExpenseFormSchema } from "./types";
 
-export const EMPTY_EXPENSE = {
+export const emptyExpense = {
   date: "",
   description: "",
   category: "",
   amount: "",
   comments: "",
 };
-const DEFAULT_VALUES: ExpenseFormInputs = {
+const defaultValues: ExpenseFormInputs = {
   name: "",
   email: "",
   phone: "",
   address: "",
   cityStateZip: "",
-  items: [EMPTY_EXPENSE],
+  items: [emptyExpense],
 } as const;
 
 export default function useExpense() {
   return useActionForm({
     schema: ExpenseFormSchema,
-    defaultValues: DEFAULT_VALUES,
+    defaultValues: defaultValues,
     action: (values) => submitExpense(createExpenseFormData(values)),
   });
 }

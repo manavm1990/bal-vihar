@@ -4,12 +4,12 @@ import { fetchSanityOrNull } from "./fetch";
 import { IMPACT_AWARD_QUERY } from "./queries";
 import { getVolunteerContactLinks } from "./volunteers-list";
 
-const TIER_LEVELS = [
+const tierLevels = [
   { key: "bronze", name: "Bronze" },
   { key: "silver", name: "Silver" },
   { key: "gold", name: "Gold" },
 ] as const;
-export const TO_BE_ANNOUNCED = "To be announced";
+export const toBeAnnounced = "To be announced";
 
 export interface AwardContact {
   name: string;
@@ -88,7 +88,7 @@ function getDownloads(downloads: ImpactAwardData["downloads"] | undefined): Awar
 }
 
 function getTiers(tiers: ImpactAwardData["tiers"] | undefined): AwardTier[] {
-  return TIER_LEVELS.flatMap(({ key, name }) => {
+  return tierLevels.flatMap(({ key, name }) => {
     const teens = clean(tiers?.[key]?.teens);
     const youngAdults = clean(tiers?.[key]?.youngAdults);
 

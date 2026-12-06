@@ -1,22 +1,22 @@
 import { DocumentIcon } from "@sanity/icons/Document";
 import { defineArrayMember, defineField, defineType, getPublishedId } from "sanity";
-import { API_VERSION } from "../constants";
+import { apiVersion } from "../constants";
 import { hasSlug, isAdminView } from "../field-rules";
 import { createBodyBlock } from "../objects/page-blocks";
-import { HEADER_MENUS, RESERVED_SLUGS } from "../route-config";
+import { headerMenus, reservedSlugs } from "../route-config";
 import { getToday } from "../school-years";
 
-const NO_MENU = "none";
-const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const noMenu = "none";
+const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-const MENU_OPTIONS = [
-  ...HEADER_MENUS.map((menu) => ({ title: menu, value: menu })),
-  { title: "Not in the menu", value: NO_MENU },
+const menuOptions = [
+  ...headerMenus.map((menu) => ({ title: menu, value: menu })),
+  { title: "Not in the menu", value: noMenu },
 ];
 
-const isInMenu = (menu: unknown) => typeof menu === "string" && menu !== NO_MENU;
+const isInMenu = (menu: unknown) => typeof menu === "string" && menu !== noMenu;
 
-const isReserved = (slug: string) => RESERVED_SLUGS.some((reserved) => reserved === slug);
+const isReserved = (slug: string) => reservedSlugs.some((reserved) => reserved === slug);
 
 export const page = defineType({
   name: "page",
@@ -42,7 +42,7 @@ export const page = defineType({
         rule.required().custom((value) => {
           const slug = value?.current;
           if (!slug) return true;
-          if (!SLUG_PATTERN.test(slug))
+          if (!slugPattern.test(slug))
             return "Use lowercase letters, numbers and single dashes only, like diwali-2026.";
 
           return isReserved(slug) ? "That address is already used by the site." : true;
@@ -69,7 +69,7 @@ export const page = defineType({
 
           const publishedId = getPublishedId(context.document._id);
           const others = await context
-            .getClient({ apiVersion: API_VERSION })
+            .getClient({ apiVersion: apiVersion })
             .fetch<number>(
               `count(*[_type == "page" && event._ref == $event && !(_id in [$published, $draft])])`,
               { event: value._ref, published: publishedId, draft: `drafts.${publishedId}` },
@@ -91,7 +91,7 @@ export const page = defineType({
       title: "Show in the header menu (optional)",
       type: "string",
       description: "Pages not in a menu are reached by link, search and the sitemap.",
-      options: { list: MENU_OPTIONS, layout: "radio" },
+      options: { list: menuOptions, layout: "radio" },
     }),
     defineField({
       name: "menuLabel",

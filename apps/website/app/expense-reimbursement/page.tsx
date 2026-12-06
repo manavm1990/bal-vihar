@@ -1,22 +1,22 @@
 import Article from "@components/article";
 import { Card, CardContent } from "@components/ui/card";
 import { MutedP, P } from "@components/ui/typography";
-import { BASE_TITLE } from "@lib/constants";
+import { baseTitle } from "@lib/constants";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import ExpenseForm from "./form/client";
 
-const TITLE = "Expense Reimbursement";
+const pageTitle = "Expense Reimbursement";
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | ${TITLE}`,
+  title: `${baseTitle} | ${pageTitle}`,
   description: "Submit an expense for reimbursement from Bal Vihar of St. Louis.",
 };
 
 export default function ExpenseReimbursementPage() {
   return (
-    <Article title={TITLE} className="md:columns-1">
+    <Article title={pageTitle} className="md:columns-1">
       <P>
         Parents and volunteers who buy goods or services for approved Bal Vihar activities can
         submit the expense here. Please read the{" "}

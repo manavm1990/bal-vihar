@@ -1,14 +1,14 @@
 import { StarIcon } from "@sanity/icons/Star";
 import { defineArrayMember, defineField, defineType } from "sanity";
 
-const DATE_NOTE = "Leave blank until confirmed. The page then says “To be announced”.";
+const dateNote = "Leave blank until confirmed. The page then says “To be announced”.";
 
 const dateField = (name: string, title: string, example: string) =>
   defineField({
     name,
     title,
     type: "string",
-    description: `For example “${example}”. ${DATE_NOTE}`,
+    description: `For example “${example}”. ${dateNote}`,
   });
 
 const hoursFields = () => [
@@ -49,7 +49,7 @@ export const impactAward = defineType({
       name: "awardYear",
       title: "Award year",
       type: "string",
-      description: `For example “2026–27”. Shown under the page title. ${DATE_NOTE}`,
+      description: `For example “2026–27”. Shown under the page title. ${dateNote}`,
     }),
     defineField({
       name: "dates",

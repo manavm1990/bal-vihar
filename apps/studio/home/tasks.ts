@@ -13,7 +13,7 @@ import { UsersIcon } from "@sanity/icons/Users";
 import { WarningOutlineIcon } from "@sanity/icons/WarningOutline";
 import type { ComponentType } from "react";
 import type { SectionId } from "../roles";
-import { UPLOADS } from "../templates";
+import { uploads } from "../templates";
 
 export type TaskTarget =
   | { intent: "create"; params: { type: string } }
@@ -28,7 +28,7 @@ export interface Task {
   title: string;
 }
 
-export const TASK_GROUPS = [
+export const taskGroups = [
   {
     title: "After each class",
     tasks: [
@@ -99,9 +99,9 @@ export const TASK_GROUPS = [
         target: {
           intent: "edit",
           params: {
-            id: UPLOADS.calendar.id,
+            id: uploads.calendar.id,
             type: "spreadsheetImport",
-            template: UPLOADS.calendar.template,
+            template: uploads.calendar.template,
           },
         },
       },

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const LINKS = [
+const links = [
   { href: "/admin-resources", label: "Admin Resources" },
   { href: "/calendar", label: "Calendar" },
   { href: "/disclaimer", label: "Disclaimer Form" },
@@ -29,4 +29,4 @@ export default function Links() {
   );
 }
 
-const filterLinks = (currentPath: string) => LINKS.filter((link) => link.href !== currentPath);
+const filterLinks = (currentPath: string) => links.filter((link) => link.href !== currentPath);

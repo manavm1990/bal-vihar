@@ -15,13 +15,13 @@ import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 import { H2, MutedP, P } from "./ui/typography";
 
-type EventTypeKey = keyof typeof EVENT_TYPE_LABELS;
+type EventTypeKey = keyof typeof eventTypeLabels;
 
 interface EventCardProps {
   event: CalendarEvent;
 }
 
-const EVENT_TYPE_LABELS = {
+const eventTypeLabels = {
   celebration: "Celebration",
   holiday: "Holiday",
   project: "Project",
@@ -208,7 +208,7 @@ function downloadCalendarEvent(event: CalendarEvent) {
 }
 
 const eventTypeLabel = (value: string | null | undefined) => {
-  if (!value || !(value in EVENT_TYPE_LABELS)) return null;
-  // `in` narrows `EVENT_TYPE_LABELS`, not `value`, so the key is asserted after the check above.
-  return EVENT_TYPE_LABELS[value as EventTypeKey];
+  if (!value || !(value in eventTypeLabels)) return null;
+  // `in` narrows `eventTypeLabels`, not `value`, so the key is asserted after the check above.
+  return eventTypeLabels[value as EventTypeKey];
 };

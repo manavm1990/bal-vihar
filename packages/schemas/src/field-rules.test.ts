@@ -11,22 +11,22 @@ import {
 } from "./field-rules";
 import { getSchoolYear } from "./school-years";
 
-const TABLE = { headers: ["Fee", "Amount", "Due"] };
+const table = { headers: ["Fee", "Amount", "Due"] };
 
 test("a table whose rows all match the headings passes", () => {
-  equal(describeUnevenRows([{ cells: ["a", "b", "c"] }, { cells: ["d", "e", "f"] }], TABLE), null);
+  equal(describeUnevenRows([{ cells: ["a", "b", "c"] }, { cells: ["d", "e", "f"] }], table), null);
 });
 
 test("rows with too few or too many cells are listed by number", () => {
   equal(
-    describeUnevenRows([{ cells: ["a", "b", "c"] }, { cells: ["d"] }, { cells: [] }], TABLE),
+    describeUnevenRows([{ cells: ["a", "b", "c"] }, { cells: ["d"] }, { cells: [] }], table),
     "The table has 3 columns, but row 2 has 1, row 3 has 0. Give every row one cell per column.",
   );
 });
 
 test("a table without headings or rows is left to the required checks", () => {
   equal(describeUnevenRows([{ cells: ["a"] }], { headers: [] }), null);
-  equal(describeUnevenRows(undefined, TABLE), null);
+  equal(describeUnevenRows(undefined, table), null);
 });
 
 test("a slug counts only once it has a value", () => {

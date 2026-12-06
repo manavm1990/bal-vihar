@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@components/ui/button";
-import { REGISTRATION_URL } from "@lib/constants";
+import { registrationUrl } from "@lib/constants";
 import { ChevronDownIcon, Cross1Icon as CrossIcon, HamburgerMenuIcon } from "@radix-ui/react-icons";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
@@ -198,7 +198,7 @@ export default function MobileNav({ extraItems = [] }: MobileNavProps) {
             ))}
           </motion.ul>
           <Button asChild className="mt-4 w-full">
-            <Link href={REGISTRATION_URL}>Enroll</Link>
+            <Link href={registrationUrl}>Enroll</Link>
           </Button>
         </nav>
       </motion.div>

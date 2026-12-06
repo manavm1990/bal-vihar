@@ -3,7 +3,7 @@ import { useState, useTransition } from "react";
 import { type DefaultValues, type FieldValues, useForm } from "react-hook-form";
 import type { BaseIssue, BaseSchema } from "valibot";
 
-const FAILURE = {
+const failure = {
   success: false,
   message: "Something went wrong. Please try again in a moment.",
 } as const;
@@ -43,7 +43,7 @@ export default function useActionForm<Values extends FieldValues, Parsed>({
         setResult(response);
         if (response.success) reset();
       } catch {
-        setResult(FAILURE);
+        setResult(failure);
       }
     });
   });

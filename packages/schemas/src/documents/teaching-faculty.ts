@@ -3,11 +3,11 @@ import { UsersIcon } from "@sanity/icons/Users";
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { describeCount } from "../describe-count";
 import { contactFields } from "../objects/contact-fields";
-import { getCurrentSchoolYear, SCHOOL_YEARS } from "../school-years";
+import { getCurrentSchoolYear, schoolYears } from "../school-years";
 
-const SUBJECTS = ["Class", "Bhajan", "Yoga", "Teachers"];
+const subjects = ["Class", "Bhajan", "Yoga", "Teachers"];
 
-const GROUP_KINDS = [
+const groupKinds = [
   { title: "Bal Vihar group (K–7)", value: "balVihar" },
   { title: "Youth Group (Y1–Y5)", value: "youth" },
 ];
@@ -33,7 +33,7 @@ export const teachingFaculty = defineType({
       title: "School year",
       type: "string",
       description: "Shown under the page title.",
-      options: { list: SCHOOL_YEARS, layout: "dropdown" },
+      options: { list: schoolYears, layout: "dropdown" },
       initialValue: getCurrentSchoolYear,
       validation: (rule) => rule.required().error("Pick the school year."),
     }),
@@ -62,7 +62,7 @@ export const teachingFaculty = defineType({
               title: "Type",
               type: "string",
               description: "Decides which list the group appears in on the website.",
-              options: { list: GROUP_KINDS, layout: "radio" },
+              options: { list: groupKinds, layout: "radio" },
               validation: (rule) => rule.required().error("Pick Bal Vihar or Youth Group."),
             }),
             defineField({
@@ -82,7 +82,7 @@ export const teachingFaculty = defineType({
                       name: "subject",
                       title: "Subject",
                       type: "string",
-                      options: { list: SUBJECTS, layout: "radio" },
+                      options: { list: subjects, layout: "radio" },
                       validation: (rule) => rule.required(),
                     }),
                     defineField({
