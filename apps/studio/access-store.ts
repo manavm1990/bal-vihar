@@ -2,7 +2,7 @@ import { isStudioRole } from "@bv/schemas";
 import type { SanityClient } from "sanity";
 import type { Person } from "./roles";
 
-const ACCESS_QUERY = `*[_id == "studioAccess"][0].people[]{
+const studioAccessQuery = `*[_id == "studioAccess"][0].people[]{
   "id": member.id,
   "name": member.name,
   role,
@@ -16,7 +16,7 @@ export const getPeople = () => people;
 
 export function loadPeople(client: SanityClient) {
   loading ??= client
-    .fetch<unknown>(ACCESS_QUERY, {}, { perspective: "published" })
+    .fetch<unknown>(studioAccessQuery, {}, { perspective: "published" })
     .then((rows) => {
       people = parsePeople(rows);
     })
