@@ -26,6 +26,7 @@ const CREATABLE_TYPES = new Map<string, SectionId>([
   ["page", "pages"],
   ["photoAlbum", "photos"],
 ]);
+
 const editOnlyActions = new Set(["publish", "discardChanges", "restore"]);
 const editOnlyTypeSet = new Set<string>([...singletonTypes, "classPage", "spreadsheetImport"]);
 

@@ -12,16 +12,6 @@ export interface Person {
 
 type User = { id: string; roles: { name: string }[] } | null | undefined;
 
-export const ROLES = {
-  bVision: ["impactAward"],
-  communications: ["calendar", "faqs", "notice", "pages", "quickLinks"],
-  education: ["adminTeam", "classes", "faculty"],
-  photos: ["banners", "photos"],
-  president: ["presidentsMessage"],
-  teacher: ["classes"],
-  volunteers: ["eventVolunteers"],
-} as const satisfies Record<StudioRole, readonly SectionId[]>;
-
 export const DEMO_VIEWS = {
   bVision: { title: "B-VISION coordinator", person: { role: "bVision" } },
   communications: { title: "Communications", person: { role: "communications" } },
@@ -35,6 +25,16 @@ export const DEMO_VIEWS = {
   },
   volunteers: { title: "Volunteer coordinator", person: { role: "volunteers" } },
 } as const satisfies Record<string, { title: string; person: Person }>;
+
+export const ROLES = {
+  bVision: ["impactAward"],
+  communications: ["calendar", "faqs", "notice", "pages", "quickLinks"],
+  education: ["adminTeam", "classes", "faculty"],
+  photos: ["banners", "photos"],
+  president: ["presidentsMessage"],
+  teacher: ["classes"],
+  volunteers: ["eventVolunteers"],
+} as const satisfies Record<StudioRole, readonly SectionId[]>;
 
 export const SECTION_IDS = [
   "adminTeam",
