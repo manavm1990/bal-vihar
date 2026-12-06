@@ -5,6 +5,14 @@ const wrappedActions = new WeakMap<
   DuplicateDocumentActionComponent
 >();
 
+/**
+ * Wraps Sanity's built-in Duplicate action so the copy starts without a slug.
+ * A copied slug would collide with the original's URL;
+ * the editor must generate a new one.
+ *
+ * @example
+ * actions: (prev) => prev.map((a) => (a.action === "duplicate" ? createDuplicateWithoutSlug(a) : a))
+ */
 export function createDuplicateWithoutSlug(originalAction: DuplicateDocumentActionComponent) {
   const cached = wrappedActions.get(originalAction);
   if (cached) return cached;
@@ -13,11 +21,13 @@ export function createDuplicateWithoutSlug(originalAction: DuplicateDocumentActi
     originalAction({
       ...props,
       mapDocument: (document) => {
+        // Honor any mapping already supplied, then drop the slug from the result.
         const { slug, ...rest } = props.mapDocument ? props.mapDocument(document) : document;
         return rest;
       },
     });
 
+  // Studio identifies actions by this name (e.g. to find "duplicate"), so the wrapper must carry it over.
   DuplicateWithoutSlugAction.action = originalAction.action;
 
   wrappedActions.set(originalAction, DuplicateWithoutSlugAction);
