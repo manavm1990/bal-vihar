@@ -2,13 +2,6 @@ import { isStudioRole } from "@bv/schemas";
 import type { SanityClient } from "sanity";
 import type { Person } from "./roles";
 
-const studioAccessQuery = `*[_id == "studioAccess"][0].people[]{
-  "id": member.id,
-  "name": member.name,
-  role,
-  "classes": classes[]->slug.current
-}`;
-
 let people: ReadonlyMap<string, Person> = new Map();
 let loading: Promise<void> | undefined;
 
@@ -16,7 +9,16 @@ export const getPeople = () => people;
 
 export function loadPeople(client: SanityClient) {
   loading ??= client
-    .fetch<unknown>(studioAccessQuery, {}, { perspective: "published" })
+    .fetch<unknown>(
+      `*[_id == "studioAccess"][0].people[]{
+        "id": member.id,
+        "name": member.name,
+        role,
+        "classes": classes[]->slug.current
+      }`,
+      {},
+      { perspective: "published" },
+    )
     .then((rows) => {
       people = parsePeople(rows);
     })
