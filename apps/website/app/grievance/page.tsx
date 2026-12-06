@@ -1,7 +1,7 @@
 import Article from "@components/article";
 import { Card, CardContent } from "@components/ui/card";
 import { P } from "@components/ui/typography";
-import { baseTitle } from "@lib/constants";
+import { BASE_TITLE } from "@lib/constants";
 import type { Metadata } from "next";
 import Link from "next/link";
 import GrievanceForm from "./form/client";
@@ -9,7 +9,7 @@ import GrievanceForm from "./form/client";
 const pageTitle = "File a Grievance";
 
 export const metadata: Metadata = {
-  title: `${baseTitle} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${pageTitle}`,
   description: "File a grievance with the Bal Vihar of St. Louis Grievance Committee.",
 };
 

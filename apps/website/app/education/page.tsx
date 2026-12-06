@@ -3,10 +3,10 @@ import StaticContentPage from "@components/static-content-page";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { getPolicySection } from "@lib/sanity/policies";
 import { POLICIES_QUERY } from "@lib/sanity/queries";
-import { createStaticPageMetadata, staticPages } from "@lib/static-page-content";
+import { createStaticPageMetadata, STATIC_PAGES } from "@lib/static-page-content";
 import type { Metadata } from "next";
 
-const page = staticPages.education;
+const page = STATIC_PAGES.education;
 
 export const metadata: Metadata = createStaticPageMetadata(page);
 

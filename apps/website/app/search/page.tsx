@@ -3,8 +3,8 @@ import Highlighted from "@components/highlighted";
 import { Button } from "@components/ui/button";
 import { CONTROL_CLASS, Label } from "@components/ui/fields";
 import { MutedP, P } from "@components/ui/typography";
-import { baseTitle } from "@lib/constants";
-import { searchSuggestions } from "@lib/search/constants";
+import { BASE_TITLE } from "@lib/constants";
+import { SEARCH_SUGGESTIONS } from "@lib/search/constants";
 import { findResults } from "@lib/search/find-results";
 import { parseSearchQuery } from "@lib/search/search";
 import type { Metadata } from "next";
@@ -14,7 +14,7 @@ import { Suspense } from "react";
 const RESULT_LIMIT = 10;
 
 export const metadata: Metadata = {
-  title: `${baseTitle} | Search`,
+  title: `${BASE_TITLE} | Search`,
   description: "Search Bal Vihar of St. Louis for classes, events, policies and forms.",
   robots: { index: false },
 };
@@ -117,7 +117,7 @@ function SearchSuggestions() {
     <div className="space-y-2">
       <MutedP>Not sure what to type? Try one of these:</MutedP>
       <ul className="flex flex-wrap gap-2">
-        {searchSuggestions.map((suggestion) => (
+        {SEARCH_SUGGESTIONS.map((suggestion) => (
           <li key={suggestion}>
             <Button asChild variant="outline" size="sm">
               <Link href={`/search?q=${encodeURIComponent(suggestion)}`}>{suggestion}</Link>

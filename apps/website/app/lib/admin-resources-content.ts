@@ -1,4 +1,4 @@
-export const adminDocuments = [
+export const ADMIN_DOCUMENTS = [
   {
     title: "Certificate of Incorporation",
     description:
@@ -22,7 +22,7 @@ export const adminDocuments = [
   },
 ] as const;
 
-export const adminForms = [
+export const ADMIN_FORMS = [
   {
     title: "Print Request",
     description: "Teachers and administrative staff can request a print job.",

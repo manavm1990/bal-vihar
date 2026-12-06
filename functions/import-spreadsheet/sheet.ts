@@ -8,14 +8,14 @@ interface Heading {
 // Yes, this is better than functional error handling for this case.
 export class SheetError extends Error {}
 
-const headerScanRows = 10;
+const HEADER_SCAN_ROWS = 10;
 
 /**
  * Finds the heading row among the first rows,
  * so a title above the table is fine.
  */
 export function locateColumns(rows: Row[], headings: Heading[]) {
-  for (const [start, row] of rows.slice(0, headerScanRows).entries()) {
+  for (const [start, row] of rows.slice(0, HEADER_SCAN_ROWS).entries()) {
     const labels = row.map(toText);
     const columns = headings.map(({ pattern }) => labels.findIndex((label) => pattern.test(label)));
 

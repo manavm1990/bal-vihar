@@ -1,8 +1,8 @@
 import StaticContentPage from "@components/static-content-page";
-import { createStaticPageMetadata, staticPages } from "@lib/static-page-content";
+import { createStaticPageMetadata, STATIC_PAGES } from "@lib/static-page-content";
 import type { Metadata } from "next";
 
-const page = staticPages.about;
+const page = STATIC_PAGES.about;
 
 export const metadata: Metadata = createStaticPageMetadata(page);
 

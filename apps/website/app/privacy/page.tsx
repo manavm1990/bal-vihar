@@ -1,14 +1,14 @@
 import Article from "@components/article";
 import { P, Small } from "@components/ui/typography";
-import { baseTitle } from "@lib/constants";
-import { pageDescriptions } from "@lib/page-descriptions";
+import { BASE_TITLE } from "@lib/constants";
+import { PAGE_DESCRIPTIONS } from "@lib/page-descriptions";
 import type { Metadata } from "next";
 
 const pageTitle = "Privacy ℹ️";
 
 export const metadata: Metadata = {
-  title: `${baseTitle} | ${pageTitle}`,
-  description: pageDescriptions.privacy,
+  title: `${BASE_TITLE} | ${pageTitle}`,
+  description: PAGE_DESCRIPTIONS.privacy,
 };
 
 export default function PrivacyPage() {

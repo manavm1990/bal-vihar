@@ -1,7 +1,7 @@
 import kebabCase from "lodash.kebabcase";
-import { adminDocuments, adminForms } from "../admin-resources-content";
-import { pageDescriptions } from "../page-descriptions";
-import { type StaticPageContent, staticPages } from "../static-page-content";
+import { ADMIN_DOCUMENTS, ADMIN_FORMS } from "../admin-resources-content";
+import { PAGE_DESCRIPTIONS } from "../page-descriptions";
+import { STATIC_PAGES, type StaticPageContent } from "../static-page-content";
 import type { SearchDocument } from "./search";
 
 interface ContentPage {
@@ -18,30 +18,30 @@ interface PageEntry {
   text: string;
 }
 
-const contentPages = [
-  { page: staticPages.about, href: "/about-us", section: "About Us" },
-  { page: staticPages.classSchedule, href: "/education/class-schedule", section: "Education" },
+const CONTENT_PAGES = [
+  { page: STATIC_PAGES.about, href: "/about-us", section: "About Us" },
+  { page: STATIC_PAGES.classSchedule, href: "/education/class-schedule", section: "Education" },
   {
-    page: staticPages.communityOutreach,
+    page: STATIC_PAGES.communityOutreach,
     href: "/about-us/community-outreach",
     section: "Events & Community",
   },
   {
-    page: staticPages.curriculumK7,
+    page: STATIC_PAGES.curriculumK7,
     href: "/education/curriculum#groups-k-7",
     section: "Education",
     hasAnchors: false,
   },
   {
-    page: staticPages.curriculumYouthGroup,
+    page: STATIC_PAGES.curriculumYouthGroup,
     href: "/education/curriculum#youth-group",
     section: "Education",
     hasAnchors: false,
   },
-  { page: staticPages.education, href: "/education", section: "Education" },
+  { page: STATIC_PAGES.education, href: "/education", section: "Education" },
 ] as const;
 const PAGE_BOOST = 5;
-const pageEntries = [
+const PAGE_ENTRIES = [
   {
     href: "/about-us/administrative-team",
     title: "Administrative Team",
@@ -52,13 +52,13 @@ const pageEntries = [
     href: "/about-us/history",
     title: "History",
     section: "About Us",
-    text: pageDescriptions.history,
+    text: PAGE_DESCRIPTIONS.history,
   },
   {
     href: "/about-us/policies-procedures",
     title: "Policies & Procedures",
     section: "About Us",
-    text: pageDescriptions.policies,
+    text: PAGE_DESCRIPTIONS.policies,
   },
   {
     href: "/admin-resources",
@@ -130,13 +130,13 @@ const pageEntries = [
     href: "/presidents-message",
     title: "President's message",
     section: "About Us",
-    text: pageDescriptions.presidentsMessage,
+    text: PAGE_DESCRIPTIONS.presidentsMessage,
   },
   {
     href: "/privacy",
     title: "Privacy policy",
     section: "About Us",
-    text: pageDescriptions.privacy,
+    text: PAGE_DESCRIPTIONS.privacy,
   },
   {
     href: "/questions",
@@ -148,7 +148,7 @@ const pageEntries = [
     href: "/terms",
     title: "Terms of use",
     section: "About Us",
-    text: pageDescriptions.terms,
+    text: PAGE_DESCRIPTIONS.terms,
   },
   {
     href: "/volunteering",
@@ -255,7 +255,7 @@ function splitSections(content: string) {
 }
 
 export const staticSearchDocuments = [
-  ...contentPages.flatMap(createContentDocuments),
-  ...pageEntries.map(createEntryDocument),
-  ...[...adminDocuments, ...adminForms].map(createResourceDocument),
+  ...CONTENT_PAGES.flatMap(createContentDocuments),
+  ...PAGE_ENTRIES.map(createEntryDocument),
+  ...[...ADMIN_DOCUMENTS, ...ADMIN_FORMS].map(createResourceDocument),
 ] as const;

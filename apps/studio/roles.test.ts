@@ -1,6 +1,6 @@
 import { deepStrictEqual, equal } from "node:assert/strict";
 import { test } from "node:test";
-import { getAccess, type Person, sectionIds } from "./roles";
+import { getAccess, type Person, SECTION_IDS } from "./roles";
 
 const people = new Map<string, Person>([
   ["photosPerson", { role: "photos" }],
@@ -17,7 +17,7 @@ test("anyone not on the list sees every section", () => {
     viewAs: null,
   });
 
-  equal(sectionIds.every(canSee), true);
+  equal(SECTION_IDS.every(canSee), true);
   equal(classes, null);
 });
 
@@ -27,7 +27,7 @@ test("a teacher sees only classes, limited to their own", () => {
     viewAs: null,
   });
 
-  deepStrictEqual(sectionIds.filter(canSee), ["classes"]);
+  deepStrictEqual(SECTION_IDS.filter(canSee), ["classes"]);
   deepStrictEqual(classes, ["grade-3"]);
   deepStrictEqual(types, ["classPage"]);
 });
@@ -45,14 +45,14 @@ test("signed-out or unknown users fall back to everything", () => {
 test("an administrator viewing as a teacher of two classes sees just those classes", () => {
   const { canSee, classes } = getAccess(admin, { people: people, viewAs: "teacherOfTwo" });
 
-  deepStrictEqual(sectionIds.filter(canSee), ["classes"]);
+  deepStrictEqual(SECTION_IDS.filter(canSee), ["classes"]);
   deepStrictEqual(classes, ["3-a", "bhajan"]);
 });
 
 test("an education lead sees every class plus the faculty and team lists", () => {
   const { canSee, classes } = getAccess(admin, { people: people, viewAs: "education" });
 
-  deepStrictEqual(sectionIds.filter(canSee), ["adminTeam", "classes", "faculty"]);
+  deepStrictEqual(SECTION_IDS.filter(canSee), ["adminTeam", "classes", "faculty"]);
   equal(classes, null);
 });
 
@@ -67,12 +67,12 @@ test("the Impact Award belongs to the B-VISION coordinator, not the volunteer co
 test("the president sees only the President's Message", () => {
   const { canSee } = getAccess(admin, { people: people, viewAs: "president" });
 
-  deepStrictEqual(sectionIds.filter(canSee), ["presidentsMessage"]);
+  deepStrictEqual(SECTION_IDS.filter(canSee), ["presidentsMessage"]);
 });
 
 test("a chosen view is ignored for non-administrators and for unknown names", () => {
   deepStrictEqual(getAccess(createUser("teacher"), { people: people, viewAs: "photos" }).classes, [
     "grade-3",
   ]);
-  equal(sectionIds.every(getAccess(admin, { people: people, viewAs: "nobody" }).canSee), true);
+  equal(SECTION_IDS.every(getAccess(admin, { people: people, viewAs: "nobody" }).canSee), true);
 });

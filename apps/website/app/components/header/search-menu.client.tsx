@@ -2,7 +2,7 @@
 
 import Highlighted from "@components/highlighted";
 import { Button } from "@components/ui/button";
-import { searchSuggestions } from "@lib/search/constants";
+import { SEARCH_SUGGESTIONS } from "@lib/search/constants";
 import type { SearchHit } from "@lib/search/find-results";
 import { cn } from "@lib/utils";
 import { ArrowRightIcon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
@@ -227,7 +227,7 @@ function Suggestions({ onSelect }: SuggestionsProps) {
         Popular searches
       </p>
       <ul className="flex flex-wrap gap-2">
-        {searchSuggestions.map((suggestion) => (
+        {SEARCH_SUGGESTIONS.map((suggestion) => (
           <li key={suggestion}>
             <Link
               href={`/search?q=${encodeURIComponent(suggestion)}`}

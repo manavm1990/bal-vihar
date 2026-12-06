@@ -1,7 +1,7 @@
 import { stegaClean } from "@sanity/client/stega";
 import type { Metadata } from "next";
 import type { PHOTO_ALBUM_QUERY_RESULT, PHOTO_ALBUMS_QUERY_RESULT } from "sanity.types";
-import { baseTitle, siteUrl } from "../constants";
+import { BASE_TITLE, SITE_URL } from "../constants";
 import { createWhatsAppShareUrl } from "../share";
 import { fetchSanityOrNull } from "./fetch";
 import { urlFor } from "./image";
@@ -67,7 +67,7 @@ const createMetadata = (title: string, description: string, path: string, photo:
     openGraph: {
       type: "website",
       locale: "en_US",
-      siteName: baseTitle,
+      siteName: BASE_TITLE,
       url: path,
       title,
       description,
@@ -79,7 +79,7 @@ const createPhotoWhatsAppShareUrl = ({ schoolYear, title }: AlbumResult, path: s
   createWhatsAppShareUrl([
     stegaClean(title),
     schoolYear ? `School year ${stegaClean(schoolYear)}` : null,
-    `${siteUrl}${path}`,
+    `${SITE_URL}${path}`,
   ]);
 
 const getAlbumPath = (slug: string) => `/photos/${stegaClean(slug)}`;
@@ -102,8 +102,8 @@ export function createAlbumMetadata(album: PhotoAlbum | null): Metadata {
   const year = album.schoolYear ? ` (school year ${album.schoolYear})` : "";
 
   return createMetadata(
-    `${album.title} | ${baseTitle}`,
-    `Photos from ${album.title} at ${baseTitle}${year}.`,
+    `${album.title} | ${BASE_TITLE}`,
+    `Photos from ${album.title} at ${BASE_TITLE}${year}.`,
     album.path,
     cover,
   );
@@ -114,7 +114,7 @@ export function createPhotoMetadata(album: PhotoAlbum | null, index: number): Me
   if (!album || !photo) return {};
 
   return createMetadata(
-    `${album.title}, photo ${index + 1} | ${baseTitle}`,
+    `${album.title}, photo ${index + 1} | ${BASE_TITLE}`,
     photo.caption?.trim() || `Photo ${index + 1} of ${album.photos.length} from ${album.title}.`,
     photo.path,
     photo,

@@ -2,7 +2,7 @@ import { CalendarIcon } from "@sanity/icons/Calendar";
 import { defineField, defineType, getPublishedId, type ValidationContext } from "sanity";
 import { apiVersion } from "../constants";
 
-const eventTypes = [
+const EVENT_TYPES = [
   { title: "Regular classes", value: "regular", label: "Classes" },
   { title: "Special event", value: "special", label: "Special" },
   { title: "Celebration", value: "celebration", label: "Celebration" },
@@ -86,7 +86,7 @@ export const calendarEvent = defineType({
       type: "string",
       description: "Used for grouping on the site.",
       options: {
-        list: eventTypes.map(({ title, value }) => ({ title, value })),
+        list: EVENT_TYPES.map(({ title, value }) => ({ title, value })),
         layout: "radio",
       },
       initialValue: "regular",
@@ -124,7 +124,7 @@ export const calendarEvent = defineType({
             year: "numeric",
           })
         : "No date";
-      const kind = eventTypes.find((type) => type.value === eventType)?.label ?? "Classes";
+      const kind = EVENT_TYPES.find((type) => type.value === eventType)?.label ?? "Classes";
       return {
         title: title || "Untitled event",
         subtitle: `${eventDate} · ${location || "Location TBD"} · ${kind}`,

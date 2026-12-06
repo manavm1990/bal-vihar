@@ -2,12 +2,12 @@ import SectionNav from "@components/section-nav";
 import StaticContentPage from "@components/static-content-page";
 import {
   createStaticPageMetadata,
+  STATIC_PAGES,
   type StaticPageContent,
-  staticPages,
 } from "@lib/static-page-content";
 import type { Metadata } from "next";
 
-const sectionLinks = [
+const SECTION_LINKS = [
   { href: "#groups-k-7", title: "Groups K–7" },
   { href: "#youth-group", title: "Youth Group" },
 ] as const;
@@ -20,10 +20,10 @@ const page: StaticPageContent = {
     "Objectives, methodology and assessment for Groups K–7, and the Youth Group (Y1–Y5) program.",
   content: [
     "## Groups K–7",
-    demoteHeadings(staticPages.curriculumK7.content),
+    demoteHeadings(STATIC_PAGES.curriculumK7.content),
     "## Youth Group",
     "*Levels Y1–Y5*",
-    demoteHeadings(staticPages.curriculumYouthGroup.content),
+    demoteHeadings(STATIC_PAGES.curriculumYouthGroup.content),
   ].join("\n\n"),
 };
 
@@ -34,7 +34,7 @@ export default function EducationCurriculumPage() {
     <StaticContentPage
       page={page}
       photoPath="/education/curriculum-k-7"
-      intro={<SectionNav label="On this page" links={sectionLinks} />}
+      intro={<SectionNav label="On this page" links={SECTION_LINKS} />}
     />
   );
 }

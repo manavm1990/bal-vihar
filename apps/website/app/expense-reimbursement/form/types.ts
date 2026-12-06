@@ -1,7 +1,7 @@
 import { BaseFormSchema, PhoneSchema } from "@lib/form";
 import * as v from "valibot";
 
-export const expenseCategories = [
+export const EXPENSE_CATEGORIES = [
   "Academic",
   "Admin",
   "Community",
@@ -24,11 +24,11 @@ export const expenseCategories = [
 ] as const;
 export const MAX_EXPENSES = 5;
 export const MAX_TOTAL_RECEIPT_BYTES = 3.5 * 1024 * 1024;
-export const receiptTypes = ["image/jpeg", "image/png", "application/pdf"] as const;
+export const RECEIPT_TYPES = ["image/jpeg", "image/png", "application/pdf"] as const;
 
 const ReceiptSchema = v.pipe(
   v.file("Please attach the receipt."),
-  v.mimeType(receiptTypes, "The receipt must be a JPG, PNG or PDF file."),
+  v.mimeType(RECEIPT_TYPES, "The receipt must be a JPG, PNG or PDF file."),
   v.maxSize(MAX_TOTAL_RECEIPT_BYTES, "This file is too large. Receipts must be under 3.5 MB."),
 );
 
@@ -49,7 +49,7 @@ const ExpenseItemSchema = v.pipe(
       v.nonEmpty("Please describe what was purchased."),
       v.maxLength(255, "Please keep the description under 255 characters."),
     ),
-    category: v.pipe(v.string(), v.picklist(expenseCategories, "Please choose a category.")),
+    category: v.pipe(v.string(), v.picklist(EXPENSE_CATEGORIES, "Please choose a category.")),
     amount: v.pipe(
       v.string(),
       v.trim(),

@@ -8,7 +8,7 @@ import {
   PHOTO_ALBUMS_QUERY,
   POLICIES_QUERY,
 } from "@lib/sanity/queries";
-import { searchSynonyms } from "@lib/search/constants";
+import { SYNONYMS } from "@lib/search/constants";
 import { crawlPageDocuments } from "@lib/search/crawl-pages";
 import { createAlgoliaRecords } from "@lib/search/index-records";
 import { createSanitySearchDocuments } from "@lib/search/sanity-documents";
@@ -110,7 +110,7 @@ async function configureIndex(algolia: ReturnType<typeof algoliasearch>, indexNa
 
   const synonyms = await algolia.saveSynonyms({
     indexName,
-    synonymHit: searchSynonyms.map((entry) => ({ ...entry, synonyms: [...entry.synonyms] })),
+    synonymHit: SYNONYMS.map((entry) => ({ ...entry, synonyms: [...entry.synonyms] })),
     replaceExistingSynonyms: true,
   });
   await algolia.waitForTask({ indexName, taskID: synonyms.taskID });

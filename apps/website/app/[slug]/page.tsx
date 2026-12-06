@@ -3,7 +3,7 @@ import Callout from "@components/callout";
 import PageBody from "@components/page-body";
 import { MutedP, P } from "@components/ui/typography";
 import { getCachedNow } from "@lib/clock";
-import { baseTitle } from "@lib/constants";
+import { BASE_TITLE } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { sanityFetchStaticParams } from "@lib/sanity/live";
 import { formatCalendarDate } from "@lib/sanity/map-calendar-events";
@@ -88,7 +88,7 @@ export async function generateMetadata({ params }: EditorPageProps): Promise<Met
   const [page, now] = await Promise.all([fetchPage(slug, { stega: false }), getCachedNow()]);
   if (!page) return {};
 
-  const title = `${page.title} | ${baseTitle}`;
+  const title = `${page.title} | ${BASE_TITLE}`;
 
   return {
     title,
@@ -98,7 +98,7 @@ export async function generateMetadata({ params }: EditorPageProps): Promise<Met
     openGraph: {
       type: "website",
       locale: "en_US",
-      siteName: baseTitle,
+      siteName: BASE_TITLE,
       url: `/${slug}`,
       title,
       description: page.description,

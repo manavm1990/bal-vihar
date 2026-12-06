@@ -1,13 +1,13 @@
 import { defineArrayMember, defineField, type UrlRule, type ValidationContext } from "sanity";
 import { apiVersion } from "../constants";
 import { describeMissingSlash, getFirstSegment, parseSitePath } from "../field-rules";
-import { reservedSlugs } from "../route-config";
+import { RESERVED_SLUGS } from "../route-config";
 
-const linkSchemes = ["http", "https", "mailto", "tel"];
-const publicFolders = ["documents"];
+const LINK_SCHEMES = ["http", "https", "mailto", "tel"];
+const PUBLIC_FOLDERS = ["documents"];
 
 export const createLinkRules = (rule: UrlRule) => [
-  rule.uri({ allowRelative: true, scheme: linkSchemes }),
+  rule.uri({ allowRelative: true, scheme: LINK_SCHEMES }),
   rule.custom((href) => describeMissingSlash(href) ?? true),
   rule.custom(checkSitePage).warning(),
 ];
@@ -46,4 +46,4 @@ async function checkSitePage(href: string | undefined, context: ValidationContex
 }
 
 const isKnownRoute = (segment: string) =>
-  publicFolders.includes(segment) || reservedSlugs.some((route) => route === segment);
+  PUBLIC_FOLDERS.includes(segment) || RESERVED_SLUGS.some((route) => route === segment);

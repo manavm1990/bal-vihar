@@ -6,20 +6,20 @@ import { H2 } from "@components/ui/typography";
 import { cn } from "@lib/utils";
 import { Controller, type UseFormRegister } from "react-hook-form";
 import {
-  colorOptions,
+  COLOR_OPTIONS,
+  PAPER_LAYOUTS,
+  PAPER_SIZES,
+  PRINT_FILE_TYPES,
+  PRINT_OPTIONS,
   type PrintRequestInputs,
-  paperLayouts,
-  paperSizes,
-  printFileTypes,
-  printOptions,
-  requesterRoles,
+  REQUESTER_ROLES,
 } from "./types";
 import usePrintRequest from "./use-print-request";
 
 type ChoiceName = "color" | "layout" | "role";
 
-const fileAccept = printFileTypes.join(",");
-const paperSizeOptions = paperSizes.map((size) => ({ value: size, label: size }));
+const fileAccept = PRINT_FILE_TYPES.join(",");
+const paperSizeOptions = PAPER_SIZES.map((size) => ({ value: size, label: size }));
 
 export default function PrintRequestForm() {
   const {
@@ -64,7 +64,7 @@ export default function PrintRequestForm() {
             <ChoiceGroup
               legend="Your role"
               name="role"
-              choices={requesterRoles}
+              choices={REQUESTER_ROLES}
               register={register}
               error={errors.role?.message}
               className="sm:col-span-2"
@@ -102,14 +102,14 @@ export default function PrintRequestForm() {
             <ChoiceGroup
               legend="Paper layout"
               name="layout"
-              choices={paperLayouts}
+              choices={PAPER_LAYOUTS}
               register={register}
               error={errors.layout?.message}
             />
             <ChoiceGroup
               legend="Color option"
               name="color"
-              choices={colorOptions}
+              choices={COLOR_OPTIONS}
               register={register}
               error={errors.color?.message}
             />
@@ -142,7 +142,7 @@ export default function PrintRequestForm() {
             <fieldset className="min-w-0 space-y-3 sm:col-span-2">
               <legend className="text-foreground text-sm/6 font-semibold">Other options</legend>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {printOptions.map((option) => (
+                {PRINT_OPTIONS.map((option) => (
                   <Checkbox
                     key={option}
                     id={`option-${option}`.replaceAll(" ", "-").toLowerCase()}

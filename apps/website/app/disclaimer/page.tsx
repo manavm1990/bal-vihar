@@ -1,14 +1,14 @@
 import Article from "@components/article";
 import { Card, CardContent } from "@components/ui/card";
 import { P } from "@components/ui/typography";
-import { baseTitle } from "@lib/constants";
+import { BASE_TITLE } from "@lib/constants";
 import type { Metadata } from "next";
 import DisclaimerForm from "./form/client";
 
 const pageTitle = "Disclaimer Form";
 
 export const metadata: Metadata = {
-  title: `${baseTitle} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${pageTitle}`,
   description:
     "Parent consent and liability disclaimer for Bal Vihar of St. Louis school activities.",
 };

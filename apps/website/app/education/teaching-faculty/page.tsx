@@ -1,6 +1,6 @@
 import Article from "@components/article";
 import { MutedP } from "@components/ui/typography";
-import { baseTitle } from "@lib/constants";
+import { BASE_TITLE } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { TEACHING_FACULTY_QUERY } from "@lib/sanity/queries";
 import { getTeachingFacultyView } from "@lib/sanity/teaching-faculty";
@@ -11,7 +11,7 @@ import TeachingFaculty from "./teaching-faculty.client";
 const pageTitle = "Teaching Faculty";
 
 export const metadata: Metadata = {
-  title: `${baseTitle} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${pageTitle}`,
   description:
     "Who teaches each Bal Vihar group: class, bhajan and yoga teachers, youth assistants and program coordinators.",
 };

@@ -1,6 +1,6 @@
 import { Button } from "@components/ui/button";
 import { getCachedNow } from "@lib/clock";
-import { baseTitle, organizationLegalName, registrationUrl } from "@lib/constants";
+import { BASE_TITLE, ORGANIZATION_LEGAL_NAME, REGISTRATION_URL } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import {
   type CalendarEvent,
@@ -64,8 +64,8 @@ export default function Header() {
             className="size-20 shrink-0 sm:size-24 md:size-28"
           />
           <span className="font-display text-navy min-w-0 text-sm leading-snug font-semibold sm:text-base md:text-lg">
-            <span className="sr-only">{baseTitle} – </span>
-            {organizationLegalName}
+            <span className="sr-only">{BASE_TITLE} – </span>
+            {ORGANIZATION_LEGAL_NAME}
           </span>
         </Link>
 
@@ -82,7 +82,7 @@ export default function Header() {
 
         <div className="ml-auto flex items-center gap-3 xl:ml-0">
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link href={registrationUrl}>Enroll</Link>
+            <Link href={REGISTRATION_URL}>Enroll</Link>
           </Button>
           <SearchMenu />
         </div>

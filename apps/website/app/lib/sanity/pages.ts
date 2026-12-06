@@ -1,4 +1,4 @@
-import { headerMenus } from "@bv/schemas/route-config";
+import { HEADER_MENUS } from "@bv/schemas/route-config";
 import type { MenuNavigationItem } from "@components/header/navs/constants";
 import { type StegaBranded, stegaClean } from "@sanity/client/stega";
 import type { PAGES_QUERY_RESULT } from "sanity.types";
@@ -17,7 +17,7 @@ export const getMenuPages = (
   now: Date,
 ): MenuNavigationItem[] =>
   getCurrentPages(pages, now).flatMap((page) => {
-    const menu = headerMenus.find((name) => name === stegaClean(page.menu ?? ""));
+    const menu = HEADER_MENUS.find((name) => name === stegaClean(page.menu ?? ""));
 
     return !menu || !page.slug
       ? []

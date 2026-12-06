@@ -3,20 +3,20 @@ import { defineArrayMember, defineField, defineType, getPublishedId } from "sani
 import { apiVersion } from "../constants";
 import { hasSlug, isAdminView } from "../field-rules";
 import { createBodyBlock } from "../objects/page-blocks";
-import { headerMenus, reservedSlugs } from "../route-config";
+import { HEADER_MENUS, RESERVED_SLUGS } from "../route-config";
 import { getToday } from "../school-years";
 
 const noMenu = "none";
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const menuOptions = [
-  ...headerMenus.map((menu) => ({ title: menu, value: menu })),
+  ...HEADER_MENUS.map((menu) => ({ title: menu, value: menu })),
   { title: "Not in the menu", value: noMenu },
 ];
 
 const isInMenu = (menu: unknown) => typeof menu === "string" && menu !== noMenu;
 
-const isReserved = (slug: string) => reservedSlugs.some((reserved) => reserved === slug);
+const isReserved = (slug: string) => RESERVED_SLUGS.some((reserved) => reserved === slug);
 
 export const page = defineType({
   name: "page",

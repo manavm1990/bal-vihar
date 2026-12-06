@@ -21,7 +21,7 @@ import { structure } from "./structure";
 import { templates } from "./templates";
 import { theme } from "./theme";
 
-const creatableTypes = new Map<string, SectionId>([
+const CREATABLE_TYPES = new Map<string, SectionId>([
   ["calendarEvent", "calendar"],
   ["page", "pages"],
   ["photoAlbum", "photos"],
@@ -77,7 +77,7 @@ export default defineConfig({
       const { canSee } = getAccess(currentUser);
 
       return prev.filter((item) => {
-        const section = creatableTypes.get(item.templateId);
+        const section = CREATABLE_TYPES.get(item.templateId);
         return section !== undefined && canSee(section);
       });
     },

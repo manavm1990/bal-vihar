@@ -34,8 +34,8 @@ type UndoRecord =
   | { kind: "volunteerRoster"; draft: SanityDocument | null; published: SanityDocument | null };
 
 const apiVersion = "2025-05-08";
-const fetchTimeoutMs = 30_000;
-const maxListedProblems = 20;
+const FETCH_TIMEOUT_MS = 30_000;
+const MAX_LISTED_PROBLEMS = 20;
 const rosterId = "volunteerRoster";
 
 export const handler = documentEventHandler<SpreadsheetImportEvent>(async ({ context, event }) => {
@@ -163,15 +163,15 @@ async function importVolunteerRoster(
 
 const listProblems = (problems: Problem[]) => [
   ...problems
-    .slice(0, maxListedProblems)
+    .slice(0, MAX_LISTED_PROBLEMS)
     .map(({ row, reason }) => `Skipped row ${row}: ${reason}.`),
-  ...(problems.length > maxListedProblems
-    ? [`…and ${problems.length - maxListedProblems} more rows skipped.`]
+  ...(problems.length > MAX_LISTED_PROBLEMS
+    ? [`…and ${problems.length - MAX_LISTED_PROBLEMS} more rows skipped.`]
     : []),
 ];
 
 async function readRows(fileUrl: string) {
-  const response = await fetch(fileUrl, { signal: AbortSignal.timeout(fetchTimeoutMs) });
+  const response = await fetch(fileUrl, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
   if (!response.ok) throw new SheetError(`the file could not be downloaded (${response.status}).`);
 
   try {

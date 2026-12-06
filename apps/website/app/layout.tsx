@@ -1,7 +1,7 @@
 import { DisableDraftMode } from "@components/disable-draft-mode.client";
 import Footer from "@components/footer";
 import Header from "@components/header";
-import { baseTitle, organizationLegalName, siteDescription, siteUrl } from "@lib/constants";
+import { BASE_TITLE, DESCRIPTION, ORGANIZATION_LEGAL_NAME, SITE_URL } from "@lib/constants";
 import { SanityLive } from "@lib/sanity/live";
 import { createJsonLd } from "@lib/utils";
 import type { Metadata } from "next";
@@ -10,8 +10,8 @@ import { draftMode } from "next/headers";
 import { VisualEditing } from "next-sanity/visual-editing";
 import "./globals.css";
 
-const siteTitle = organizationLegalName;
-const fullTitle = `${baseTitle} | ${siteTitle}`;
+const siteTitle = ORGANIZATION_LEGAL_NAME;
+const fullTitle = `${BASE_TITLE} | ${siteTitle}`;
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -26,15 +26,15 @@ const baloo = Baloo_2({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: fullTitle,
-  description: siteDescription,
-  applicationName: baseTitle,
+  description: DESCRIPTION,
+  applicationName: BASE_TITLE,
   alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: baseTitle,
+    siteName: BASE_TITLE,
   },
 };
 

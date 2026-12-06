@@ -1,8 +1,8 @@
 import { getViewAs, isAdministrator, type StudioRole } from "@bv/schemas";
 import { getPeople } from "./access-store";
 
-export type DemoView = keyof typeof demoViews;
-export type SectionId = (typeof sectionIds)[number];
+export type DemoView = keyof typeof DEMO_VIEWS;
+export type SectionId = (typeof SECTION_IDS)[number];
 
 export interface Person {
   classes?: readonly string[];
@@ -12,7 +12,7 @@ export interface Person {
 
 type User = { id: string; roles: { name: string }[] } | null | undefined;
 
-export const roles = {
+export const ROLES = {
   bVision: ["impactAward"],
   communications: ["calendar", "faqs", "notice", "pages", "quickLinks"],
   education: ["adminTeam", "classes", "faculty"],
@@ -22,7 +22,7 @@ export const roles = {
   volunteers: ["eventVolunteers"],
 } as const satisfies Record<StudioRole, readonly SectionId[]>;
 
-export const demoViews = {
+export const DEMO_VIEWS = {
   bVision: { title: "B-VISION coordinator", person: { role: "bVision" } },
   communications: { title: "Communications", person: { role: "communications" } },
   education: { title: "Education lead", person: { role: "education" } },
@@ -36,7 +36,7 @@ export const demoViews = {
   volunteers: { title: "Volunteer coordinator", person: { role: "volunteers" } },
 } as const satisfies Record<string, { title: string; person: Person }>;
 
-export const sectionIds = [
+export const SECTION_IDS = [
   "adminTeam",
   "banners",
   "calendar",
@@ -53,7 +53,7 @@ export const sectionIds = [
   "quickLinks",
 ] as const;
 
-export const sectionTypes = {
+export const SECTION_TYPES = {
   adminTeam: ["volunteersList"],
   banners: ["photoGallery"],
   calendar: ["calendarEvent", "spreadsheetImport"],
@@ -82,13 +82,13 @@ export function getAccess(
   const person = getPerson(user, people, viewAs);
 
   const canSee = (section: SectionId) =>
-    !person || roles[person.role].some((allowed) => allowed === section);
-  const sections = sectionIds.filter(canSee);
+    !person || ROLES[person.role].some((allowed) => allowed === section);
+  const sections = SECTION_IDS.filter(canSee);
 
   return {
     canSee,
     classes: person?.classes ?? null,
-    types: [...new Set(sections.flatMap((section) => sectionTypes[section]))],
+    types: [...new Set(sections.flatMap((section) => SECTION_TYPES[section]))],
   } as const;
 }
 
@@ -97,10 +97,10 @@ function getPerson(
   people: ReadonlyMap<string, Person>,
   viewAs: string | null,
 ): Person | undefined {
-  if (isAdministrator(user) && isDemoView(viewAs)) return demoViews[viewAs].person;
+  if (isAdministrator(user) && isDemoView(viewAs)) return DEMO_VIEWS[viewAs].person;
 
   return user ? people.get(user.id) : undefined;
 }
 
 export const isDemoView = (value: unknown): value is DemoView =>
-  typeof value === "string" && Object.hasOwn(demoViews, value);
+  typeof value === "string" && Object.hasOwn(DEMO_VIEWS, value);

@@ -3,7 +3,7 @@ import { type DefaultValues, useWatch } from "react-hook-form";
 import { submitPrintRequest } from "./actions";
 import { createPrintRequestFormData } from "./data";
 import {
-  customPaperSize,
+  CUSTOM_PAPER_SIZE,
   type PrintRequestInputs,
   type PrintRequestOutput,
   PrintRequestSchema,
@@ -29,5 +29,5 @@ export default function usePrintRequest() {
   });
   const paperSize = useWatch({ control: form.control, name: "paperSize" });
 
-  return { ...form, isCustomSize: paperSize === customPaperSize } as const;
+  return { ...form, isCustomSize: paperSize === CUSTOM_PAPER_SIZE } as const;
 }

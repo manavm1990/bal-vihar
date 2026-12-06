@@ -1,14 +1,14 @@
 import Article from "@components/article";
 import { H3, LeadP, P, Strong } from "@components/ui/typography";
-import { baseTitle } from "@lib/constants";
-import { pageDescriptions } from "@lib/page-descriptions";
+import { BASE_TITLE } from "@lib/constants";
+import { PAGE_DESCRIPTIONS } from "@lib/page-descriptions";
 import type { Metadata } from "next";
 
 const pageTitle = "Terms of Use";
 
 export const metadata: Metadata = {
-  title: `${baseTitle} | ${pageTitle}`,
-  description: pageDescriptions.terms,
+  title: `${BASE_TITLE} | ${pageTitle}`,
+  description: PAGE_DESCRIPTIONS.terms,
 };
 
 export default function TermsPage() {

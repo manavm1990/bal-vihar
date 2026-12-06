@@ -22,12 +22,12 @@ interface PhotoAlbumEvent {
 class PhotoError extends Error {}
 
 const apiVersion = "2025-05-08";
-const concurrency = 4;
-const fetchTimeoutMs = 20_000;
-const maxBytes = 20 * 1024 * 1024;
-const maxLinks = 40;
-const maxRedirects = 3;
-const tooBig = "the picture is over 20 MB";
+const CONCURRENCY = 4;
+const FETCH_TIMEOUT_MS = 20_000;
+const MAX_BYTES = 20 * 1024 * 1024;
+const MAX_LINKS = 40;
+const MAX_REDIRECTS = 3;
+const TOO_BIG = "the picture is over 20 MB";
 
 export const handler = documentEventHandler<PhotoAlbumEvent>(async ({ context, event }) => {
   const { _id, _rev, pasteLinks } = event.data;
@@ -81,10 +81,10 @@ async function downloadPhoto(link: string) {
 }
 
 /** Follows redirects by hand, so every stop is checked and not only the link that was pasted. */
-async function fetchPublic(link: string, redirectsLeft = maxRedirects): Promise<Response> {
+async function fetchPublic(link: string, redirectsLeft = MAX_REDIRECTS): Promise<Response> {
   const response = await fetch(link, {
     redirect: "manual",
-    signal: AbortSignal.timeout(fetchTimeoutMs),
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
   const location = response.headers.get("location");
   if (response.status < 300 || response.status > 399 || !location) return response;
@@ -132,7 +132,7 @@ async function importLinks(client: SanityClient, links: string[], isDryRun: bool
     for (const [index, link] of queue) outcomes[index] = await importLink(client, link, isDryRun);
   };
 
-  await Promise.all(Array.from({ length: concurrency }, work));
+  await Promise.all(Array.from({ length: CONCURRENCY }, work));
 
   return outcomes;
 }
@@ -171,11 +171,11 @@ function parseLinks(text: string) {
 
     for (const link of words.every((word) => URL.canParse(word)) ? words : [line]) {
       if (!isPublicWebLink(link)) rejected.push({ link, reason: "it is not a public web link" });
-      else if (links.length < maxLinks) links.push(link);
+      else if (links.length < MAX_LINKS) links.push(link);
       else
         rejected.push({
           link,
-          reason: `only the first ${maxLinks} links are imported at once`,
+          reason: `only the first ${MAX_LINKS} links are imported at once`,
         });
     }
   }
@@ -185,7 +185,7 @@ function parseLinks(text: string) {
 
 /** Reads the picture in pieces, so one that is too big is dropped without being downloaded whole. */
 async function readPhoto(response: Response, type: string) {
-  if (Number(response.headers.get("content-length")) > maxBytes) throw new PhotoError(tooBig);
+  if (Number(response.headers.get("content-length")) > MAX_BYTES) throw new PhotoError(TOO_BIG);
 
   const reader = response.body?.getReader();
   if (!reader) throw new PhotoError("the site sent no picture");
@@ -195,9 +195,9 @@ async function readPhoto(response: Response, type: string) {
 
   for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) {
     size += chunk.value.byteLength;
-    if (size > maxBytes) {
+    if (size > MAX_BYTES) {
       await reader.cancel();
-      throw new PhotoError(tooBig);
+      throw new PhotoError(TOO_BIG);
     }
     chunks.push(chunk.value);
   }

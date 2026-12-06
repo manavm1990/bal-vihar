@@ -12,7 +12,7 @@ import {
 import { Button } from "@components/ui/button";
 import { Card } from "@components/ui/card";
 import { H1, H3, LeadP, P, Ul } from "@components/ui/typography";
-import { baseTitle } from "@lib/constants";
+import { BASE_TITLE } from "@lib/constants";
 import type { Metadata } from "next";
 import Link from "next/link";
 import VolunteerApplicationForm from "./form/client";
@@ -20,12 +20,12 @@ import VolunteerApplicationForm from "./form/client";
 const pageTitle = "Volunteering";
 
 export const metadata: Metadata = {
-  title: `${baseTitle} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${pageTitle}`,
   description:
     "Why volunteering matters at Bal Vihar, and the education, event and administration roles where parents and youth can help, and how to apply.",
 };
 
-const adminTeams = [
+const ADMIN_TEAMS = [
   {
     title: "Operations",
     summary: "Plans and runs all Bal Vihar activities day to day.",
@@ -66,7 +66,7 @@ const adminTeams = [
   },
 ] as const;
 
-const events = [
+const EVENTS = [
   {
     title: "Family Night",
     description:
@@ -121,14 +121,14 @@ const events = [
   },
 ] as const;
 
-const sections = {
+const SECTIONS = {
   teaching: "Education and teaching",
   events: "Events",
   administration: "Administration",
   apply: "Apply to volunteer",
 } as const;
 
-const teachingRoles = [
+const TEACHING_ROLES = [
   "Teachers for Groups 1 to Y3",
   "Bhajans and prayers",
   "Yoga",
@@ -137,7 +137,7 @@ const teachingRoles = [
   "Classroom parents",
 ] as const;
 
-const waysToHelp = [
+const WAYS_TO_HELP = [
   {
     title: "Teach",
     text: "Share culture, religion or history with a class. No teaching experience needed.",
@@ -191,7 +191,7 @@ export default function VolunteeringPage() {
           Ways to help
         </h2>
         <Ul variant="unstyled" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {waysToHelp.map((way) => (
+          {WAYS_TO_HELP.map((way) => (
             <li key={way.title}>
               <Card className="flex h-full flex-col gap-3 p-5">
                 <H3 className="text-xl">{way.title}</H3>
@@ -207,7 +207,7 @@ export default function VolunteeringPage() {
 
       <SectionNav
         label="On this page"
-        links={Object.entries(sections).map(([id, title]) => ({ href: `#${id}`, title }))}
+        links={Object.entries(SECTIONS).map(([id, title]) => ({ href: `#${id}`, title }))}
       />
 
       <Section id="teaching">
@@ -220,7 +220,7 @@ export default function VolunteeringPage() {
         <div className="grid gap-4 md:grid-cols-2">
           <InfoCard title="Roles we need">
             <Ul>
-              {teachingRoles.map((role) => (
+              {TEACHING_ROLES.map((role) => (
                 <li key={role}>{role}</li>
               ))}
             </Ul>
@@ -251,7 +251,7 @@ export default function VolunteeringPage() {
           <Link href="/calendar">calendar</Link>.
         </P>
         <Accordion type="multiple" className="divide-y rounded-lg border p-5 shadow-sm">
-          {events.map((event) => (
+          {EVENTS.map((event) => (
             <AccordionItem key={event.title} value={event.title}>
               <AccordionTrigger>{event.title}</AccordionTrigger>
               <AccordionContent className="text-foreground space-y-3">
@@ -275,7 +275,7 @@ export default function VolunteeringPage() {
           After a few years at Bal Vihar, you can get more involved through the administration team.
         </P>
         <div className="grid gap-4 md:grid-cols-2">
-          {adminTeams.map((team) => (
+          {ADMIN_TEAMS.map((team) => (
             <InfoCard key={team.title} title={team.title}>
               <P>{team.summary}</P>
               {team.roles.length > 0 && (
@@ -315,13 +315,13 @@ export default function VolunteeringPage() {
 }
 
 interface SectionProps {
-  id: keyof typeof sections;
+  id: keyof typeof SECTIONS;
   children: React.ReactNode;
 }
 
 function Section({ id, children }: SectionProps) {
   return (
-    <ContentSection id={id} title={sections[id]}>
+    <ContentSection id={id} title={SECTIONS[id]}>
       {children}
     </ContentSection>
   );

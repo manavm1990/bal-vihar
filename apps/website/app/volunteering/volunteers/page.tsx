@@ -1,6 +1,6 @@
 import Article from "@components/article";
 import { MutedP } from "@components/ui/typography";
-import { baseTitle } from "@lib/constants";
+import { BASE_TITLE } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { VOLUNTEER_ROSTER_QUERY } from "@lib/sanity/queries";
 import { getVolunteerRosterView } from "@lib/sanity/volunteer-roster";
@@ -10,7 +10,7 @@ import VolunteerRoster from "./volunteer-roster.client";
 const pageTitle = "Our Volunteers";
 
 export const metadata: Metadata = {
-  title: `${baseTitle} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${pageTitle}`,
   description:
     "Thank you to the volunteers who helped run Bal Vihar's events, classes and administration, listed by event and A to Z.",
 };

@@ -1,4 +1,4 @@
-export const adminOffice = {
+export const ADMIN_OFFICE = {
   streetAddress: "1700 Countrytop Court",
   addressLocality: "Wildwood",
   addressRegion: "MO",
@@ -7,15 +7,15 @@ export const adminOffice = {
   phoneDisplay: "(636) 458-9634",
   phoneHref: "+16364589634",
 } as const;
-export const baseTitle = "Bal Vihar of St. Louis";
-export const siteDescription =
+export const BASE_TITLE = "Bal Vihar of St. Louis";
+export const DESCRIPTION =
   "Center for Indian Cultural Education – Bal Vihar of St. Louis is a nonprofit organization that has served the Metro St. Louis Indian community since 1992 by teaching Indian cultural education, values, discipline, tolerance, and devotion to children ages 5–18.";
-export const federalTaxId = "20-2542002";
-export const foundingYear = "1992";
-export const organizationLegalName = "Center for Indian Cultural Education";
-export const organizationName = `${organizationLegalName} – ${baseTitle}`;
-export const registrationUrl = "https://registration.balviharstlouis.org/";
-export const schoolLocation = {
+export const FEDERAL_TAX_ID = "20-2542002";
+export const FOUNDING_YEAR = "1992";
+export const ORGANIZATION_LEGAL_NAME = "Center for Indian Cultural Education";
+export const organizationName = `${ORGANIZATION_LEGAL_NAME} – ${BASE_TITLE}`;
+export const REGISTRATION_URL = "https://registration.balviharstlouis.org/";
+export const SCHOOL_LOCATION = {
   name: "Hindu Temple Community Center",
   streetAddress: "725 Weidman Road",
   addressLocality: "Ballwin",
@@ -23,8 +23,8 @@ export const schoolLocation = {
   postalCode: "63011",
   addressCountry: "US",
 } as const;
-export const siteUrl = "https://balvihar-stlouis.com";
-export const sundaySteps = [
+export const SITE_URL = "https://balvihar-stlouis.com";
+export const SUNDAY_STEPS = [
   {
     time: "9:45 a.m.",
     title: "Doors open",
@@ -53,7 +53,7 @@ export const sundaySteps = [
     detail: "Groups K–3 finish at 12:20 p.m. and groups 4–7 at 12:30 p.m.",
   },
 ] as const;
-export const sundayBringItems = [
+export const SUNDAY_BRING_ITEMS = [
   "A composition book and a pencil or pen",
   "A labeled bag or backpack",
   "A labeled yoga mat",

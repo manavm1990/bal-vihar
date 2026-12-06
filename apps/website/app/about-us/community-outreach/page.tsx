@@ -3,10 +3,10 @@ import StaticContentPage from "@components/static-content-page";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { mapPhotoGallery } from "@lib/sanity/map-photo-gallery";
 import { PHOTO_GALLERY_QUERY } from "@lib/sanity/queries";
-import { createStaticPageMetadata, staticPages } from "@lib/static-page-content";
+import { createStaticPageMetadata, STATIC_PAGES } from "@lib/static-page-content";
 import type { Metadata } from "next";
 
-const page = staticPages.communityOutreach;
+const page = STATIC_PAGES.communityOutreach;
 const path = "/about-us/community-outreach";
 
 export const metadata: Metadata = createStaticPageMetadata(page);

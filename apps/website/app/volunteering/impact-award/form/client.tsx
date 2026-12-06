@@ -6,11 +6,11 @@ import { H3 } from "@components/ui/typography";
 import { Controller } from "react-hook-form";
 import useAwardApplication from "./use-award-application";
 
-const ageGroupOptions = [
+const AGE_GROUP_OPTIONS = [
   { value: "Teens (11–15)", label: "Teens (11–15)" },
   { value: "Young adults (16–18)", label: "Young adults (16–18)" },
 ];
-const gradeOptions = [
+const GRADE_OPTIONS = [
   { value: "Middle school", label: "Middle school" },
   { value: "High school freshman", label: "High school freshman" },
   { value: "High school sophomore", label: "High school sophomore" },
@@ -84,7 +84,7 @@ export default function AwardApplicationForm() {
                   label="Age group"
                   required
                   placeholder="Select an age group…"
-                  options={ageGroupOptions}
+                  options={AGE_GROUP_OPTIONS}
                   value={field.value}
                   onValueChange={field.onChange}
                   onBlur={field.onBlur}
@@ -103,7 +103,7 @@ export default function AwardApplicationForm() {
                   label="Current grade"
                   required
                   placeholder="Select a grade…"
-                  options={gradeOptions}
+                  options={GRADE_OPTIONS}
                   value={field.value}
                   onValueChange={field.onChange}
                   onBlur={field.onBlur}

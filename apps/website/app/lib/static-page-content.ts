@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { StaticImageData } from "next/image";
-import { baseTitle } from "./constants";
+import { BASE_TITLE } from "./constants";
 
 export interface StaticPageContent {
   title: string;
@@ -11,7 +11,7 @@ export interface StaticPageContent {
   singleColumn?: boolean;
 }
 
-export const staticPages = {
+export const STATIC_PAGES = {
   about: {
     title: "About Us",
     description:
@@ -92,6 +92,6 @@ Y4 assists in classrooms: **Team A** from 10:00 – 11:15 a.m., **Team B** from 
 } satisfies Record<string, StaticPageContent>;
 
 export const createStaticPageMetadata = (page: StaticPageContent): Metadata => ({
-  title: `${baseTitle} | ${page.title}`,
+  title: `${BASE_TITLE} | ${page.title}`,
   description: page.description,
 });

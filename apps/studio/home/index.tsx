@@ -19,7 +19,7 @@ import { useCurrentUser, useWorkspace } from "sanity";
 import { useIntentLink, useLink } from "sanity/router";
 import { css, keyframes, styled } from "styled-components";
 import { getAccess, type SectionId } from "../roles";
-import { uploads } from "../templates";
+import { UPLOADS } from "../templates";
 import { BRAND } from "../theme";
 import useDraftCount from "./use-draft-count";
 
@@ -40,7 +40,7 @@ interface Task {
 
 const STAGGER_MS = 40;
 
-const taskGroups = [
+const TASK_GROUPS = [
   {
     title: "After each class",
     tasks: [
@@ -111,9 +111,9 @@ const taskGroups = [
         target: {
           intent: "edit",
           params: {
-            id: uploads.calendar.id,
+            id: UPLOADS.calendar.id,
             type: "spreadsheetImport",
-            template: uploads.calendar.template,
+            template: UPLOADS.calendar.template,
           },
         },
       },
@@ -175,12 +175,10 @@ export default function Home() {
   const { canSee, types } = getAccess(user);
   const draftCount = useDraftCount(types);
   const firstName = user?.name?.split(" ")[0];
-  const groups = taskGroups
-    .map((group) => ({
-      ...group,
-      tasks: group.tasks.filter((task) => canSee(task.section)),
-    }))
-    .filter((group) => group.tasks.length > 0);
+  const groups = TASK_GROUPS.map((group) => ({
+    ...group,
+    tasks: group.tasks.filter((task) => canSee(task.section)),
+  })).filter((group) => group.tasks.length > 0);
   const groupStarts = groups.map((_, index) =>
     groups.slice(0, index).reduce((total, group) => total + group.tasks.length, 0),
   );

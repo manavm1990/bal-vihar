@@ -1,7 +1,7 @@
 import Article from "@components/article";
 import EventCard from "@components/event-card.client";
 import { MutedP } from "@components/ui/typography";
-import { baseTitle } from "@lib/constants";
+import { BASE_TITLE } from "@lib/constants";
 import { fetchCalendarEvent } from "@lib/sanity/calendar-event";
 import { sanityFetchStaticParams } from "@lib/sanity/live";
 import { formatCalendarEventMeta } from "@lib/sanity/map-calendar-events";
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: CalendarEventPageProps): Prom
   ]
     .filter(Boolean)
     .join(". ");
-  const title = `${event.title} | ${baseTitle}`;
+  const title = `${event.title} | ${BASE_TITLE}`;
 
   return {
     title,
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: CalendarEventPageProps): Prom
     openGraph: {
       type: "website",
       locale: "en_US",
-      siteName: baseTitle,
+      siteName: BASE_TITLE,
       url: `/calendar/${event._id}`,
       title,
       description,

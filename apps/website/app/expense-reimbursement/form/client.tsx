@@ -5,14 +5,14 @@ import { FileField, FormField, FormSubmit, Select } from "@components/ui/fields"
 import { FormSuccess } from "@components/ui/form-success.client";
 import { H2 } from "@components/ui/typography";
 import { Controller, useFieldArray } from "react-hook-form";
-import { expenseCategories, MAX_EXPENSES, receiptTypes } from "./types";
+import { EXPENSE_CATEGORIES, MAX_EXPENSES, RECEIPT_TYPES } from "./types";
 import useExpense, { emptyExpense } from "./use-expense";
 
-const categoryOptions = expenseCategories.map((category) => ({
+const categoryOptions = EXPENSE_CATEGORIES.map((category) => ({
   value: category,
   label: category,
 }));
-const receiptAccept = receiptTypes.join(",");
+const receiptAccept = RECEIPT_TYPES.join(",");
 
 export default function ExpenseForm() {
   const expense = useExpense();

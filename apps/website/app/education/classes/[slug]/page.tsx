@@ -1,7 +1,7 @@
 import Article from "@components/article";
 import { Card, CardContent, CardHeader, CardTitle } from "@components/ui/card";
 import { H2, LeadP, MutedP, P, Small, Strong, Ul } from "@components/ui/typography";
-import { baseTitle } from "@lib/constants";
+import { BASE_TITLE } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { sanityFetchStaticParams } from "@lib/sanity/live";
 import { formatCalendarDate } from "@lib/sanity/map-calendar-events";
@@ -147,7 +147,7 @@ export async function generateMetadata({ params }: ClassPageProps): Promise<Meta
   return !page
     ? {}
     : {
-        title: `${baseTitle} | ${page.title} Class Webpage`,
-        description: `Class updates, homework and links for ${page.title} at ${baseTitle}.`,
+        title: `${BASE_TITLE} | ${page.title} Class Webpage`,
+        description: `Class updates, homework and links for ${page.title} at ${BASE_TITLE}.`,
       };
 }

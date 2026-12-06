@@ -1,12 +1,12 @@
 import SectionNav from "@components/section-nav";
 import StaticContentPage from "@components/static-content-page";
-import { createStaticPageMetadata, staticPages } from "@lib/static-page-content";
+import { createStaticPageMetadata, STATIC_PAGES } from "@lib/static-page-content";
 import type { Metadata } from "next";
 import SchedulePicker from "./schedule-picker.client";
 
-const page = staticPages.classSchedule;
+const page = STATIC_PAGES.classSchedule;
 
-const sectionLinks = [
+const SECTION_LINKS = [
   { href: "#k7-schedule", title: "Groups K–7" },
   { href: "#where-to-go", title: "Where to go" },
   { href: "#youth-group", title: "Youth Group" },
@@ -20,7 +20,7 @@ export default function EducationClassSchedulePage() {
       page={page}
       intro={
         <>
-          <SectionNav label="On this page" links={sectionLinks} />
+          <SectionNav label="On this page" links={SECTION_LINKS} />
           <SchedulePicker />
         </>
       }

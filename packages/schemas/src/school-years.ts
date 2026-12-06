@@ -20,7 +20,7 @@ function getStartYear(date: string) {
   return month >= august ? year : year - 1;
 }
 
-export const schoolYears = [
+export const SCHOOL_YEARS = [
   formatSchoolYear(getStartYear(getToday()) + 1),
   formatSchoolYear(getStartYear(getToday())),
   formatSchoolYear(getStartYear(getToday()) - 1),

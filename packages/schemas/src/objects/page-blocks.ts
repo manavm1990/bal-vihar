@@ -1,7 +1,7 @@
 import { defineArrayMember } from "sanity";
 import { linkAnnotation } from "./link-annotation";
 
-const decorators = [
+const DECORATORS = [
   { title: "Bold", value: "strong" },
   { title: "Italic", value: "em" },
 ];
@@ -18,7 +18,7 @@ export const createBodyBlock = () =>
       { title: "Bullet list", value: "bullet" },
       { title: "Numbered list", value: "number" },
     ],
-    marks: { decorators: decorators, annotations: [linkAnnotation] },
+    marks: { decorators: DECORATORS, annotations: [linkAnnotation] },
   });
 
 export const createSimpleBlock = () =>
@@ -26,5 +26,5 @@ export const createSimpleBlock = () =>
     type: "block",
     styles: [{ title: "Normal", value: "normal" }],
     lists: [{ title: "Bullet list", value: "bullet" }],
-    marks: { decorators: decorators, annotations: [linkAnnotation] },
+    marks: { decorators: DECORATORS, annotations: [linkAnnotation] },
   });

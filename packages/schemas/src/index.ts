@@ -5,7 +5,7 @@ import { homePage } from "./documents/home-page";
 import { impactAward } from "./documents/impact-award";
 import { page } from "./documents/page";
 import { photoAlbum } from "./documents/photo-album";
-import { photoGallery, photoPageOptions } from "./documents/photo-gallery";
+import { PHOTO_PAGE_OPTIONS, photoGallery } from "./documents/photo-gallery";
 import { policies } from "./documents/policies";
 import { presidentsMessage } from "./documents/presidents-message";
 import { quickLinks } from "./documents/quick-links";
@@ -23,9 +23,9 @@ import { pageButton } from "./objects/page-button";
 import { pageCallout } from "./objects/page-callout";
 import { pageCards } from "./objects/page-cards";
 import { youthAssistant } from "./objects/youth-assistant";
-import { headerMenus, reservedSlugs } from "./route-config";
+import { HEADER_MENUS, RESERVED_SLUGS } from "./route-config";
 import { getToday } from "./school-years";
-import { isStudioRole, type StudioRole, studioRoles } from "./studio-roles";
+import { isStudioRole, STUDIO_ROLES, type StudioRole } from "./studio-roles";
 
 export const singletonIds = {
   faqs: "faqs",
@@ -79,13 +79,14 @@ export {
   faqs,
   getToday,
   getViewAs,
-  headerMenus,
+  HEADER_MENUS,
   homePage,
   impactAward,
   isAdministrator,
   isAdminView,
   isStudioRole,
   mediaImage,
+  PHOTO_PAGE_OPTIONS,
   page,
   pageAccordion,
   pageButton,
@@ -93,16 +94,15 @@ export {
   pageCards,
   photoAlbum,
   photoGallery,
-  photoPageOptions,
   policies,
   presidentsMessage,
   quickLinks,
-  reservedSlugs,
+  RESERVED_SLUGS,
+  STUDIO_ROLES,
   type StudioRole,
   spreadsheetImport,
   studioAccess,
   studioMember,
-  studioRoles,
   teachingFaculty,
   viewAsKey,
   volunteerRoster,

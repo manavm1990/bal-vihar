@@ -1,14 +1,14 @@
 import { UploadIcon } from "@sanity/icons/Upload";
 import { createElement, Fragment } from "react";
 import { defineField, defineType, type FileInputProps, useFormValue } from "sanity";
-import { getCurrentSchoolYear, schoolYears } from "../school-years";
+import { getCurrentSchoolYear, SCHOOL_YEARS } from "../school-years";
 
-const importKinds = [
+const IMPORT_KINDS = [
   { title: "Calendar", value: "calendar" },
   { title: "Event volunteers", value: "volunteerRoster" },
 ];
 
-const getKindTitle = (kind: unknown) => importKinds.find(({ value }) => value === kind)?.title;
+const getKindTitle = (kind: unknown) => IMPORT_KINDS.find(({ value }) => value === kind)?.title;
 
 const isCalendar = (document?: Record<string, unknown>) => document?.["kind"] === "calendar";
 
@@ -63,7 +63,7 @@ export const spreadsheetImport = defineType({
       name: "kind",
       title: "What is in the file?",
       type: "string",
-      options: { list: importKinds },
+      options: { list: IMPORT_KINDS },
       hidden: true,
       validation: (rule) => rule.required(),
     }),
@@ -72,7 +72,7 @@ export const spreadsheetImport = defineType({
       title: "School year",
       type: "string",
       description: "Pick the school year this list is for. The list on the website is replaced.",
-      options: { list: schoolYears, layout: "dropdown" },
+      options: { list: SCHOOL_YEARS, layout: "dropdown" },
       initialValue: getCurrentSchoolYear,
       hidden: ({ document }) => isCalendar(document),
       validation: (rule) =>

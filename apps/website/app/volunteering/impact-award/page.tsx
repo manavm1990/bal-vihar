@@ -9,36 +9,36 @@ import { Button } from "@components/ui/button";
 import { Card, CardContent } from "@components/ui/card";
 import { ExternalIcon } from "@components/ui/icons";
 import { H1, H3, LeadP, MutedP, Ol, P, Strong, Table, Ul } from "@components/ui/typography";
-import { baseTitle } from "@lib/constants";
+import { BASE_TITLE } from "@lib/constants";
 import {
   type AwardDates,
   type AwardDownload,
   type AwardTier,
   fetchImpactAward,
   type ImpactAwardView,
-  toBeAnnounced,
+  TO_BE_ANNOUNCED,
 } from "@lib/sanity/impact-award";
 import { cn } from "@lib/utils";
 import { cva } from "class-variance-authority";
 import type { Metadata } from "next";
 import AwardApplicationForm from "./form/client";
 import {
+  AWARD_AGE_GROUP_NOTE,
   type AwardStep,
-  awardAgeGroupNote,
-  communityHoursHeaders,
-  eventHoursText,
+  COMMUNITY_HOURS_HEADERS,
+  EVENT_HOURS_TEXT,
   getAwardEligibility,
   getAwardSteps,
   getWhatHappensNext,
-  outsideHoursText,
-  teachingHoursFooter,
-  teachingHoursHeaders,
-  teachingRequirements,
-  volunteerIdeas,
+  OUTSIDE_HOURS_TEXT,
+  TEACHING_HOURS_FOOTER,
+  TEACHING_HOURS_HEADERS,
+  TEACHING_REQUIREMENTS,
+  VOLUNTEER_IDEAS,
 } from "./impact-award-content";
 
 const pageTitle = "B-VISION Impact Award";
-const sections = [
+const SECTIONS = [
   { id: "who-can-apply", label: "Who can apply" },
   { id: "your-year", label: "Your award year" },
   { id: "awards", label: "Hours and awards" },
@@ -58,7 +58,7 @@ const tierVariants = cva("flex flex-col gap-4 rounded-lg border border-t-8 p-4 s
 });
 
 export const metadata: Metadata = {
-  title: `${baseTitle} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${pageTitle}`,
   description:
     "Bal Vihar's award for youth volunteer hours: who can apply, how hours are counted, the Bronze, Silver and Gold levels, and how to apply.",
 };
@@ -223,14 +223,14 @@ function HoursDetails({ award }: HoursDetailsProps) {
           title="Teaching in the classroom (Y4 and Y5)"
           className="space-y-3"
         >
-          <TextList items={teachingRequirements} />
+          <TextList items={TEACHING_REQUIREMENTS} />
           {award.teachingHours.length === 0 ? (
             <MutedP>The hours for each activity will be announced.</MutedP>
           ) : (
             <Table
-              headers={[...teachingHoursHeaders]}
+              headers={[...TEACHING_HOURS_HEADERS]}
               rows={award.teachingHours}
-              footer={teachingHoursFooter}
+              footer={TEACHING_HOURS_FOOTER}
             />
           )}
         </HoursItem>
@@ -240,21 +240,21 @@ function HoursDetails({ award }: HoursDetailsProps) {
           {award.communityProjects.length === 0 ? (
             <MutedP>This year's projects and their hours will be announced.</MutedP>
           ) : (
-            <Table headers={[...communityHoursHeaders]} rows={award.communityProjects} />
+            <Table headers={[...COMMUNITY_HOURS_HEADERS]} rows={award.communityProjects} />
           )}
         </HoursItem>
 
         <HoursItem value="events" title="Bal Vihar events and logistics">
-          <P>{eventHoursText}</P>
+          <P>{EVENT_HOURS_TEXT}</P>
         </HoursItem>
 
         <HoursItem value="outside" title="Service outside Bal Vihar">
-          <P>{outsideHoursText}</P>
+          <P>{OUTSIDE_HOURS_TEXT}</P>
         </HoursItem>
 
         <HoursItem value="ideas" title="Ideas for finding service hours">
           <TextList
-            items={volunteerIdeas}
+            items={VOLUNTEER_IDEAS}
             className="md:columns-2 md:gap-x-8 [&>li]:break-inside-avoid"
           />
         </HoursItem>
@@ -298,10 +298,10 @@ function QuickFacts({ award }: QuickFactsProps) {
           detail={
             dates.trackingStart && dates.trackingEnd
               ? `${dates.trackingStart} – ${dates.trackingEnd}`
-              : toBeAnnounced
+              : TO_BE_ANNOUNCED
           }
         />
-        <Fact term="Apply by" detail={dates.apply ?? toBeAnnounced} />
+        <Fact term="Apply by" detail={dates.apply ?? TO_BE_ANNOUNCED} />
       </dl>
 
       <div className="flex flex-wrap gap-3">
@@ -329,18 +329,16 @@ function SectionNav({ hasDownloads }: SectionNavProps) {
   return (
     <nav aria-label="On this page">
       <ul className="flex flex-wrap gap-2">
-        {sections
-          .filter((section) => hasDownloads || section.id !== "tools")
-          .map((section) => (
-            <li key={section.id}>
-              <a
-                href={`#${section.id}`}
-                className="border-border text-navy-600 hover:bg-accent hover:text-primary-ink inline-block rounded-full border px-4 py-1.5 text-sm font-medium hover:no-underline"
-              >
-                {section.label}
-              </a>
-            </li>
-          ))}
+        {SECTIONS.filter((section) => hasDownloads || section.id !== "tools").map((section) => (
+          <li key={section.id}>
+            <a
+              href={`#${section.id}`}
+              className="border-border text-navy-600 hover:bg-accent hover:text-primary-ink inline-block rounded-full border px-4 py-1.5 text-sm font-medium hover:no-underline"
+            >
+              {section.label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
   );
@@ -395,7 +393,7 @@ function Tiers({ tiers }: TiersProps) {
           ))}
         </Ol>
       )}
-      <MutedP>{awardAgeGroupNote}</MutedP>
+      <MutedP>{AWARD_AGE_GROUP_NOTE}</MutedP>
     </ContentSection>
   );
 }

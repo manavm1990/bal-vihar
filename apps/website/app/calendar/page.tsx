@@ -3,21 +3,21 @@ import EventCard from "@components/event-card.client";
 import { Card, CardContent } from "@components/ui/card";
 import { MutedP } from "@components/ui/typography";
 import { getCachedNow } from "@lib/clock";
-import { baseTitle } from "@lib/constants";
+import { BASE_TITLE } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { getUpcomingCalendarEvents, mapCalendarEvents } from "@lib/sanity/map-calendar-events";
 import { CALENDAR_EVENTS_QUERY } from "@lib/sanity/queries";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: `${baseTitle} | Calendar`,
+  title: `${BASE_TITLE} | Calendar`,
   description: "Bal Vihar class dates, celebrations, and special events.",
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: baseTitle,
+    siteName: BASE_TITLE,
     url: "/calendar",
-    title: `${baseTitle} | Calendar`,
+    title: `${BASE_TITLE} | Calendar`,
     description: "Bal Vihar class dates, celebrations, and special events.",
   },
 };

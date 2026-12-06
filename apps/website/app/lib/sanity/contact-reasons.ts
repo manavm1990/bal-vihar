@@ -5,11 +5,11 @@ export interface ContactReasonView {
   value: string;
 }
 
-export const otherContactReason = { label: "Something else", value: "other" } as const;
+export const OTHER_CONTACT_REASON = { label: "Something else", value: "other" } as const;
 
 export const getContactReasons = (data: FAQS_QUERY_RESULT | undefined): ContactReasonView[] => [
   ...(data?.contactReasons ?? []).flatMap((reason) =>
     reason.label ? [{ label: reason.label, value: reason._key }] : [],
   ),
-  otherContactReason,
+  OTHER_CONTACT_REASON,
 ];

@@ -1,4 +1,4 @@
-export const searchSuggestions = [
+export const SEARCH_SUGGESTIONS = [
   "homework",
   "schedule",
   "registration",
@@ -7,7 +7,7 @@ export const searchSuggestions = [
   "teachers",
 ] as const;
 
-export const searchSynonyms = [
+export const SYNONYMS = [
   { objectID: "bal-vihar", type: "synonym", synonyms: ["bal vihar", "balvihar"] },
   { objectID: "diwali", type: "synonym", synonyms: ["diwali", "deepavali", "dipavali"] },
   { objectID: "donate", type: "synonym", synonyms: ["donate", "donation", "giving", "gift"] },

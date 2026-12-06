@@ -15,7 +15,7 @@ export interface MenuNavigationItem extends NavigationSubItem {
   menu: string;
 }
 
-export const navigation: readonly NavigationItem[] = [
+export const NAVIGATION: readonly NavigationItem[] = [
   {
     name: "About",
     link: "/about-us",
@@ -102,7 +102,7 @@ export function groupItems(items: readonly NavigationSubItem[]) {
 }
 
 export const mergeNavigation = (extraItems: readonly MenuNavigationItem[]) =>
-  navigation.map((item): NavigationItem => {
+  NAVIGATION.map((item): NavigationItem => {
     const extras = extraItems.filter(({ menu }) => menu === item.name);
     if (extras.length === 0) return item;
 

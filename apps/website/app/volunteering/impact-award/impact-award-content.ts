@@ -1,4 +1,4 @@
-import { type AwardDates, toBeAnnounced } from "@lib/sanity/impact-award";
+import { type AwardDates, TO_BE_ANNOUNCED } from "@lib/sanity/impact-award";
 
 export interface AwardStep {
   key: string;
@@ -8,21 +8,21 @@ export interface AwardStep {
   details?: string[];
 }
 
-export const awardAgeGroupNote =
+export const AWARD_AGE_GROUP_NOTE =
   "Your age group is the age you are for at least seven of the twelve months in the award year.";
-export const communityHoursHeaders = [
+export const COMMUNITY_HOURS_HEADERS = [
   "Project",
   "Participating",
   "On the team",
   "Leading the project",
 ] as const;
-export const eventHoursText =
+export const EVENT_HOURS_TEXT =
   "The Events/Education Coordinators confirm hours for Bal Vihar events and logistics, such as Republic Day. Ask for their approval as soon as the event is over.";
-export const outsideHoursText =
+export const OUTSIDE_HOURS_TEXT =
   "Service with other organizations counts too, as long as you can prove it. Get a signed certificate, or an official email or letter, from your supervisor that includes their name, email and phone number. The award team checks hours at random, so expect that we may call your supervisor.";
-export const teachingHoursFooter =
+export const TEACHING_HOURS_FOOTER =
   "A 30-minute class counts as one class. Teachers may award extra hours at their discretion. For Y1, Y2 and Y3, classroom attendance does not count as volunteer hours.";
-export const teachingHoursHeaders = [
+export const TEACHING_HOURS_HEADERS = [
   "Activity",
   "Classes to lead (Y4)",
   "Classes to lead (Y5)",
@@ -30,14 +30,14 @@ export const teachingHoursHeaders = [
   "Presenting hours per class",
   "Hours per class attended without teaching",
 ] as const;
-export const teachingRequirements = [
+export const TEACHING_REQUIREMENTS = [
   "Be present for the whole class.",
   "Y4 youth independently teach 2–3 classes, and Y5 youth teach 4–5.",
   "Share your lesson plan by the Wednesday before the class.",
   "Tell the teacher at least 24 hours ahead if you must be absent.",
   "Communicate with teachers regularly and promptly.",
 ] as const;
-export const volunteerIdeas = [
+export const VOLUNTEER_IDEAS = [
   "Take part in service opportunities offered by Bal Vihar",
   "Be a student teacher at Bal Vihar",
   "Serve meals at a local shelter or community kitchen",
@@ -65,12 +65,12 @@ export const getAwardEligibility = ({ trackingStart, trackingEnd }: AwardDates) 
   ] as const;
 
 export function getAwardSteps(dates: AwardDates): AwardStep[] {
-  const by = (date: string | null) => (date ? `By ${date}` : toBeAnnounced);
+  const by = (date: string | null) => (date ? `By ${date}` : TO_BE_ANNOUNCED);
 
   return [
     {
       key: "track",
-      when: dates.trackingStart ?? toBeAnnounced,
+      when: dates.trackingStart ?? TO_BE_ANNOUNCED,
       title: "Start tracking your hours",
       body: "Log every volunteer hour on the tracking sheet as you go. For Bal Vihar events, get the teacher's or coordinator's approval as soon as the volunteering is finished.",
     },
@@ -82,13 +82,13 @@ export function getAwardSteps(dates: AwardDates): AwardStep[] {
     },
     {
       key: "touchpoint-one",
-      when: dates.touchpointOne ?? toBeAnnounced,
+      when: dates.touchpointOne ?? TO_BE_ANNOUNCED,
       title: "Touchpoint meeting 1 (Zoom)",
       body: "A Zoom meeting that guides applicants through the application process. Applicants must attend both touchpoint meetings.",
     },
     {
       key: "touchpoint-two",
-      when: dates.touchpointTwo ?? toBeAnnounced,
+      when: dates.touchpointTwo ?? TO_BE_ANNOUNCED,
       title: "Touchpoint meeting 2 (Zoom)",
       body: "A second Zoom meeting to guide applicants through the application process.",
     },
@@ -110,7 +110,7 @@ export function getAwardSteps(dates: AwardDates): AwardStep[] {
     },
     {
       key: "awards",
-      when: dates.awards ?? toBeAnnounced,
+      when: dates.awards ?? TO_BE_ANNOUNCED,
       title: "Awards are presented",
       body: "Once every hour has been verified, the award team announces and presents the awards.",
     },

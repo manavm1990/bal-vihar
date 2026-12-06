@@ -24,7 +24,7 @@ import type {
   StructureResolverContext,
 } from "sanity/structure";
 import { getAccess, type SectionId, unpublishedFilter } from "../roles";
-import { uploads } from "../templates";
+import { UPLOADS } from "../templates";
 
 interface SectionContext {
   classes: readonly string[] | null;
@@ -33,13 +33,13 @@ interface SectionContext {
 
 interface Section {
   create: (S: StructureBuilder, context: SectionContext) => ListItemBuilder;
-  group: (typeof groups)[number];
+  group: (typeof GROUPS)[number];
   id: SectionId;
 }
 
-const groups = ["After each class", "Now and then", "Once a year"] as const;
+const GROUPS = ["After each class", "Now and then", "Once a year"] as const;
 const pageEnd = "coalesce(showUntil, event->date)";
-const sections = [
+const SECTIONS = [
   {
     id: "classes",
     group: "After each class",
@@ -82,7 +82,7 @@ const sections = [
               createUploadItem({
                 S,
                 title: "Add events from a spreadsheet",
-                upload: uploads.calendar,
+                upload: UPLOADS.calendar,
               }),
             ]),
         ),
@@ -182,7 +182,7 @@ const sections = [
               createUploadItem({
                 S,
                 title: "Replace the whole list from a spreadsheet",
-                upload: uploads.volunteerRoster,
+                upload: UPLOADS.volunteerRoster,
               }),
             ]),
         ),
@@ -236,7 +236,7 @@ const sections = [
 
 export const structure: StructureResolver = (S, { currentUser, getClient }) => {
   const { canSee, classes, types } = getAccess(currentUser);
-  const visible = sections.filter(({ id }) => canSee(id));
+  const visible = SECTIONS.filter(({ id }) => canSee(id));
 
   return S.list()
     .title("Edit the website")
@@ -252,7 +252,7 @@ export const structure: StructureResolver = (S, { currentUser, getClient }) => {
             .params({ types })
             .defaultOrdering([{ field: "_updatedAt", direction: "desc" }]),
         ),
-      ...groups.flatMap((group) => {
+      ...GROUPS.flatMap((group) => {
         const items = visible.filter((section) => section.group === group);
 
         return !items.length
@@ -351,7 +351,7 @@ const createUploadItem = ({
 }: {
   S: StructureBuilder;
   title: string;
-  upload: (typeof uploads)[keyof typeof uploads];
+  upload: (typeof UPLOADS)[keyof typeof UPLOADS];
 }) =>
   S.listItem()
     .title(title)

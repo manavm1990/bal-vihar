@@ -3,10 +3,10 @@
 import { FormField, FormSubmit, Select } from "@components/ui/fields";
 import { FormSuccess } from "@components/ui/form-success.client";
 import { Controller } from "react-hook-form";
-import { grievanceAssociations } from "./types";
+import { GRIEVANCE_ASSOCIATIONS } from "./types";
 import useGrievance from "./use-grievance";
 
-const associationOptions = grievanceAssociations.map((association) => ({
+const associationOptions = GRIEVANCE_ASSOCIATIONS.map((association) => ({
   value: association,
   label: association,
 }));

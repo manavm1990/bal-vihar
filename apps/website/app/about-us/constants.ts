@@ -1,3 +1,3 @@
-import { baseTitle } from "@lib/constants";
+import { BASE_TITLE } from "@lib/constants";
 
-export const aboutUsTitle = `${baseTitle} | About Us`;
+export const aboutUsTitle = `${BASE_TITLE} | About Us`;

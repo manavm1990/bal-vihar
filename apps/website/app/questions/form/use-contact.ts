@@ -1,5 +1,5 @@
 import useActionForm from "@lib/hooks/use-action-form";
-import { otherContactReason } from "@lib/sanity/contact-reasons";
+import { OTHER_CONTACT_REASON } from "@lib/sanity/contact-reasons";
 import { sendEmail } from "./actions";
 import { ContactFormSchema } from "./types";
 
@@ -11,7 +11,7 @@ export default function useContact() {
       lastName: "",
       email: "",
       phone: "",
-      reason: otherContactReason.value,
+      reason: OTHER_CONTACT_REASON.value,
       message: "",
     },
     action: sendEmail,

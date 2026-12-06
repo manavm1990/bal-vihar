@@ -1,7 +1,7 @@
 import Article from "@components/article";
 import { Card, CardContent } from "@components/ui/card";
 import { MutedP, P } from "@components/ui/typography";
-import { baseTitle } from "@lib/constants";
+import { BASE_TITLE } from "@lib/constants";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -10,7 +10,7 @@ import ExpenseForm from "./form/client";
 const pageTitle = "Expense Reimbursement";
 
 export const metadata: Metadata = {
-  title: `${baseTitle} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${pageTitle}`,
   description: "Submit an expense for reimbursement from Bal Vihar of St. Louis.",
 };
 

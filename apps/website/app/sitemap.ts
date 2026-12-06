@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs";
 import { basename, join, sep } from "node:path";
 import { getCachedNow } from "@lib/clock";
-import { siteUrl } from "@lib/constants";
+import { SITE_URL } from "@lib/constants";
 import { client } from "@lib/sanity/client";
 import { getCurrentPages } from "@lib/sanity/pages";
 import {
@@ -35,7 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [...getStaticRoutes(), ...classRoutes, ...pageRoutes, ...eventRoutes, ...photoRoutes].map(
     (route) => ({
-      url: `${siteUrl}${route === "/" ? "" : route}`,
+      url: `${SITE_URL}${route === "/" ? "" : route}`,
     }),
   );
 }

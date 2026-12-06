@@ -1,6 +1,6 @@
 import { deepStrictEqual, equal } from "node:assert/strict";
 import { test } from "node:test";
-import { mergeNavigation, navigation } from "./constants";
+import { mergeNavigation, NAVIGATION } from "./constants";
 
 const getItems = (name: string) => mergeNavigation(extra).find((item) => item.name === name)?.items;
 
@@ -10,14 +10,14 @@ const extra = [
 ] as const;
 
 test("without editor pages the navigation is unchanged", () => {
-  deepStrictEqual(mergeNavigation([]), navigation);
+  deepStrictEqual(mergeNavigation([]), NAVIGATION);
 });
 
 test("a page is appended to its menu and the other menus are untouched", () => {
-  const about = navigation.find((item) => item.name === "About")?.items ?? [];
+  const about = NAVIGATION.find((item) => item.name === "About")?.items ?? [];
 
   deepStrictEqual(getItems("About")?.slice(0, about.length), about);
-  deepStrictEqual(getItems("Contact"), navigation.find((item) => item.name === "Contact")?.items);
+  deepStrictEqual(getItems("Contact"), NAVIGATION.find((item) => item.name === "Contact")?.items);
 });
 
 test("menus with groups file the page under More, menus without groups stay flat", () => {

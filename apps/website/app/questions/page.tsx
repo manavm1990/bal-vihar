@@ -8,7 +8,7 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@components/ui/card";
 import { BuildingOfficeIcon, PhoneIcon, SchoolIcon } from "@components/ui/icons";
 import { H3, MutedP, P } from "@components/ui/typography";
-import { adminOffice, baseTitle, schoolLocation } from "@lib/constants";
+import { ADMIN_OFFICE, BASE_TITLE, SCHOOL_LOCATION } from "@lib/constants";
 import { type ContactReasonView, getContactReasons } from "@lib/sanity/contact-reasons";
 import { type FaqItemView, getFaqs } from "@lib/sanity/faqs";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
@@ -23,7 +23,7 @@ import ContactForm from "./form/client";
 const pageTitle = "Questions & Contact";
 
 export const metadata: Metadata = {
-  title: `${baseTitle} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${pageTitle}`,
   description:
     "Frequently asked questions about Bal Vihar of St. Louis, plus contact information and a message form.",
 };
@@ -64,10 +64,10 @@ function Contact({ reasons }: { reasons: ContactReasonView[] }) {
                   />
                 </dt>
                 <dd className="flex flex-col">
-                  <span>{adminOffice.streetAddress}</span>
+                  <span>{ADMIN_OFFICE.streetAddress}</span>
                   <span>
-                    {adminOffice.addressLocality}, {adminOffice.addressRegion}{" "}
-                    {adminOffice.postalCode}
+                    {ADMIN_OFFICE.addressLocality}, {ADMIN_OFFICE.addressRegion}{" "}
+                    {ADMIN_OFFICE.postalCode}
                   </span>
                 </dd>
               </address>
@@ -78,11 +78,11 @@ function Contact({ reasons }: { reasons: ContactReasonView[] }) {
                   <SchoolIcon aria-hidden="true" className="text-muted-foreground h-7 w-6" />
                 </dt>
                 <dd className="flex flex-col">
-                  <span>{schoolLocation.name}</span>
-                  <span>{schoolLocation.streetAddress}</span>
+                  <span>{SCHOOL_LOCATION.name}</span>
+                  <span>{SCHOOL_LOCATION.streetAddress}</span>
                   <span>
-                    {schoolLocation.addressLocality}, {schoolLocation.addressRegion}{" "}
-                    {schoolLocation.postalCode}
+                    {SCHOOL_LOCATION.addressLocality}, {SCHOOL_LOCATION.addressRegion}{" "}
+                    {SCHOOL_LOCATION.postalCode}
                   </span>
                 </dd>
               </address>
@@ -93,8 +93,8 @@ function Contact({ reasons }: { reasons: ContactReasonView[] }) {
                   <PhoneIcon aria-hidden="true" className="text-muted-foreground h-7 w-6" />
                 </dt>
                 <dd>
-                  <a href={`tel:${adminOffice.phoneHref}`} className="hover:text-foreground">
-                    {adminOffice.phoneDisplay}
+                  <a href={`tel:${ADMIN_OFFICE.phoneHref}`} className="hover:text-foreground">
+                    {ADMIN_OFFICE.phoneDisplay}
                   </a>
                 </dd>
               </address>
