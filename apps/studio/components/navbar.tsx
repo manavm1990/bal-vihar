@@ -14,8 +14,6 @@ export default function Navbar(props: NavbarProps) {
   );
 }
 
-// Sanity has no hook for the title, so this leans on its navbar test id, the workspace menu id and
-// the logo link (same root href as its HomeButton). Recheck after a Studio major upgrade.
 const HomeLink = createGlobalStyle<{ $href: string; $title: string }>`
   [data-testid="studio-navbar"] #workspace-menu {
     display: none;
