@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@components/ui/button";
-import { FileField, FormField, FormSubmit, Select } from "@components/ui/fields";
+import { FieldError, FileField, FormField, FormSubmit, Select } from "@components/ui/fields";
 import { FormSuccess } from "@components/ui/form-success.client";
 import { H2 } from "@components/ui/typography";
 import { Controller, useFieldArray } from "react-hook-form";
@@ -183,11 +183,7 @@ export default function ExpenseForm() {
             );
           })}
 
-          {itemsError && (
-            <p role="alert" className="text-destructive text-sm font-medium">
-              {itemsError}
-            </p>
-          )}
+          {itemsError && <FieldError variant="form">{itemsError}</FieldError>}
 
           <Button
             type="button"

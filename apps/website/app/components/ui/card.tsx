@@ -1,5 +1,6 @@
 import { cn } from "@lib/utils";
 import type { HTMLAttributes } from "react";
+import { MutedP } from "./typography";
 
 interface Props extends HTMLAttributes<HTMLDivElement> {
   className?: string;
@@ -30,8 +31,8 @@ function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) 
   );
 }
 
-function CardDescription({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn("text-muted-foreground text-sm", className)} {...props} />;
+function CardDescription(props: HTMLAttributes<HTMLParagraphElement>) {
+  return <MutedP {...props} />;
 }
 
 function CardContent({ className, ...props }: Props) {

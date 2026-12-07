@@ -1,5 +1,6 @@
 "use client";
 
+import { Eyebrow } from "@components/ui/typography";
 import { cn } from "@lib/utils";
 import { ChevronDownIcon } from "@radix-ui/react-icons";
 import * as NavigationMenu from "@radix-ui/react-navigation-menu";
@@ -91,11 +92,7 @@ function SubMenu({ items, defaultValue = "overview" }: SubMenuProps) {
       <NavigationMenu.List className="flex min-w-max gap-x-8 rounded-lg p-4 shadow">
         {groupItems(items).map((group) => (
           <NavigationMenu.Item key={group.heading ?? "links"} className="min-w-48">
-            {group.heading && (
-              <p className="text-muted-foreground px-3 pt-2 pb-1 text-xs font-semibold tracking-wide uppercase">
-                {group.heading}
-              </p>
-            )}
+            {group.heading && <Eyebrow className="px-3 pt-2 pb-1">{group.heading}</Eyebrow>}
             <ul className="space-y-0.5">
               {group.items.map((item) => (
                 <li key={item.link}>

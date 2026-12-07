@@ -6,7 +6,7 @@ import PageSection from "@components/page-section";
 import PersonContact from "@components/person-contact";
 import SectionNav from "@components/section-nav";
 import { Card, CardContent, CardHeader } from "@components/ui/card";
-import { H3, H4, MutedP, Ul } from "@components/ui/typography";
+import { Eyebrow, H3, H4, MutedP, Ul } from "@components/ui/typography";
 import type {
   FacultyAssistant,
   FacultyGroup,
@@ -44,9 +44,7 @@ interface AssistantListProps {
 function AssistantList({ assistants }: AssistantListProps) {
   return assistants.length === 0 ? null : (
     <div className="bg-gray-50 space-y-1 rounded-md p-3">
-      <p className="text-primary-ink text-xs font-semibold tracking-wider uppercase">
-        Youth assistants
-      </p>
+      <Eyebrow variant="primary">Youth assistants</Eyebrow>
       <Ul variant="unstyled" className="space-y-0.5 text-sm">
         {assistants.map((assistant) => (
           <li key={assistant.key} className="flex items-center gap-2">
@@ -116,9 +114,7 @@ function Programs({ programs }: ProgramsProps) {
             <CardContent className="space-y-4">
               {coordinated.map((program) => (
                 <div key={program.key} className="space-y-1">
-                  <p className="text-primary-ink text-xs font-semibold tracking-wider uppercase">
-                    {program.name}
-                  </p>
+                  <Eyebrow variant="primary">{program.name}</Eyebrow>
                   {program.coordinators.map((person) => (
                     <PersonContact key={person.id} person={person} />
                   ))}

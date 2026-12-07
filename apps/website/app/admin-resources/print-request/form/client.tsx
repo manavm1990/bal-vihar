@@ -1,6 +1,13 @@
 "use client";
 
-import { Checkbox, FileField, FormField, FormSubmit, Select } from "@components/ui/fields";
+import {
+  Checkbox,
+  FieldError,
+  FileField,
+  FormField,
+  FormSubmit,
+  Select,
+} from "@components/ui/fields";
 import { FormSuccess } from "@components/ui/form-success.client";
 import { H2 } from "@components/ui/typography";
 import { cn } from "@lib/utils";
@@ -235,11 +242,7 @@ function ChoiceGroup({ legend, name, choices, register, error, className }: Choi
           </label>
         ))}
       </div>
-      {error && (
-        <p id={errorId} className="text-destructive mt-1 text-sm">
-          {error}
-        </p>
-      )}
+      {error && <FieldError id={errorId}>{error}</FieldError>}
     </fieldset>
   );
 }

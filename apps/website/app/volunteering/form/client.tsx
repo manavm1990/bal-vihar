@@ -1,9 +1,9 @@
 "use client";
 
 import { Card } from "@components/ui/card";
-import { FormField, FormSubmit } from "@components/ui/fields";
+import { FieldError, FormField, FormSubmit } from "@components/ui/fields";
 import { FormSuccess } from "@components/ui/form-success.client";
-import { H2, H3 } from "@components/ui/typography";
+import { H2, H3, MutedP } from "@components/ui/typography";
 import { motion, useReducedMotion } from "motion/react";
 import type { UseFormRegister } from "react-hook-form";
 import { VOLUNTEER_INTERESTS, type VolunteerApplicationInputs } from "./types";
@@ -32,13 +32,13 @@ export default function VolunteerApplicationForm() {
           <H2 variant="plain" className="text-2xl">
             Tell us how you would like to help
           </H2>
-          <p className="text-muted-foreground text-sm">
+          <MutedP>
             Fields marked{" "}
             <span aria-hidden="true" className="text-destructive">
               *
             </span>
             <span className="sr-only">with an asterisk</span> are required.
-          </p>
+          </MutedP>
         </header>
 
         <fieldset
@@ -130,11 +130,7 @@ function InterestChoices({ register, error }: InterestChoicesProps) {
           </label>
         ))}
       </div>
-      {error && (
-        <p id="interest-error" className="text-destructive mt-1 text-sm">
-          {error}
-        </p>
-      )}
+      {error && <FieldError id="interest-error">{error}</FieldError>}
     </fieldset>
   );
 }

@@ -2,7 +2,7 @@ import EventCard from "@components/event-card.client";
 import { SanityImage } from "@components/sanity-image";
 import TypicalSunday from "@components/typical-sunday";
 import { Button } from "@components/ui/button";
-import { Bq, H1, H2, LeadP, MutedP, P } from "@components/ui/typography";
+import { Bq, Eyebrow, H1, H2, LeadP, MutedP, P } from "@components/ui/typography";
 import { getCachedNow } from "@lib/clock";
 import { REGISTRATION_URL } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
@@ -123,9 +123,9 @@ export default async function HomePage() {
 function Intro() {
   return (
     <section className="space-y-5 lg:col-start-1">
-      <p className="text-secondary text-xs font-semibold tracking-[0.2em] uppercase sm:text-sm">
+      <Eyebrow variant="secondary" className="tracking-[0.2em] sm:text-sm">
         Sunday School • Ages 5–18 • Since 1992
-      </p>
+      </Eyebrow>
       <H1 className="text-4xl sm:text-5xl">Roots to grow on.</H1>
       <LeadP className="max-w-prose text-base whitespace-pre-line sm:text-xl">{WHO_WE_ARE}</LeadP>
       <P>

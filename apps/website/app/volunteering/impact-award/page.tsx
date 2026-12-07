@@ -8,7 +8,18 @@ import {
 import { Button } from "@components/ui/button";
 import { Card, CardContent } from "@components/ui/card";
 import { ExternalIcon } from "@components/ui/icons";
-import { H1, H3, LeadP, MutedP, Ol, P, Strong, Table, Ul } from "@components/ui/typography";
+import {
+  Eyebrow,
+  H1,
+  H3,
+  LeadP,
+  MutedP,
+  Ol,
+  P,
+  Strong,
+  Table,
+  Ul,
+} from "@components/ui/typography";
 import { BASE_TITLE } from "@lib/constants";
 import {
   type AwardDates,
@@ -448,9 +459,9 @@ function TrailStep({ step, number }: TrailStepProps) {
         {number}
       </span>
       <div className="space-y-1">
-        <p className="text-primary-ink text-sm font-semibold tracking-wide uppercase">
+        <Eyebrow variant="primary" className="text-sm">
           {step.when}
-        </p>
+        </Eyebrow>
         <H3 className="text-xl">{step.title}</H3>
         <P className="text-muted-foreground">{step.body}</P>
         {step.details && <TextList items={step.details} className="text-muted-foreground pt-1" />}

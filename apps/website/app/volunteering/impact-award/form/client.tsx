@@ -1,6 +1,13 @@
 "use client";
 
-import { Checkbox, FileField, FormField, FormSubmit, Select } from "@components/ui/fields";
+import {
+  Checkbox,
+  FieldError,
+  FileField,
+  FormField,
+  FormSubmit,
+  Select,
+} from "@components/ui/fields";
 import { FormSuccess } from "@components/ui/form-success.client";
 import { H3 } from "@components/ui/typography";
 import { Controller } from "react-hook-form";
@@ -144,11 +151,7 @@ export default function AwardApplicationForm() {
                 />
               ))}
             </div>
-            {errors.areas && (
-              <p id="areas-error" className="text-destructive text-sm">
-                {errors.areas.message}
-              </p>
-            )}
+            {errors.areas && <FieldError id="areas-error">{errors.areas.message}</FieldError>}
           </fieldset>
           <FormField
             label="Bal Vihar events you supported (optional)"

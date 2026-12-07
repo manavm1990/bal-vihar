@@ -1,5 +1,6 @@
 import { cn } from "@lib/utils";
 import * as SelectPrimitive from "@radix-ui/react-select";
+import { cva, type VariantProps } from "class-variance-authority";
 import kebabCase from "lodash.kebabcase";
 import type {
   ComponentProps,
@@ -10,7 +11,9 @@ import type {
 import type { UseFormRegisterReturn } from "react-hook-form";
 import { Button } from "./button";
 import { CheckIcon, ChevronDownIcon } from "./icons";
+import { MutedP } from "./typography";
 
+type FieldErrorVariant = NonNullable<VariantProps<typeof fieldErrorVariants>["variant"]>;
 type FormFieldProps = InputFieldProps | TextareaFieldProps;
 
 export const CONTROL_CLASS =
@@ -22,6 +25,10 @@ interface CheckboxProps {
   label: string;
   registration: UseFormRegisterReturn;
   value?: string;
+}
+
+interface FieldErrorProps extends ComponentProps<"p"> {
+  variant?: FieldErrorVariant;
 }
 
 interface FileFieldProps {
@@ -109,6 +116,22 @@ interface TextareaFieldProps extends FormFieldBase {
 }
 
 /**
+ * FieldError — Error text under a control (`field`, default; link it with `aria-describedby`) or a whole form (`form`, announced as an alert).
+ *
+ * @example
+ * <FieldError id="email-error">Enter a valid email address.</FieldError>
+ */
+export function FieldError({ className, variant, ...props }: FieldErrorProps) {
+  return (
+    <p
+      role={variant === "form" ? "alert" : undefined}
+      className={cn(fieldErrorVariants({ variant }), className)}
+      {...props}
+    />
+  );
+}
+
+/**
  * Labelled checkbox for React Hook Form's `register`. Pass `value` for multi-select arrays.
  *
  * @example
@@ -136,11 +159,7 @@ export function Checkbox({ error, id, label, registration, value }: CheckboxProp
           {label}
         </label>
       </div>
-      {error && (
-        <p id={`${id}-error`} className="text-destructive text-sm">
-          {error}
-        </p>
-      )}
+      {error && <FieldError id={`${id}-error`}>{error}</FieldError>}
     </div>
   );
 }
@@ -192,16 +211,8 @@ export function FileField({
           "file:bg-secondary file:text-secondary-foreground file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:px-3 file:py-1.5 file:text-sm file:font-medium",
         )}
       />
-      {hint && (
-        <p id={hintId} className="text-muted-foreground text-sm">
-          {hint}
-        </p>
-      )}
-      {error && (
-        <p id={errorId} className="text-destructive mt-1 text-sm">
-          {error}
-        </p>
-      )}
+      {hint && <MutedP id={hintId}>{hint}</MutedP>}
+      {error && <FieldError id={errorId}>{error}</FieldError>}
     </div>
   );
 }
@@ -256,11 +267,7 @@ export function FormField(props: FormFieldProps) {
           {...props.inputProps}
         />
       )}
-      {error && (
-        <p id={errorId} className="text-destructive mt-1 text-sm">
-          {error}
-        </p>
-      )}
+      {error && <FieldError id={errorId}>{error}</FieldError>}
     </div>
   );
 }
@@ -277,11 +284,7 @@ export function FormSubmit({ label, pendingLabel, isPending, error }: FormSubmit
       <Button type="submit" size="lg" disabled={isPending} className="w-full sm:w-auto">
         {isPending ? pendingLabel : label}
       </Button>
-      {error && (
-        <p role="alert" className="text-destructive text-sm font-medium">
-          {error}
-        </p>
-      )}
+      {error && <FieldError variant="form">{error}</FieldError>}
     </div>
   );
 }
@@ -397,14 +400,22 @@ export function Select({
           </SelectPrimitive.Content>
         </SelectPrimitive.Portal>
       </SelectPrimitive.Root>
-      {error && (
-        <p id={errorId} className="text-destructive mt-1 text-sm">
-          {error}
-        </p>
-      )}
+      {error && <FieldError id={errorId}>{error}</FieldError>}
     </div>
   );
 }
+
+const fieldErrorVariants = cva("text-destructive text-sm", {
+  variants: {
+    variant: {
+      field: "mt-1",
+      form: "font-medium",
+    },
+  },
+  defaultVariants: {
+    variant: "field",
+  },
+});
 
 function FormInput({ type = "text", ...props }: FormInputProps) {
   return <input type={type} className={CONTROL_CLASS} {...props} />;

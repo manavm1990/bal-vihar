@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@components/ui/button";
+import { Eyebrow } from "@components/ui/typography";
 import { REGISTRATION_URL } from "@lib/constants";
 import { ChevronDownIcon, Cross1Icon as CrossIcon, HamburgerMenuIcon } from "@radix-ui/react-icons";
 import { AnimatePresence, motion } from "motion/react";
@@ -174,9 +175,7 @@ export default function MobileNav({ extraItems = [] }: MobileNavProps) {
                                 key={`heading-${group.heading}`}
                                 variants={SUB_ITEM_VARIANTS}
                               >
-                                <p className="text-muted-foreground px-2 pt-3 pb-1 text-xs font-semibold tracking-wide uppercase">
-                                  {group.heading}
-                                </p>
+                                <Eyebrow className="px-2 pt-3 pb-1">{group.heading}</Eyebrow>
                               </motion.li>,
                             ]
                           : []),

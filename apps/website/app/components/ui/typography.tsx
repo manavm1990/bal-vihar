@@ -2,9 +2,14 @@ import { cn } from "@lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import { type ComponentPropsWithoutRef, isValidElement, type ReactNode } from "react";
 
+type EyebrowVariant = NonNullable<VariantProps<typeof eyebrowVariants>["variant"]>;
 type H2Variant = NonNullable<VariantProps<typeof h2Variants>["variant"]>;
 type OlVariant = NonNullable<VariantProps<typeof olVariants>["variant"]>;
 type UlVariant = NonNullable<VariantProps<typeof ulVariants>["variant"]>;
+
+interface EyebrowProps extends ComponentPropsWithoutRef<"p"> {
+  variant?: EyebrowVariant;
+}
 
 interface H2Props extends ComponentPropsWithoutRef<"h2"> {
   variant?: H2Variant;
@@ -47,6 +52,16 @@ export function Bq({ className, ...props }: ComponentPropsWithoutRef<"blockquote
  */
 export function Em({ className, ...props }: ComponentPropsWithoutRef<"em">) {
   return <em className={cn("italic", className)} {...props} />;
+}
+
+/**
+ * Eyebrow — Small uppercase label above a heading or list. `muted` (default), `primary` (saffron ink) or `secondary` (green).
+ *
+ * @example
+ * <Eyebrow variant="primary">Youth assistants</Eyebrow>
+ */
+export function Eyebrow({ className, variant, ...props }: EyebrowProps) {
+  return <p className={cn(eyebrowVariants({ variant }), className)} {...props} />;
 }
 
 /**
@@ -205,6 +220,19 @@ export function Ul({ className, variant, ...props }: UlProps) {
     />
   );
 }
+
+const eyebrowVariants = cva("text-xs font-semibold tracking-wide uppercase", {
+  variants: {
+    variant: {
+      muted: "text-muted-foreground",
+      primary: "text-primary-ink",
+      secondary: "text-secondary",
+    },
+  },
+  defaultVariants: {
+    variant: "muted",
+  },
+});
 
 const h2Variants = cva("scroll-m-20 text-3xl font-bold first:mt-0", {
   variants: {

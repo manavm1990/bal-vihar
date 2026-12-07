@@ -2,6 +2,7 @@
 
 import Highlighted from "@components/highlighted";
 import { Button } from "@components/ui/button";
+import { Eyebrow, MutedP } from "@components/ui/typography";
 import { SEARCH_SUGGESTIONS } from "@lib/search/constants";
 import type { SearchHit } from "@lib/search/find-results";
 import { cn } from "@lib/utils";
@@ -158,9 +159,9 @@ interface ResultsProps {
 function Results({ query, hits, hasFailed, isPending, onSelect }: ResultsProps) {
   if (!hits)
     return (
-      <p role="status" className="text-muted-foreground px-1 py-2 text-sm">
+      <MutedP role="status" className="px-1 py-2">
         Searching…
-      </p>
+      </MutedP>
     );
 
   return (
@@ -223,9 +224,7 @@ interface SuggestionsProps {
 function Suggestions({ onSelect }: SuggestionsProps) {
   return (
     <div className="space-y-2">
-      <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
-        Popular searches
-      </p>
+      <Eyebrow>Popular searches</Eyebrow>
       <ul className="flex flex-wrap gap-2">
         {SEARCH_SUGGESTIONS.map((suggestion) => (
           <li key={suggestion}>
