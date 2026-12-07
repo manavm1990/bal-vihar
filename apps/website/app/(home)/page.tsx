@@ -95,6 +95,7 @@ export default async function HomePage() {
   const photos = mapPhotoGallery(gallery?.data, { featuredOnly: true }).filter(
     (photo) => photo.image?.asset?._id || photo.image?.asset?.url,
   );
+
   const override = homePage?.data?.bannerImage;
   const bannerOverride = override?.asset?._id || override?.asset?.url ? override : null;
 
