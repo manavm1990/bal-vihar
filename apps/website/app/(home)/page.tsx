@@ -1,4 +1,4 @@
-import EventCard from "@components/event-card.client";
+import EventCard from "@components/event-card";
 import { SanityImage } from "@components/sanity-image";
 import TypicalSunday from "@components/typical-sunday";
 import { Button } from "@components/ui/button";

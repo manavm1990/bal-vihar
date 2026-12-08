@@ -1,5 +1,5 @@
 import Article from "@components/article";
-import EventCard from "@components/event-card.client";
+import EventCard from "@components/event-card";
 import { MutedP } from "@components/ui/typography";
 import { BASE_TITLE } from "@lib/constants";
 import { fetchCalendarEvent } from "@lib/sanity/calendar-event";
