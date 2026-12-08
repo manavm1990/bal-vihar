@@ -1,6 +1,6 @@
 import { useReducedMotion } from "motion/react";
 import { useRouter } from "next/navigation";
-import { type FormEvent, useRef, useState } from "react";
+import { type SubmitEvent, useRef, useState } from "react";
 import useLiveSearch from "./use-live-search";
 
 const DEBOUNCE_MS = 150;
@@ -28,7 +28,7 @@ export default function useSearchMenu() {
     setIsOpen(false);
   };
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!trimmed) return;
 
