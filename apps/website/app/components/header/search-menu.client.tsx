@@ -20,10 +20,11 @@ export default function SearchMenu() {
     isOpen,
     setIsOpen,
     query,
-    setQuery,
+    changeQuery,
     close,
     submit,
-    settled,
+    hits,
+    hasFailed,
     isPending,
     shouldReduceMotion,
   } = useSearchMenu();
@@ -66,7 +67,7 @@ export default function SearchMenu() {
                         name="q"
                         value={query}
                         onChange={(event) => {
-                          setQuery(event.target.value);
+                          changeQuery(event.target.value);
                         }}
                         aria-label="What are you looking for?"
                         maxLength={100}
@@ -109,8 +110,8 @@ export default function SearchMenu() {
                     ) : (
                       <Results
                         query={trimmed}
-                        hits={settled?.hits ?? null}
-                        hasFailed={settled?.hasFailed ?? false}
+                        hits={hits}
+                        hasFailed={hasFailed}
                         isPending={isPending}
                         onSelect={close}
                       />

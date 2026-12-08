@@ -1,49 +1,25 @@
 import type { SearchHit } from "@lib/search/find-results";
-import { useEffect, useState } from "react";
-
-const DEBOUNCE_MS = 150;
-
-interface Settled {
-  query: string;
-  hits: SearchHit[];
-  hasFailed: boolean;
-}
+import useSWR from "swr";
 
 export default function useLiveSearch(query: string) {
-  const [settled, setSettled] = useState<Settled | null>(null);
-  const trimmed = query.trim();
-
-  useEffect(() => {
-    // Effect is needed to sync the results with a server request that follows the typed query.
-    if (!trimmed) {
-      setSettled(null);
-      return;
-    }
-
-    const controller = new AbortController();
-    const timer = setTimeout(async () => {
-      try {
-        const response = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}`, {
-          signal: controller.signal,
-        });
-        if (!response.ok) throw new Error(`Search responded with ${response.status}`);
-
-        // Our own /api/search route returns this shape.
-        const { hits } = (await response.json()) as { hits: SearchHit[] };
-        setSettled({ query: trimmed, hits, hasFailed: false });
-      } catch {
-        if (!controller.signal.aborted) setSettled({ query: trimmed, hits: [], hasFailed: true });
-      }
-    }, DEBOUNCE_MS);
-
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, [trimmed]);
+  const { data, error, isLoading } = useSWR(
+    query ? `/api/search?q=${encodeURIComponent(query)}` : null,
+    fetchHits,
+    { keepPreviousData: true, revalidateOnFocus: false },
+  );
 
   return {
-    settled,
-    isPending: trimmed !== "" && settled?.query !== trimmed,
+    hits: !query ? null : error ? [] : (data ?? null),
+    hasFailed: Boolean(query && error),
+    isLoading,
   } as const;
+}
+
+async function fetchHits(url: string) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Search responded with ${response.status}`);
+
+  // Our own /api/search route returns this shape.
+  const { hits } = (await response.json()) as { hits: SearchHit[] };
+  return hits;
 }
