@@ -44,7 +44,9 @@ export function Button({
   ref,
   ...props
 }: ButtonProps & { ref?: React.Ref<HTMLButtonElement> }) {
-  const COMP = asChild ? Slot : "button";
+  const Component = asChild ? Slot : "button";
 
-  return <COMP className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />;
+  return (
+    <Component className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
+  );
 }
