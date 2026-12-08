@@ -2,7 +2,7 @@ export interface NavigationItem {
   name: string;
   link: string;
   align?: "right";
-  items?: NavigationSubItem[];
+  items?: readonly NavigationSubItem[];
 }
 
 export interface NavigationSubItem {
@@ -15,7 +15,7 @@ export interface MenuNavigationItem extends NavigationSubItem {
   menu: string;
 }
 
-export const NAVIGATION: readonly NavigationItem[] = [
+export const NAVIGATION = [
   {
     name: "About",
     link: "/about-us",
@@ -86,7 +86,7 @@ export const NAVIGATION: readonly NavigationItem[] = [
       { name: "Contact Us", link: "/questions#contact" },
     ],
   },
-];
+] as const;
 
 export function groupItems(items: readonly NavigationSubItem[]) {
   const groups: { heading?: string; items: NavigationSubItem[] }[] = [];
