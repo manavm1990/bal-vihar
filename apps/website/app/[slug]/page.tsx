@@ -10,21 +10,49 @@ import { formatCalendarDate } from "@lib/sanity/map-calendar-events";
 import { isPageCurrent } from "@lib/sanity/pages";
 import { PAGE_QUERY, PAGES_QUERY } from "@lib/sanity/queries";
 import { stegaClean } from "@sanity/client/stega";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-interface EditorPageProps {
-  params: Promise<{ slug: string }>;
+async function fetchPage(slug: string, options?: { stega?: boolean }) {
+  const result = await fetchSanityOrNull(PAGE_QUERY, "the page", { slug }, options);
+
+  return result?.data ?? null;
 }
 
-interface PageEvent {
-  _id: string;
-  title: string;
-  date: string;
-  time: string | null;
-  location: string | null;
+export async function generateMetadata({ params }: EditorPageProps) {
+  const { slug } = await params;
+  const [page, now] = await Promise.all([fetchPage(slug, { stega: false }), getCachedNow()]);
+  if (!page) return {};
+
+  const title = `${page.title} | ${BASE_TITLE}`;
+
+  return {
+    title,
+    description: page.description,
+    alternates: { canonical: `/${slug}` },
+    robots: isPageCurrent(page.endsOn, now) ? undefined : { index: false },
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      siteName: BASE_TITLE,
+      url: `/${slug}`,
+      title,
+      description: page.description,
+    },
+  } as const;
+}
+
+export async function generateStaticParams() {
+  const { data } = await sanityFetchStaticParams({ query: PAGES_QUERY });
+  const params = data.flatMap(({ slug }) => (slug ? [{ slug }] : []));
+
+  // Cache Components rejects an empty list; this placeholder 404s.
+  return params.length ? params : ([{ slug: "no-page-yet" }] as const);
+}
+
+interface EditorPageProps {
+  params: Promise<{ slug: string }>;
 }
 
 export default function EditorPage({ params }: EditorPageProps) {
@@ -53,6 +81,14 @@ async function EditorPageContent({ params }: EditorPageProps) {
   );
 }
 
+interface PageEvent {
+  _id: string;
+  title: string;
+  date: string;
+  time: string | null;
+  location: string | null;
+}
+
 interface EventSummaryProps {
   event: PageEvent;
 }
@@ -67,41 +103,4 @@ function EventSummary({ event }: EventSummaryProps) {
       <Link href={`/calendar/${event._id}`}>{summary}</Link>
     </P>
   );
-}
-
-async function fetchPage(slug: string, options?: { stega?: boolean }) {
-  const result = await fetchSanityOrNull(PAGE_QUERY, "the page", { slug }, options);
-
-  return result?.data ?? null;
-}
-
-export async function generateStaticParams() {
-  const { data } = await sanityFetchStaticParams({ query: PAGES_QUERY });
-  const params = data.flatMap(({ slug }) => (slug ? [{ slug }] : []));
-
-  // Cache Components rejects an empty list, so a slug that matches no page (and 404s) keeps the build valid until the first page exists.
-  return params.length > 0 ? params : [{ slug: "no-page-yet" }];
-}
-
-export async function generateMetadata({ params }: EditorPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const [page, now] = await Promise.all([fetchPage(slug, { stega: false }), getCachedNow()]);
-  if (!page) return {};
-
-  const title = `${page.title} | ${BASE_TITLE}`;
-
-  return {
-    title,
-    description: page.description,
-    alternates: { canonical: `/${slug}` },
-    robots: isPageCurrent(page.endsOn, now) ? undefined : { index: false },
-    openGraph: {
-      type: "website",
-      locale: "en_US",
-      siteName: BASE_TITLE,
-      url: `/${slug}`,
-      title,
-      description: page.description,
-    },
-  };
 }
