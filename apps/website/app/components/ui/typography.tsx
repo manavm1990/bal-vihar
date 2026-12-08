@@ -1,10 +1,12 @@
 import { cn } from "@lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
+import Link from "next/link";
 import { type ComponentPropsWithoutRef, isValidElement, type ReactNode } from "react";
 
 type EyebrowVariant = NonNullable<VariantProps<typeof eyebrowVariants>["variant"]>;
 type H2Variant = NonNullable<VariantProps<typeof h2Variants>["variant"]>;
 type OlVariant = NonNullable<VariantProps<typeof olVariants>["variant"]>;
+type TextLinkVariant = NonNullable<VariantProps<typeof textLinkVariants>["variant"]>;
 type UlVariant = NonNullable<VariantProps<typeof ulVariants>["variant"]>;
 
 interface EyebrowProps extends ComponentPropsWithoutRef<"p"> {
@@ -23,6 +25,10 @@ interface TableProps {
   headers: ReactNode[];
   rows: ReactNode[][];
   footer?: ReactNode;
+}
+
+interface TextLinkProps extends ComponentPropsWithoutRef<typeof Link> {
+  variant?: TextLinkVariant;
 }
 
 interface UlProps extends ComponentPropsWithoutRef<"ul"> {
@@ -205,6 +211,16 @@ export function Table({ headers, rows, footer }: TableProps) {
 }
 
 /**
+ * TextLink — Link for internal paths, `mailto:`, `tel:` and external URLs. `default` keeps the global navy link style; `inverse` is saffron for navy bands and the footer.
+ *
+ * @example
+ * <TextLink href="/questions" variant="inverse">Contact</TextLink>
+ */
+export function TextLink({ className, variant, ...props }: TextLinkProps) {
+  return <Link className={cn(textLinkVariants({ variant }), className)} {...props} />;
+}
+
+/**
  * Ul — Unordered list with prose bullets by default, or an unstyled layout.
  *
  * @example
@@ -333,6 +349,18 @@ function Thead({ headers }: Pick<TableProps, "headers">) {
     </thead>
   );
 }
+
+const textLinkVariants = cva("", {
+  variants: {
+    variant: {
+      default: "",
+      inverse: "text-primary underline-offset-4 hover:underline",
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+});
 
 const ulVariants = cva("", {
   variants: {

@@ -1,4 +1,5 @@
 import { Button } from "@components/ui/button";
+import { TextLink } from "@components/ui/typography";
 import { getCachedNow } from "@lib/clock";
 import { BASE_TITLE, ORGANIZATION_LEGAL_NAME, REGISTRATION_URL } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
@@ -40,15 +41,12 @@ export default function Header() {
           </Suspense>
 
           <div className="flex items-center justify-center gap-4 sm:ml-auto sm:justify-end">
-            <Link
-              href="/calendar"
-              className="text-primary hover:underline hover:underline-offset-2"
-            >
+            <TextLink href="/calendar" variant="inverse">
               Calendar
-            </Link>
-            <Link href="/donate" className="text-primary hover:underline hover:underline-offset-2">
+            </TextLink>
+            <TextLink href="/donate" variant="inverse">
               Donate
-            </Link>
+            </TextLink>
           </div>
         </div>
       </div>
@@ -148,9 +146,9 @@ async function Notice() {
     <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
       <span className="text-navy-200">{notice.text}</span>
       {notice.href && notice.label ? (
-        <Link href={notice.href} className="text-primary underline underline-offset-2">
+        <TextLink href={notice.href} variant="inverse" className="underline">
           {notice.label}
-        </Link>
+        </TextLink>
       ) : null}
     </div>
   );

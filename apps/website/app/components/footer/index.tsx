@@ -1,10 +1,7 @@
 import { ADMIN_OFFICE, organizationName, REGISTRATION_URL, SCHOOL_LOCATION } from "@lib/constants";
 import { cacheLife } from "next/cache";
-import Link from "next/link";
-import { Small } from "../ui/typography";
+import { H2, MutedP, Small, TextLink, Ul } from "../ui/typography";
 import Links from "./links.client";
-
-const LINK_CLASS_NAME = "text-primary underline-offset-4 hover:underline";
 
 const QUICK_LINKS = [
   { href: "/new-families", label: "New families" },
@@ -23,9 +20,9 @@ export default async function Footer() {
     <footer className="bg-navy-900 mt-8 border-t-8 border-t-secondary p-6 text-white md:p-8">
       <div className="container grid gap-8 lg:grid-cols-[1.3fr_1fr_0.9fr]">
         <div className="space-y-3">
-          <h2 className="font-display text-primary text-2xl leading-none">
+          <H2 variant="plain" className="text-primary text-2xl leading-none font-normal">
             Bal Vihar of St. Louis
-          </h2>
+          </H2>
           <address className="not-italic text-sm text-navy-200">
             {SCHOOL_LOCATION.name}
             <br />
@@ -34,41 +31,45 @@ export default async function Footer() {
             {SCHOOL_LOCATION.addressLocality}, {SCHOOL_LOCATION.addressRegion}{" "}
             {SCHOOL_LOCATION.postalCode}
             <br />
-            <a
+            <TextLink
               href="https://maps.google.com/?q=Hindu+Temple+Community+Center+725+Weidman+Road+Ballwin+MO+63011"
-              className={LINK_CLASS_NAME}
+              variant="inverse"
             >
               View map
-            </a>
+            </TextLink>
           </address>
-          <p className="text-sm text-navy-200">Select Sundays, Aug–May, 10:00–12:30</p>
+          <MutedP className="text-navy-200">Select Sundays, Aug–May, 10:00–12:30</MutedP>
         </div>
 
         <div className="space-y-3">
-          <h2 className="font-display text-xl text-white">Contact</h2>
-          <p className="text-sm text-navy-200">
-            <a href="mailto:webmaster@balvihar-stlouis.com" className={LINK_CLASS_NAME}>
+          <H2 variant="plain" className="text-xl font-normal text-white">
+            Contact
+          </H2>
+          <MutedP className="text-navy-200">
+            <TextLink href="mailto:webmaster@balvihar-stlouis.com" variant="inverse">
               webmaster@balvihar-stlouis.com
-            </a>
-          </p>
-          <p className="text-sm text-navy-200">
-            <a href={`tel:${ADMIN_OFFICE.phoneHref}`} className={LINK_CLASS_NAME}>
+            </TextLink>
+          </MutedP>
+          <MutedP className="text-navy-200">
+            <TextLink href={`tel:${ADMIN_OFFICE.phoneHref}`} variant="inverse">
               {ADMIN_OFFICE.phoneDisplay}
-            </a>
-          </p>
+            </TextLink>
+          </MutedP>
         </div>
 
         <div className="space-y-3">
-          <h2 className="font-display text-xl text-white">Quick links</h2>
-          <ul className="space-y-2 text-sm">
+          <H2 variant="plain" className="text-xl font-normal text-white">
+            Quick links
+          </H2>
+          <Ul variant="unstyled" className="space-y-2 text-sm">
             {QUICK_LINKS.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className={LINK_CLASS_NAME}>
+                <TextLink href={link.href} variant="inverse">
                   {link.label}
-                </Link>
+                </TextLink>
               </li>
             ))}
-          </ul>
+          </Ul>
         </div>
       </div>
 
@@ -85,9 +86,9 @@ export default async function Footer() {
 
           <Small className="text-navy-300">
             Website creation & hosting provided voluntarily by:{" "}
-            <a href="https://github.com/manavm1990" className={LINK_CLASS_NAME}>
+            <TextLink href="https://github.com/manavm1990" variant="inverse">
               @manavm1990
-            </a>
+            </TextLink>
           </Small>
         </div>
       </div>
