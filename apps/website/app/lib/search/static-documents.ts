@@ -1,5 +1,5 @@
 import kebabCase from "lodash.kebabcase";
-import { ADMIN_DOCUMENTS, ADMIN_FORMS } from "../admin-resources-content";
+import { OFFICIAL_DOCUMENTS } from "../official-documents-content";
 import { PAGE_DESCRIPTIONS } from "../page-descriptions";
 import { STATIC_PAGES, type StaticPageContent } from "../static-page-content";
 import type { SearchDocument } from "./search";
@@ -61,16 +61,10 @@ const PAGE_ENTRIES = [
     text: PAGE_DESCRIPTIONS.policies,
   },
   {
-    href: "/admin-resources",
-    title: "Forms & documents",
+    href: "/official-documents",
+    title: "Official Documents",
     section: "About Us",
-    text: "Forms for teachers and staff, and the incorporation, tax-exempt status and financial review documents of Bal Vihar of St. Louis.",
-  },
-  {
-    href: "/admin-resources/print-request",
-    title: "Print request",
-    section: "About Us › Forms & documents",
-    text: "Request a print job from Bal Vihar of St. Louis.",
+    text: "The incorporation, tax-exempt status and financial review documents of Bal Vihar of St. Louis.",
   },
   {
     href: "/calendar",
@@ -190,7 +184,7 @@ const createResourceDocument = ({
 }): SearchDocument => ({
   id: `resource:${href}`,
   title,
-  section: "About Us › Forms & documents",
+  section: "About Us › Official Documents",
   href,
   text: description,
 });
@@ -257,5 +251,5 @@ function splitSections(content: string) {
 export const staticSearchDocuments = [
   ...CONTENT_PAGES.flatMap(createContentDocuments),
   ...PAGE_ENTRIES.map(createEntryDocument),
-  ...[...ADMIN_DOCUMENTS, ...ADMIN_FORMS].map(createResourceDocument),
+  ...OFFICIAL_DOCUMENTS.map(createResourceDocument),
 ] as const;

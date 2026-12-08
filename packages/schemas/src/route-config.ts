@@ -9,7 +9,6 @@ export const HEADER_MENUS = [
 
 export const RESERVED_SLUGS = [
   "about-us",
-  "admin-resources",
   "api",
   "calendar",
   "community-projects",
@@ -20,6 +19,7 @@ export const RESERVED_SLUGS = [
   "grievance",
   "new-families",
   "news-and-events",
+  "official-documents",
   "opengraph-image",
   "photos",
   "presidents-message",

@@ -1,4 +1,4 @@
-export const ADMIN_DOCUMENTS = [
+export const OFFICIAL_DOCUMENTS = [
   {
     title: "Certificate of Incorporation",
     description:
@@ -19,13 +19,5 @@ export const ADMIN_DOCUMENTS = [
       "Karuso LLC, Certified Public Accountants, review of the organization's tax returns and financial statements for 2005, 2006 and 2007.",
     issued: "Covers 2005–2007",
     href: "/documents/cpa-review-letter-2005-2007.pdf",
-  },
-] as const;
-
-export const ADMIN_FORMS = [
-  {
-    title: "Print Request",
-    description: "Teachers and administrative staff can request a print job.",
-    href: "/admin-resources/print-request",
   },
 ] as const;

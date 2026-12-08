@@ -62,8 +62,7 @@ export const NAVIGATION: readonly NavigationItem[] = [
     name: "Teachers",
     link: "/education/curriculum",
     items: [
-      { name: "Admin Resources", link: "/admin-resources", group: "Admin" },
-      { name: "Print Request", link: "/admin-resources/print-request", group: "Admin" },
+      { name: "Official Documents", link: "/official-documents", group: "Admin" },
       { name: "Submit an Expense", link: "/expense-reimbursement", group: "Admin" },
       { name: "Want to Teach?", link: "/volunteering", group: "Join us" },
     ],
