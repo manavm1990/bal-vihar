@@ -1,3 +1,7 @@
+export interface MenuNavigationItem extends NavigationSubItem {
+  menu: string;
+}
+
 export interface NavigationItem {
   name: string;
   link: string;
@@ -9,10 +13,6 @@ export interface NavigationSubItem {
   name: string;
   link: string;
   group?: string;
-}
-
-export interface MenuNavigationItem extends NavigationSubItem {
-  menu: string;
 }
 
 export const NAVIGATION = [
@@ -101,7 +101,7 @@ export function groupItems(items: readonly NavigationSubItem[]) {
 }
 
 export const mergeNavigation = (extraItems: readonly MenuNavigationItem[]) =>
-  NAVIGATION.map((item): NavigationItem => {
+  NAVIGATION.map((item: NavigationItem): NavigationItem => {
     const extras = extraItems.filter(({ menu }) => menu === item.name);
     if (extras.length === 0) return item;
 
@@ -113,5 +113,5 @@ export const mergeNavigation = (extraItems: readonly MenuNavigationItem[]) =>
         ...(item.items ?? []),
         ...extras.map(({ name, link }) => ({ name, link, group: usesGroups ? "More" : undefined })),
       ],
-    };
+    } as const;
   });
