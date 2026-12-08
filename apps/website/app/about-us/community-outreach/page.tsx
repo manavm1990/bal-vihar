@@ -4,19 +4,14 @@ import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { mapPhotoGallery } from "@lib/sanity/map-photo-gallery";
 import { PHOTO_GALLERY_QUERY } from "@lib/sanity/queries";
 import { createStaticPageMetadata, STATIC_PAGES } from "@lib/static-page-content";
-import type { Metadata } from "next";
 
 const page = STATIC_PAGES.communityOutreach;
+export const metadata = createStaticPageMetadata(page);
+
 const path = "/about-us/community-outreach";
 
-export const metadata: Metadata = createStaticPageMetadata(page);
-
 export default function CommunityOutreachPage() {
-  return (
-    <StaticContentPage page={page} photoPath={path}>
-      <CommunityPhotos />
-    </StaticContentPage>
-  );
+  return <StaticContentPage page={page} photoPath={path} outro={<CommunityPhotos />} />;
 }
 
 async function CommunityPhotos() {
@@ -25,9 +20,5 @@ async function CommunityPhotos() {
     .filter((photo) => photo.image?.asset && photo.pages.includes(path))
     .slice(1);
 
-  return photos.length === 0 ? null : (
-    <section className="[column-span:all]">
-      <PhotoGrid items={photos} />
-    </section>
-  );
+  return !photos.length ? null : <PhotoGrid items={photos} />;
 }

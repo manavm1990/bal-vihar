@@ -8,6 +8,7 @@ interface ArticleProps extends TextColumnsProps {
   subtitle?: string;
   photoPath?: string;
   intro?: React.ReactNode;
+  outro?: React.ReactNode;
 }
 
 export default function Article({
@@ -15,6 +16,7 @@ export default function Article({
   subtitle,
   photoPath,
   intro,
+  outro,
   children,
   className,
 }: ArticleProps) {
@@ -25,6 +27,7 @@ export default function Article({
       <PagePhoto path={photoPath} />
       {intro}
       <TextColumns className={className}>{children}</TextColumns>
+      {outro}
     </article>
   );
 }
