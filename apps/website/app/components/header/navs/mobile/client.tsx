@@ -73,7 +73,7 @@ interface MobileNavProps {
 }
 
 export default function MobileNav({ extraItems = [] }: MobileNavProps) {
-  const { isOpen, setIsOpen, activeSection, setActiveSection, containerRef } = useMobile();
+  const { isOpen, setIsOpen, activeSection, setActiveSection, close, containerRef } = useMobile();
 
   return (
     <>
@@ -131,6 +131,7 @@ export default function MobileNav({ extraItems = [] }: MobileNavProps) {
                 {!section.items ? (
                   <Link
                     href={section.link}
+                    onClick={close}
                     className="text-navy-700 hover:text-primary-ink block p-2 font-medium"
                   >
                     {section.name}
@@ -183,6 +184,7 @@ export default function MobileNav({ extraItems = [] }: MobileNavProps) {
                           <motion.li key={item.link} variants={SUB_ITEM_VARIANTS}>
                             <Link
                               href={item.link}
+                              onClick={close}
                               className="text-navy-600 hover:text-primary-ink block p-2 text-sm"
                             >
                               {item.name}
@@ -197,7 +199,9 @@ export default function MobileNav({ extraItems = [] }: MobileNavProps) {
             ))}
           </motion.ul>
           <Button asChild className="mt-4 w-full">
-            <Link href={REGISTRATION_URL}>Enroll</Link>
+            <Link href={REGISTRATION_URL} onClick={close}>
+              Enroll
+            </Link>
           </Button>
         </nav>
       </motion.div>
