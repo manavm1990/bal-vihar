@@ -1,7 +1,7 @@
 "use client";
 
 import { FormField, FormSubmit, Select } from "@components/ui/fields";
-import { FormSuccess } from "@components/ui/form-success.client";
+import { FormSuccess } from "@components/ui/form-success";
 import type { ContactReasonView } from "@lib/sanity/contact-reasons";
 import { Controller } from "react-hook-form";
 import useContact from "./use-contact";

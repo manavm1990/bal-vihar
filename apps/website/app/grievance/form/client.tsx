@@ -1,7 +1,7 @@
 "use client";
 
 import { FormField, FormSubmit, Select } from "@components/ui/fields";
-import { FormSuccess } from "@components/ui/form-success.client";
+import { FormSuccess } from "@components/ui/form-success";
 import { Controller } from "react-hook-form";
 import { GRIEVANCE_ASSOCIATIONS } from "./types";
 import useGrievance from "./use-grievance";
