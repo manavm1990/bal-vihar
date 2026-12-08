@@ -1,7 +1,7 @@
 "use client";
 
-import { Checkbox, FormField, FormSubmit } from "@components/ui/fields";
-import { FormSuccess } from "@components/ui/form-success";
+import { Checkbox, FormField, FormSubmit } from "@components/ui/form/fields";
+import { FormSuccess } from "@components/ui/form/success";
 import { P } from "@components/ui/typography";
 import useDisclaimer from "./use-disclaimer";
 

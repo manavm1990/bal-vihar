@@ -1,7 +1,7 @@
 import Article from "@components/article";
 import Highlighted from "@components/highlighted";
 import { Button } from "@components/ui/button";
-import { CONTROL_CLASS, Label } from "@components/ui/fields";
+import { CONTROL_CLASS, Label } from "@components/ui/form/fields";
 import { MutedP, P } from "@components/ui/typography";
 import { BASE_TITLE } from "@lib/constants";
 import { SEARCH_SUGGESTIONS } from "@lib/search/constants";

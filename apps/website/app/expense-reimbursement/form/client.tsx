@@ -1,8 +1,8 @@
 "use client";
 
 import { Button } from "@components/ui/button";
-import { FieldError, FileField, FormField, FormSubmit, Select } from "@components/ui/fields";
-import { FormSuccess } from "@components/ui/form-success";
+import { FieldError, FileField, FormField, FormSubmit, Select } from "@components/ui/form/fields";
+import { FormSuccess } from "@components/ui/form/success";
 import { H2 } from "@components/ui/typography";
 import { Controller, useFieldArray } from "react-hook-form";
 import { EXPENSE_CATEGORIES, MAX_EXPENSES, RECEIPT_TYPES } from "./types";

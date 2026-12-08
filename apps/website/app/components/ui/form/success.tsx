@@ -3,7 +3,7 @@
 import { FADE } from "@lib/animations";
 import { motion, useReducedMotion } from "motion/react";
 import Confetti from "react-confetti";
-import { P } from "./typography";
+import { P } from "../typography";
 
 interface FormSuccessProps {
   title: string;
