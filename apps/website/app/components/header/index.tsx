@@ -4,7 +4,6 @@ import { getCachedNow } from "@lib/clock";
 import { BASE_TITLE, ORGANIZATION_LEGAL_NAME, REGISTRATION_URL } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import {
-  type CalendarEvent,
   chicagoToday,
   formatCalendarDate,
   getUpcomingCalendarEvents,
@@ -19,13 +18,9 @@ import { Suspense } from "react";
 import { DesktopNav, MobileNav } from "./navs";
 import SearchMenu from "./search-menu.client";
 
-interface HeaderNotice {
-  text: string;
-  href?: string | null;
-  label?: string | null;
-  isSpecial?: boolean;
-}
-
+const CALENDAR_LINK_LABEL = "View calendar";
+const FALLBACK_NOTICE_TEXT = "Classes meet on Sundays";
+const NEXT_EVENT_PREFIX = "Next up:";
 const NOTICE_DEFAULT_MS = 24 * 60 * 60 * 1000;
 
 export default function Header() {
@@ -89,23 +84,8 @@ export default function Header() {
   );
 }
 
-async function Navs() {
-  const [result, now] = await Promise.all([
-    fetchSanityOrNull(PAGES_QUERY, "the editor pages"),
-    getCachedNow(),
-  ]);
-  const extraItems = getMenuPages(result?.data, now);
-
-  return (
-    <>
-      <MobileNav extraItems={extraItems} />
-      <DesktopNav extraItems={extraItems} />
-    </>
-  );
-}
-
 async function Announcement() {
-  const notice = await loadNotice();
+  const notice = await getNotice();
 
   return !notice.isSpecial ? null : (
     <div className="bg-primary text-primary-foreground">
@@ -124,23 +104,23 @@ async function Announcement() {
   );
 }
 
-async function loadNotice() {
-  const [home, calendar, now] = await Promise.all([
-    fetchSanityOrNull(HOME_PAGE_QUERY, "the home page notice"),
-    fetchSanityOrNull(CALENDAR_EVENTS_QUERY, "the calendar"),
+async function Navs() {
+  const [result, now] = await Promise.all([
+    fetchSanityOrNull(PAGES_QUERY, "the editor pages"),
     getCachedNow(),
   ]);
+  const extraItems = getMenuPages(result?.data, now);
 
-  return getNotice(
-    mapHomePage(home?.data),
-    getUpcomingCalendarEvents(mapCalendarEvents(calendar?.data), { limit: 1, now })[0],
-    chicagoToday(now),
-    now,
+  return (
+    <>
+      <MobileNav extraItems={extraItems} />
+      <DesktopNav extraItems={extraItems} />
+    </>
   );
 }
 
 async function Notice() {
-  const notice = await loadNotice();
+  const notice = await getNotice();
 
   return notice.isSpecial ? null : (
     <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
@@ -154,28 +134,41 @@ async function Notice() {
   );
 }
 
-function getNotice(
-  home: HomeNotice | null,
-  nextEvent: CalendarEvent | undefined,
-  today: string,
-  now: Date,
-): HeaderNotice {
-  if (home?.noticeText && !isNoticeExpired(home, today, now))
+/**
+ * Fetches the header's one-line notice, picking the first that applies:
+ *
+ * 1. the committee's home page notice until it expires (shown as the special banner),
+ * 2. the next calendar event,
+ * 3. the standing fallback text.
+ */
+async function getNotice() {
+  const [home, calendar, now] = await Promise.all([
+    fetchSanityOrNull(HOME_PAGE_QUERY, "the home page notice"),
+    fetchSanityOrNull(CALENDAR_EVENTS_QUERY, "the calendar"),
+    getCachedNow(),
+  ]);
+  const homeNotice = mapHomePage(home?.data);
+  const [nextEvent] = getUpcomingCalendarEvents(mapCalendarEvents(calendar?.data), {
+    limit: 1,
+    now,
+  });
+
+  if (homeNotice?.noticeText && !isNoticeExpired(homeNotice, chicagoToday(now), now))
     return {
-      text: home.noticeText,
-      href: home.noticeHref,
-      label: home.noticeLabel,
+      text: homeNotice.noticeText,
+      href: homeNotice.noticeHref,
+      label: homeNotice.noticeLabel,
       isSpecial: true,
-    };
+    } as const;
 
   if (nextEvent)
     return {
-      text: `Next up: ${nextEvent.title} · ${formatCalendarDate(nextEvent.date)}`,
+      text: `${NEXT_EVENT_PREFIX} ${nextEvent.title} · ${formatCalendarDate(nextEvent.date)}`,
       href: "/calendar",
-      label: "View calendar",
-    };
+      label: CALENDAR_LINK_LABEL,
+    } as const;
 
-  return { text: "Classes meet on Sundays" };
+  return { text: FALLBACK_NOTICE_TEXT } as const;
 }
 
 const isNoticeExpired = (home: HomeNotice, today: string, now: Date) =>
