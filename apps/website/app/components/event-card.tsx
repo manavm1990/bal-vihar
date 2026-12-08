@@ -41,7 +41,7 @@ export default function EventCard({ event }: EventCardProps) {
   const parsed = new Date(`${event.date}T12:00:00`);
   const hasDate = !Number.isNaN(parsed.getTime());
   const meta = formatCalendarEventMeta(event);
-  const typeLabel = eventTypeLabel(event.eventType);
+  const typeLabel = getEventTypeLabel(event.eventType);
   const isSpecial = Boolean(event.eventType && event.eventType !== "regular");
   const showType = typeLabel !== null && isSpecial;
   const note = event.description?.trim() || null;
@@ -207,8 +207,8 @@ function downloadCalendarEvent(event: CalendarEvent) {
   window.setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
-const eventTypeLabel = (value: string | null | undefined) => {
-  if (!value || !(value in EVENT_TYPE_LABELS)) return null;
-  // `in` narrows `EVENT_TYPE_LABELS`, not `value`, so the key is asserted after the check above.
-  return EVENT_TYPE_LABELS[value as EventTypeKey];
-};
+const getEventTypeLabel = (value: string | null | undefined) =>
+  isEventTypeKey(value) ? EVENT_TYPE_LABELS[value] : null;
+
+const isEventTypeKey = (value: string | null | undefined): value is EventTypeKey =>
+  !!value && Object.hasOwn(EVENT_TYPE_LABELS, value);
