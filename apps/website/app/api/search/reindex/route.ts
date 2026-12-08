@@ -16,6 +16,8 @@ import { staticSearchDocuments } from "@lib/search/static-documents";
 import { algoliasearch } from "algoliasearch";
 import { after } from "next/server";
 
+export const MAX_SECONDS = 60;
+
 interface AlgoliaConfig {
   appId: string;
   writeKey: string;
@@ -23,8 +25,6 @@ interface AlgoliaConfig {
   configure: boolean;
   origin: string;
 }
-
-export const maxDuration = 60;
 
 export const POST = async (request: Request) => {
   const secret = process.env["SEARCH_REINDEX_SECRET"];
