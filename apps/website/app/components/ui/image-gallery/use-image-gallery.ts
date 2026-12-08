@@ -12,5 +12,5 @@ export default function useImageGallery() {
     dialog.open();
   };
 
-  return { ...dialog, open, startIndex, isOpen, handleClosed: () => setIsOpen(false) };
+  return { ...dialog, open, startIndex, isOpen, handleClosed: () => setIsOpen(false) } as const;
 }
