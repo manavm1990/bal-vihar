@@ -5,7 +5,7 @@ import { isReducedMotionPreferred } from "@lib/utils";
 import { ChevronLeftIcon, ChevronRightIcon, Cross2Icon, Share1Icon } from "@radix-ui/react-icons";
 import useEmblaCarousel from "embla-carousel-react";
 import Image, { type StaticImageData } from "next/image";
-import { type KeyboardEvent, useEffect, useState } from "react";
+import { type KeyboardEvent, useCallback, useSyncExternalStore } from "react";
 import { Button } from "../button";
 import useImageGallery from "./use-image-gallery";
 
@@ -150,20 +150,18 @@ interface GalleryViewerProps {
 
 function GalleryViewer({ images, startIndex, onClose }: GalleryViewerProps) {
   const [viewportRef, carousel] = useEmblaCarousel({ loop: true, startIndex });
-  const [selected, setSelected] = useState(startIndex);
+  const subscribe = useCallback(
+    (onSelect: () => void) => {
+      carousel?.on("select", onSelect);
+      return () => {
+        carousel?.off("select", onSelect);
+      };
+    },
+    [carousel],
+  );
+  const getSelected = () => carousel?.selectedScrollSnap() ?? startIndex;
+  const selected = useSyncExternalStore(subscribe, getSelected, getSelected);
   const current = images[selected];
-
-  useEffect(() => {
-    // Effect is needed to follow Embla's slide changes, including swipes, for as long as the viewer is open.
-    if (!carousel) return;
-
-    const syncSelected = () => setSelected(carousel.selectedScrollSnap());
-    carousel.on("select", syncSelected);
-
-    return () => {
-      carousel.off("select", syncSelected);
-    };
-  }, [carousel]);
 
   const showPrevious = () => carousel?.scrollPrev(isReducedMotionPreferred());
   const showNext = () => carousel?.scrollNext(isReducedMotionPreferred());
