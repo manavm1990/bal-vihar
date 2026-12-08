@@ -15,6 +15,20 @@ function Card({ className, ...props }: Props) {
   );
 }
 
+function CardContent({ className, ...props }: Props) {
+  return <div className={cn("p-4 pt-0", className)} {...props} />;
+}
+
+function CardDescription(props: HTMLAttributes<HTMLParagraphElement>) {
+  return <MutedP {...props} />;
+}
+
+function CardFooter({ className, ...props }: Props) {
+  return (
+    <div className={cn("flex items-center p-4 pt-0", "mt-auto border-t", className)} {...props} />
+  );
+}
+
 function CardHeader({ className, ...props }: Props) {
   return <div className={cn("flex flex-col space-y-1.5 p-4", className)} {...props} />;
 }
@@ -28,20 +42,6 @@ function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) 
       )}
       {...props}
     />
-  );
-}
-
-function CardDescription(props: HTMLAttributes<HTMLParagraphElement>) {
-  return <MutedP {...props} />;
-}
-
-function CardContent({ className, ...props }: Props) {
-  return <div className={cn("p-4 pt-0", className)} {...props} />;
-}
-
-function CardFooter({ className, ...props }: Props) {
-  return (
-    <div className={cn("flex items-center p-4 pt-0", "mt-auto border-t", className)} {...props} />
   );
 }
 
