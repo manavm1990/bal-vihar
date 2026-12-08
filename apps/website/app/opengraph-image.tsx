@@ -1,20 +1,10 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { BASE_TITLE, FOUNDING_YEAR, ORGANIZATION_LEGAL_NAME } from "@lib/constants";
+import { COLORS, logoSrc } from "@lib/og-image";
 import { ImageResponse } from "next/og";
 
 export const alt = `${BASE_TITLE} – ${ORGANIZATION_LEGAL_NAME}`;
 export const contentType = "image/png";
 export const size = { width: 1200, height: 630 };
-
-const COLORS = {
-  saffron: "#FF9933",
-  navy: "#000080",
-  gray: "#4B5563",
-} as const;
-
-const logo = await readFile(join(process.cwd(), "public", "logo.svg"), "base64");
-const logoSrc = `data:image/svg+xml;base64,${logo}`;
 
 export default async function Image() {
   return new ImageResponse(

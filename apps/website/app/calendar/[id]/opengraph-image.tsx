@@ -1,25 +1,22 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { BASE_TITLE, ORGANIZATION_LEGAL_NAME } from "@lib/constants";
+import { COLORS, logoSrc } from "@lib/og-image";
 import { fetchCalendarEvent } from "@lib/sanity/calendar-event";
 import { formatCalendarEventMeta } from "@lib/sanity/map-calendar-events";
 import { ImageResponse } from "next/og";
-import DefaultImage, { size } from "../../opengraph-image";
-
-export { contentType, size } from "../../opengraph-image";
-
-export const alt = `${BASE_TITLE} calendar event`;
-
-const COLORS = {
-  saffron: "#FF9933",
-  navy: "#000080",
-  gray: "#4B5563",
-} as const;
+import DefaultImage, { contentType, alt as defaultAlt, size } from "../../opengraph-image";
 
 const LONG_TITLE_LENGTH = 40;
 
-const logo = await readFile(join(process.cwd(), "public", "logo.svg"), "base64");
-const logoSrc = `data:image/svg+xml;base64,${logo}`;
+interface ImageMetadataProps {
+  params: { id: string };
+}
+
+export async function generateImageMetadata({ params }: ImageMetadataProps) {
+  const event = await fetchCalendarEvent(params.id, { stega: false });
+  const alt = !event ? defaultAlt : `${event.title}: ${formatCalendarEventMeta(event)}`;
+
+  return [{ id: "event", alt, contentType, size }];
+}
 
 interface ImageProps {
   params: Promise<{ id: string }>;
