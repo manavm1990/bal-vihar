@@ -10,6 +10,12 @@ interface DirectoryProps {
   entries: DirectoryEntry[];
 }
 
+/**
+ * "Everyone, A to Z" page section: a name search over people and their roles.
+ *
+ * @example
+ * <Directory entries={entries} />
+ */
 export default function Directory({ entries }: DirectoryProps) {
   const { query, setQuery, shown } = useDirectorySearch(entries);
 

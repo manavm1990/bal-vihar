@@ -1,6 +1,6 @@
 "use client";
 
-import Directory from "@components/directory.client";
+import Directory from "@components/directory";
 import OptionPicker from "@components/option-picker.client";
 import PageSection from "@components/page-section";
 import PersonContact from "@components/person-contact";

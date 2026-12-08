@@ -1,6 +1,6 @@
 "use client";
 
-import Directory from "@components/directory.client";
+import Directory from "@components/directory";
 import OptionPicker from "@components/option-picker.client";
 import SectionNav from "@components/section-nav";
 import { H3, MutedP, Ul } from "@components/ui/typography";
