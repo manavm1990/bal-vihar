@@ -7,10 +7,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { aboutUsTitle } from "../constants";
 
-const pageTitle = "Administrative Team 👨‍🏫";
+const TITLE = "Administrative Team 👨‍🏫";
 
 export const metadata: Metadata = {
-  title: `${aboutUsTitle} | ${pageTitle}`,
+  title: `${aboutUsTitle} | ${TITLE}`,
   description: "Meet the volunteer teams that run Bal Vihar and what each team does.",
 };
 
@@ -19,7 +19,7 @@ export default async function AdministrativeTeamPage() {
   const teams = result?.data?.teams ?? [];
 
   return (
-    <Article title={pageTitle} className="md:columns-1">
+    <Article title={TITLE} className="md:columns-1">
       <P>
         Bal Vihar of St. Louis has a well organized structure comprised of different teams working
         together for smooth delivery of education, execution of operations and various events. These
