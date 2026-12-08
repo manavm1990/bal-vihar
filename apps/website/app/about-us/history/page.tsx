@@ -2,12 +2,12 @@ import Article from "@components/article";
 import { Bq, P, Strong } from "@components/ui/typography";
 import { PAGE_DESCRIPTIONS } from "@lib/page-descriptions";
 import type { Metadata } from "next";
-import { aboutUsTitle } from "../constants";
+import { ABOUT_US_TITLE } from "../constants";
 
 const pageTitle = "History 📜";
 
 export const metadata: Metadata = {
-  title: `${aboutUsTitle} | ${pageTitle}`,
+  title: `${ABOUT_US_TITLE} | ${pageTitle}`,
   description: PAGE_DESCRIPTIONS.history,
 };
 

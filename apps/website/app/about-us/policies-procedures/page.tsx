@@ -5,15 +5,14 @@ import { PAGE_DESCRIPTIONS } from "@lib/page-descriptions";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { getPolicies } from "@lib/sanity/policies";
 import { POLICIES_QUERY } from "@lib/sanity/queries";
-import type { Metadata } from "next";
-import { aboutUsTitle } from "../constants";
+import { ABOUT_US_TITLE } from "../constants";
 
 const pageTitle = "Policies & Procedures 📜";
 
-export const metadata: Metadata = {
-  title: `${aboutUsTitle} | ${pageTitle}`,
+export const metadata = {
+  title: `${ABOUT_US_TITLE} | ${pageTitle}`,
   description: PAGE_DESCRIPTIONS.policies,
-};
+} as const;
 
 export default async function PoliciesProceduresPage() {
   const result = await fetchSanityOrNull(POLICIES_QUERY, "the policies");

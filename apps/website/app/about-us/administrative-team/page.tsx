@@ -5,12 +5,12 @@ import { VOLUNTEERS_LIST_QUERY } from "@lib/sanity/queries";
 import { getVolunteerContactLinks, type VolunteerTeam } from "@lib/sanity/volunteers-list";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { aboutUsTitle } from "../constants";
+import { ABOUT_US_TITLE } from "../constants";
 
 const TITLE = "Administrative Team 👨‍🏫";
 
 export const metadata: Metadata = {
-  title: `${aboutUsTitle} | ${TITLE}`,
+  title: `${ABOUT_US_TITLE} | ${TITLE}`,
   description: "Meet the volunteer teams that run Bal Vihar and what each team does.",
 };
 
