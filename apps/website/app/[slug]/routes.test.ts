@@ -1,11 +1,10 @@
-import { deepStrictEqual, ok } from "node:assert/strict";
+import { deepStrictEqual } from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { HEADER_MENUS, RESERVED_SLUGS } from "@bv/schemas/route-config";
+import { RESERVED_SLUGS } from "@bv/schemas/route-config";
 import nextConfig from "../../next.config";
-import { NAVIGATION } from "../components/header/navs/constants";
 
 const appDir = fileURLToPath(new URL("../", import.meta.url));
 const imageRouteFile = /^(.+-image)\.(?:tsx?|js)$/;
@@ -13,12 +12,6 @@ const routeFile = /^(?:page|route)\.(?:tsx?|js)$/;
 
 test("reserved slugs match the top-level routes and redirects of the site", async () => {
   deepStrictEqual([...RESERVED_SLUGS].sort(), [...(await getTopLevelSegments())].sort());
-});
-
-test("every header menu an editor can pick is a real navigation menu", () => {
-  const names = NAVIGATION.map(({ name }) => name);
-
-  for (const menu of HEADER_MENUS) ok(names.includes(menu), `${menu} is not in navigation`);
 });
 
 const hasRoute = (dir: string): boolean =>

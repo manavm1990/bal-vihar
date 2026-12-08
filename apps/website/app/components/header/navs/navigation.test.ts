@@ -1,5 +1,6 @@
-import { deepStrictEqual, equal } from "node:assert/strict";
+import { deepStrictEqual, equal, ok } from "node:assert/strict";
 import { test } from "node:test";
+import { HEADER_MENUS } from "@bv/schemas/route-config";
 import { mergeNavigation, NAVIGATION } from "./constants";
 
 const getItems = (name: string) => mergeNavigation(extra).find((item) => item.name === name)?.items;
@@ -27,4 +28,10 @@ test("menus with groups file the page under More, menus without groups stay flat
     group: "More",
   });
   equal(getItems("Programs")?.at(-1)?.group, undefined);
+});
+
+test("every header menu an editor can pick is a real navigation menu", () => {
+  const names = NAVIGATION.map(({ name }) => name);
+
+  for (const menu of HEADER_MENUS) ok(names.includes(menu), `${menu} is not in navigation`);
 });
