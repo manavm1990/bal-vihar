@@ -181,7 +181,7 @@ function GalleryViewer({ images, startIndex, onClose }: GalleryViewerProps) {
                 key={getImageKey(image)}
                 className="relative h-[min(72vh,50rem)] min-w-0 shrink-0 grow-0 basis-full"
               >
-                {isNear(position, selected, images.length) ? (
+                {isNear({ count: images.length, position, selected }) ? (
                   <GalleryPicture
                     image={image}
                     sizes="(min-width: 1024px) 64rem, 100vw"
@@ -253,8 +253,16 @@ function ViewerButton({ label, position, onClick, children }: ViewerButtonProps)
 const getImageKey = (image: AnyGalleryImage) =>
   image.id ?? ("src" in image ? image.src.src : (image.image.asset?._id ?? image.alt));
 
-const isNear = (position: number, selected: number, count: number) => {
+function isNear({
+  count,
+  position,
+  selected,
+}: {
+  count: number;
+  position: number;
+  selected: number;
+}) {
   const distance = Math.abs(position - selected);
 
   return Math.min(distance, count - distance) <= LOAD_DISTANCE;
-};
+}
