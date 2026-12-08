@@ -6,35 +6,12 @@ import { ChevronDownIcon } from "@radix-ui/react-icons";
 import * as NavigationMenu from "@radix-ui/react-navigation-menu";
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
-import type { ComponentPropsWithoutRef } from "react";
 import {
   groupItems,
   type MenuNavigationItem,
   mergeNavigation,
   type NavigationSubItem,
 } from "./constants";
-
-type LinkProps = {
-  href: string;
-} & Omit<ComponentPropsWithoutRef<typeof NextLink>, "href"> &
-  Omit<NavigationMenu.NavigationMenuLinkProps, "asChild" | "active">;
-
-function Link({ href, ...props }: LinkProps) {
-  const pathname = usePathname();
-  const isActive = href === pathname;
-
-  return (
-    <NavigationMenu.Link asChild active={isActive}>
-      <NextLink
-        href={href}
-        className={`hover:bg-accent block rounded-lg px-3 py-2 text-base transition-colors ${
-          isActive ? "text-primary-ink font-medium" : "text-navy-600 hover:text-primary-ink"
-        }`}
-        {...props}
-      />
-    </NavigationMenu.Link>
-  );
-}
 
 interface DesktopNavProps {
   extraItems?: readonly MenuNavigationItem[];
@@ -81,28 +58,48 @@ export default function DesktopNav({ extraItems = [] }: DesktopNavProps) {
   );
 }
 
-interface SubMenuProps {
-  items: readonly NavigationSubItem[];
-  defaultValue?: string;
+interface LinkProps {
+  href: string;
+  children: string;
 }
 
-function SubMenu({ items, defaultValue = "overview" }: SubMenuProps) {
+function Link({ href, children }: LinkProps) {
+  const pathname = usePathname();
+  const isActive = href === pathname;
+
   return (
-    <NavigationMenu.Sub defaultValue={defaultValue}>
-      <NavigationMenu.List className="flex min-w-max gap-x-8 rounded-lg p-4 shadow">
-        {groupItems(items).map((group) => (
-          <NavigationMenu.Item key={group.heading ?? "links"} className="min-w-48">
-            {group.heading && <Eyebrow className="px-3 pt-2 pb-1">{group.heading}</Eyebrow>}
-            <ul className="space-y-0.5">
-              {group.items.map((item) => (
-                <li key={item.link}>
-                  <Link href={item.link}>{item.name}</Link>
-                </li>
-              ))}
-            </ul>
-          </NavigationMenu.Item>
-        ))}
-      </NavigationMenu.List>
-    </NavigationMenu.Sub>
+    <NavigationMenu.Link asChild active={isActive}>
+      <NextLink
+        href={href}
+        className={`hover:bg-accent block rounded-lg px-3 py-2 text-base transition-colors ${
+          isActive ? "text-primary-ink font-medium" : "text-navy-600 hover:text-primary-ink"
+        }`}
+      >
+        {children}
+      </NextLink>
+    </NavigationMenu.Link>
+  );
+}
+
+interface SubMenuProps {
+  items: readonly NavigationSubItem[];
+}
+
+function SubMenu({ items }: SubMenuProps) {
+  return (
+    <div className="flex min-w-max gap-x-8 rounded-lg p-4 shadow">
+      {groupItems(items).map((group) => (
+        <div key={group.heading ?? "links"} className="min-w-48">
+          {group.heading && <Eyebrow className="px-3 pt-2 pb-1">{group.heading}</Eyebrow>}
+          <ul className="space-y-0.5">
+            {group.items.map((item) => (
+              <li key={item.link}>
+                <Link href={item.link}>{item.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
   );
 }
