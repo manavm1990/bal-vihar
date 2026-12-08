@@ -22,7 +22,7 @@ export function FormSuccess({ title, message }: FormSuccessProps) {
       transition={FADE.transition}
     >
       {!shouldReduceMotion && <Confetti recycle={false} />}
-      <p className="text-foreground text-2xl font-semibold tracking-tight">{title}</p>
+      <P className="text-foreground text-2xl leading-8 font-semibold tracking-tight">{title}</P>
       <P>{message}</P>
     </motion.div>
   );
