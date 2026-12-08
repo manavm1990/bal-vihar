@@ -197,7 +197,7 @@ function GalleryViewer({ images, startIndex, onClose }: GalleryViewerProps) {
           <Cross2Icon aria-hidden="true" className="size-5" />
         </ViewerButton>
         {current?.shareHref ? (
-          <Button asChild variant="ghost" className={`${CONTROL_CLASS} top-3 right-[4.5rem]`}>
+          <Button asChild variant="ghost" className={`${CONTROL_CLASS} top-3 right-18`}>
             <a href={current.shareHref} target="_blank" rel="noopener noreferrer">
               <Share1Icon aria-hidden="true" className="size-5" />
               <span className="sr-only">Share this photo on WhatsApp</span>
