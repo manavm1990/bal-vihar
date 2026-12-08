@@ -26,7 +26,7 @@ export interface GalleryPhoto extends GalleryImageBase {
 
 type AnyGalleryImage = GalleryImage | GalleryPhoto;
 
-const CONTROL_CLASS =
+const OVERLAY_BUTTON_CLASS =
   "absolute size-12 rounded-full bg-black/55 text-white hover:bg-black/75 hover:text-white";
 
 const LOAD_DISTANCE = 2;
@@ -197,7 +197,7 @@ function GalleryViewer({ images, startIndex, onClose }: GalleryViewerProps) {
           <Cross2Icon aria-hidden="true" className="size-5" />
         </ViewerButton>
         {current?.shareHref ? (
-          <Button asChild variant="ghost" className={`${CONTROL_CLASS} top-3 right-18`}>
+          <Button asChild variant="ghost" className={`${OVERLAY_BUTTON_CLASS} top-3 right-18`}>
             <a href={current.shareHref} target="_blank" rel="noopener noreferrer">
               <Share1Icon aria-hidden="true" className="size-5" />
               <span className="sr-only">Share this photo on WhatsApp</span>
@@ -242,7 +242,7 @@ function ViewerButton({ label, position, onClick, children }: ViewerButtonProps)
       type="button"
       variant="ghost"
       onClick={onClick}
-      className={`${CONTROL_CLASS} ${position}`}
+      className={`${OVERLAY_BUTTON_CLASS} ${position}`}
     >
       {children}
       <span className="sr-only">{label}</span>
