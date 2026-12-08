@@ -3,9 +3,9 @@ import { test } from "node:test";
 import { HEADER_MENUS } from "@bv/schemas/route-config";
 import { mergeNavigation, NAVIGATION } from "./constants";
 
-const getItems = (name: string) => mergeNavigation(extra).find((item) => item.name === name)?.items;
+const getItems = (name: string) => mergeNavigation(EXTRA).find((item) => item.name === name)?.items;
 
-const extra = [
+const EXTRA = [
   { menu: "About", name: "Diwali 2026", link: "/diwali-2026" },
   { menu: "Programs", name: "Summer camp", link: "/summer-camp" },
 ] as const;
