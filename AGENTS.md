@@ -95,11 +95,13 @@ Skills live in `.agents/skills/`. Read the matching `SKILL.md` (and only the nee
 | `turborepo`                       | `turbo.json`, pipelines, caching, `--filter` / `--affected`, internal packages, monorepo task wiring                                                                               |
 | `vercel-composition-patterns`     | Compound components, boolean-prop cleanup, flexible component APIs, React 19 composition patterns                                                                                  |
 | `vercel-react-best-practices`     | React/Next performance: waterfalls, bundle size, server/client data fetching                                                                                                       |
+| `vercel-react-view-transitions`   | Native View Transitions: shared elements, route changes, list reorder, enter/exit, Suspense reveals — prefer over Motion for continuity animations                                 |
 - Prefer the single most specific skill first; load a second only when the task truly crosses domains.
 - Content architecture / field-shape decisions -> `content-modeling-best-practices`; Sanity implementation (defineType, GROQ, Studio, Next) -> `sanity-best-practices`.
 - Public page SEO, metadata or structured data -> `seo-aeo-best-practices`.
 - Monorepo, build or package work -> `turborepo`.
 - UI implementation -> `frontend-ui-engineering`; visual direction -> `frontend-design`; component API shape -> `vercel-composition-patterns`.
+- Page/route continuity, shared-element morphs, list reorder, or enter/exit without a motion library -> `vercel-react-view-transitions`.
 - Finish non-trivial changes with the built-in `/code-review`.
 - Do not add, remove or broaden the skill set unless explicitly asked.
 - Never hand-edit files under `.agents/skills/`; `skills update` overwrites them. Put project rules in this file.
