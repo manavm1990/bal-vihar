@@ -1,7 +1,7 @@
 "use server";
 
 import { createFormAction } from "@lib/form";
-import { type GrievanceFormInputs, GrievanceFormSchema } from "./types";
+import { type GrievanceFormInputs, GrievanceFormSchema } from "./form.client.types";
 
 export const submitGrievance = createFormAction({
   schema: GrievanceFormSchema,

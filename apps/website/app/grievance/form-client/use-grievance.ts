@@ -1,6 +1,6 @@
 import useActionForm from "@lib/hooks/use-action-form";
 import { submitGrievance } from "./actions";
-import { GrievanceFormSchema } from "./types";
+import { GrievanceFormSchema } from "./form.client.types";
 
 const defaultValues = {
   fullName: "",
