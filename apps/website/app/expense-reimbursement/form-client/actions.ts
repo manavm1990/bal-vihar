@@ -2,14 +2,7 @@
 
 import { createFormAction } from "@lib/form";
 import { parseExpenseFormData } from "./data";
-import { ExpenseFormSchema } from "./types";
-
-export const submitExpense = createFormAction({
-  schema: ExpenseFormSchema,
-  parse: parseExpenseFormData,
-  getSuccessMessage: (output) =>
-    `Your expense claim has been submitted. Your claim number is ${createClaimId(output.name)}.`,
-});
+import { ExpenseFormSchema } from "./form.client.types";
 
 function createClaimId(name: string) {
   const words = name.split(/\s+/).filter(Boolean);
@@ -19,3 +12,10 @@ function createClaimId(name: string) {
 
   return `${initials}${new Date().toISOString().slice(0, 10).replaceAll("-", "")}`;
 }
+
+export const submitExpense = createFormAction({
+  schema: ExpenseFormSchema,
+  parse: parseExpenseFormData,
+  getSuccessMessage: (output) =>
+    `Your expense claim has been submitted. Your claim number is ${createClaimId(output.name)}.`,
+});

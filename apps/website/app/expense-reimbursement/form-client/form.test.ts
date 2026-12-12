@@ -2,7 +2,7 @@ import { equal } from "node:assert/strict";
 import { test } from "node:test";
 import * as v from "valibot";
 import { createExpenseFormData, parseExpenseFormData } from "./data";
-import { type ExpenseFormInputs, ExpenseFormSchema } from "./types";
+import { type ExpenseFormInputs, ExpenseFormSchema } from "./form.client.types";
 
 const receipt = (name = "receipt.pdf", type = "application/pdf", size = 1024) =>
   new File([new Uint8Array(size)], name, { type });

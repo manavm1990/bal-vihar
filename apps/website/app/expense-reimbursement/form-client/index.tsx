@@ -5,7 +5,7 @@ import { FieldError, FileField, FormField, FormSubmit, Select } from "@component
 import FormSuccess from "@components/ui/form/success";
 import { H2 } from "@components/ui/typography";
 import { Controller, useFieldArray } from "react-hook-form";
-import { EXPENSE_CATEGORIES, MAX_EXPENSES, RECEIPT_TYPES } from "./types";
+import { EXPENSE_CATEGORIES, MAX_EXPENSES, RECEIPT_TYPES } from "./form.client.types";
 import useExpense, { emptyExpense } from "./use-expense";
 
 const categoryOptions = EXPENSE_CATEGORIES.map((category) => ({

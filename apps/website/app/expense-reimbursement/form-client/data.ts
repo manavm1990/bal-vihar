@@ -1,4 +1,4 @@
-import type { ExpenseFormInputs } from "./types";
+import type { ExpenseFormInputs } from "./form.client.types";
 
 export function createExpenseFormData({ items, ...claimant }: ExpenseFormInputs): FormData {
   const formData = new FormData();
@@ -11,6 +11,8 @@ export function createExpenseFormData({ items, ...claimant }: ExpenseFormInputs)
 
   return formData;
 }
+
+const getReceiptKey = (index: number) => `receipt-${index}`;
 
 export function parseExpenseFormData(formData: FormData): unknown {
   const fieldsJson = formData.get("fields");
@@ -35,5 +37,3 @@ export function parseExpenseFormData(formData: FormData): unknown {
     ),
   } as const;
 }
-
-const getReceiptKey = (index: number) => `receipt-${index}`;

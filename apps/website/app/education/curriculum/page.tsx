@@ -13,7 +13,6 @@ const SECTION_LINKS = [
 ] as const;
 
 const demoteHeadings = (content: string) => content.replace(/^(#{2,4})(\s)/gm, "#$1$2");
-
 const page: StaticPageContent = {
   title: "Curriculum",
   description:
@@ -26,7 +25,6 @@ const page: StaticPageContent = {
     demoteHeadings(STATIC_PAGES.curriculumYouthGroup.content),
   ].join("\n\n"),
 };
-
 export const metadata: Metadata = createStaticPageMetadata(page);
 
 export default function EducationCurriculumPage() {

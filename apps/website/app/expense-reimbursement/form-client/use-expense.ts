@@ -1,7 +1,7 @@
 import useActionForm from "@lib/hooks/use-action-form";
 import { submitExpense } from "./actions";
 import { createExpenseFormData } from "./data";
-import { type ExpenseFormInputs, ExpenseFormSchema } from "./types";
+import { type ExpenseFormInputs, ExpenseFormSchema } from "./form.client.types";
 
 export const emptyExpense = {
   date: "",
