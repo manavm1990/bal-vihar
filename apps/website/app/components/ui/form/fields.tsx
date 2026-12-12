@@ -165,11 +165,11 @@ export function Checkbox({ error, id, label, registration, value }: CheckboxProp
 }
 
 /**
- * Labelled single-file input. Reports the chosen `File` (not a `FileList`), so it pairs with React
- * Hook Form's `Controller` and a Valibot `file()` schema.
+ * Labelled single-file input. Reports the chosen `File` (not a `FileList`), to match a Valibot
+ * `file()` schema. In a React Hook Form form, use `FileController` instead.
  *
  * @example
- * <FileField label="Receipt" name="receipt" accept="image/jpeg,application/pdf" required onChange={field.onChange} />
+ * <FileField label="Receipt" name="receipt" accept="image/jpeg,application/pdf" required onChange={setReceipt} />
  */
 export function FileField({
   label,
@@ -311,27 +311,11 @@ export function Label({ htmlFor, required, children, ...props }: LabelProps) {
 
 /**
  * Labelled dropdown built on Radix Select, so the list matches the site and animates in and out.
- * It is controlled: pair it with React Hook Form's `Controller`. Options cannot have an empty
- * value; show a prompt with `placeholder` and start the field at `""`.
+ * It is controlled: in a React Hook Form form, use `SelectController` instead. Options cannot have
+ * an empty value; show a prompt with `placeholder` and start the field at `""`.
  *
  * @example
- * <Controller
- *   control={control}
- *   name="category"
- *   render={({ field, fieldState }) => (
- *     <Select
- *       id="category"
- *       label="Category"
- *       placeholder="Select a category…"
- *       options={categoryOptions}
- *       value={field.value}
- *       onValueChange={field.onChange}
- *       onBlur={field.onBlur}
- *       ref={field.ref}
- *       error={fieldState.error?.message}
- *     />
- *   )}
- * />
+ * <Select id="category" label="Category" options={categoryOptions} value={category} onValueChange={setCategory} />
  */
 export function Select({
   id,

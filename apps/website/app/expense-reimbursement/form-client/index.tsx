@@ -2,9 +2,10 @@
 
 import Button from "@components/ui/button";
 import ActionForm from "@components/ui/form";
-import { FieldError, FileField, FormField, Select } from "@components/ui/form/fields";
+import { FileController, SelectController } from "@components/ui/form/controllers";
+import { FieldError, FormField } from "@components/ui/form/fields";
 import { H2 } from "@components/ui/typography";
-import { Controller, useFieldArray } from "react-hook-form";
+import { useFieldArray } from "react-hook-form";
 import { EXPENSE_CATEGORIES, MAX_EXPENSES, RECEIPT_TYPES } from "./form.client.types";
 import useExpense, { emptyExpense } from "./use-expense";
 
@@ -122,23 +123,13 @@ export default function ExpenseForm() {
                   error={itemErrors?.description?.message}
                 />
 
-                <Controller
+                <SelectController
                   control={control}
                   name={`items.${index}.category`}
-                  render={({ field, fieldState }) => (
-                    <Select
-                      id={`items-${index}-category`}
-                      label="Category"
-                      required
-                      placeholder="Select a category…"
-                      options={categoryOptions}
-                      value={field.value}
-                      onValueChange={field.onChange}
-                      onBlur={field.onBlur}
-                      ref={field.ref}
-                      error={fieldState.error?.message}
-                    />
-                  )}
+                  label="Category"
+                  required
+                  placeholder="Select a category…"
+                  options={categoryOptions}
                 />
 
                 <FormField
@@ -147,23 +138,14 @@ export default function ExpenseForm() {
                   error={itemErrors?.comments?.message}
                 />
 
-                <Controller
+                <FileController
                   control={control}
                   name={`items.${index}.receipt`}
-                  render={({ field: receipt, fieldState }) => (
-                    <FileField
-                      label="Receipt"
-                      name={receipt.name}
-                      accept={receiptAccept}
-                      required
-                      className="sm:col-span-2"
-                      hint="JPG, PNG or PDF. All receipts together must be under 3.5 MB."
-                      error={fieldState.error?.message}
-                      ref={receipt.ref}
-                      onBlur={receipt.onBlur}
-                      onChange={receipt.onChange}
-                    />
-                  )}
+                  label="Receipt"
+                  accept={receiptAccept}
+                  required
+                  className="sm:col-span-2"
+                  hint="JPG, PNG or PDF. All receipts together must be under 3.5 MB."
                 />
               </div>
               {fields.length > 1 && (

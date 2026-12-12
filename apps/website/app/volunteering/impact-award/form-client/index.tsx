@@ -1,9 +1,9 @@
 "use client";
 
 import ActionForm from "@components/ui/form";
-import { Checkbox, FieldError, FileField, FormField, Select } from "@components/ui/form/fields";
+import { FileController, SelectController } from "@components/ui/form/controllers";
+import { Checkbox, FieldError, FormField } from "@components/ui/form/fields";
 import { H3 } from "@components/ui/typography";
-import { Controller } from "react-hook-form";
 import useAwardApplication from "./use-award-application";
 
 const AGE_GROUP_OPTIONS = [
@@ -75,42 +75,22 @@ export default function AwardApplicationForm() {
             error={errors.address?.message}
           />
 
-          <Controller
+          <SelectController
             control={control}
             name="ageGroup"
-            render={({ field, fieldState }) => (
-              <Select
-                id="age-group"
-                label="Age group"
-                required
-                placeholder="Select an age group…"
-                options={AGE_GROUP_OPTIONS}
-                value={field.value}
-                onValueChange={field.onChange}
-                onBlur={field.onBlur}
-                ref={field.ref}
-                error={fieldState.error?.message}
-              />
-            )}
+            label="Age group"
+            required
+            placeholder="Select an age group…"
+            options={AGE_GROUP_OPTIONS}
           />
 
-          <Controller
+          <SelectController
             control={control}
             name="grade"
-            render={({ field, fieldState }) => (
-              <Select
-                id="grade"
-                label="Current grade"
-                required
-                placeholder="Select a grade…"
-                options={GRADE_OPTIONS}
-                value={field.value}
-                onValueChange={field.onChange}
-                onBlur={field.onBlur}
-                ref={field.ref}
-                error={fieldState.error?.message}
-              />
-            )}
+            label="Current grade"
+            required
+            placeholder="Select a grade…"
+            options={GRADE_OPTIONS}
           />
         </div>
       </section>
@@ -182,54 +162,27 @@ export default function AwardApplicationForm() {
       <section className="space-y-5">
         <H3 size="sm">Your files</H3>
         <div className="grid grid-cols-1 gap-6">
-          <Controller
+          <FileController
             control={control}
             name="trackingLog"
-            render={({ field, fieldState }) => (
-              <FileField
-                label="Tracking log"
-                name={field.name}
-                accept="application/pdf,image/jpeg,image/png,.xlsx"
-                required
-                hint="PDF, JPG, PNG or Excel. All files together must be under 3.5 MB."
-                error={fieldState.error?.message}
-                ref={field.ref}
-                onBlur={field.onBlur}
-                onChange={field.onChange}
-              />
-            )}
+            label="Tracking log"
+            accept="application/pdf,image/jpeg,image/png,.xlsx"
+            required
+            hint="PDF, JPG, PNG or Excel. All files together must be under 3.5 MB."
           />
-          <Controller
+          <FileController
             control={control}
             name="signOffProof"
-            render={({ field, fieldState }) => (
-              <FileField
-                label="Sign-off emails for Bal Vihar hours"
-                name={field.name}
-                accept="application/pdf,image/jpeg,image/png,.xlsx"
-                hint="Save the emails as one PDF. See “Get your hours signed off” above."
-                error={fieldState.error?.message}
-                ref={field.ref}
-                onBlur={field.onBlur}
-                onChange={field.onChange}
-              />
-            )}
+            label="Sign-off emails for Bal Vihar hours"
+            accept="application/pdf,image/jpeg,image/png,.xlsx"
+            hint="Save the emails as one PDF. See “Get your hours signed off” above."
           />
-          <Controller
+          <FileController
             control={control}
             name="outsideProof"
-            render={({ field, fieldState }) => (
-              <FileField
-                label="Proof of hours outside Bal Vihar (if any)"
-                name={field.name}
-                accept="application/pdf,image/jpeg,image/png,.xlsx"
-                hint="Combine certificates and letters into one PDF."
-                error={fieldState.error?.message}
-                ref={field.ref}
-                onBlur={field.onBlur}
-                onChange={field.onChange}
-              />
-            )}
+            label="Proof of hours outside Bal Vihar (if any)"
+            accept="application/pdf,image/jpeg,image/png,.xlsx"
+            hint="Combine certificates and letters into one PDF."
           />
         </div>
       </section>

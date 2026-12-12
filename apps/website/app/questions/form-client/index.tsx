@@ -1,9 +1,9 @@
 "use client";
 
 import ActionForm from "@components/ui/form";
-import { FormField, Select } from "@components/ui/form/fields";
+import { SelectController } from "@components/ui/form/controllers";
+import { FormField } from "@components/ui/form/fields";
 import type { ContactReasonView } from "@lib/sanity/contact-reasons";
-import { Controller } from "react-hook-form";
 import useContact from "./use-contact";
 
 export default function ContactForm({ reasons }: { reasons: ContactReasonView[] }) {
@@ -52,22 +52,7 @@ export default function ContactForm({ reasons }: { reasons: ContactReasonView[] 
       />
 
       <div className="sm:col-span-2">
-        <Controller
-          control={control}
-          name="reason"
-          render={({ field, fieldState }) => (
-            <Select
-              id="reason"
-              label="I want to"
-              options={reasons}
-              value={field.value}
-              onValueChange={field.onChange}
-              onBlur={field.onBlur}
-              ref={field.ref}
-              error={fieldState.error?.message}
-            />
-          )}
-        />
+        <SelectController control={control} name="reason" label="I want to" options={reasons} />
       </div>
 
       <FormField

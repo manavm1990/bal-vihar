@@ -1,8 +1,8 @@
 "use client";
 
 import ActionForm from "@components/ui/form";
-import { FormField, Select } from "@components/ui/form/fields";
-import { Controller } from "react-hook-form";
+import { SelectController } from "@components/ui/form/controllers";
+import { FormField } from "@components/ui/form/fields";
 import { GRIEVANCE_ASSOCIATIONS } from "./form.client.types";
 import useGrievance from "./use-grievance";
 
@@ -36,23 +36,13 @@ export default function GrievanceForm() {
         {...register("email")}
         error={errors.email?.message}
       />
-      <Controller
+      <SelectController
         control={control}
         name="association"
-        render={({ field, fieldState }) => (
-          <Select
-            id="association"
-            label="Your association with Bal Vihar"
-            required
-            placeholder="Select one…"
-            options={associationOptions}
-            value={field.value}
-            onValueChange={field.onChange}
-            onBlur={field.onBlur}
-            ref={field.ref}
-            error={fieldState.error?.message}
-          />
-        )}
+        label="Your association with Bal Vihar"
+        required
+        placeholder="Select one…"
+        options={associationOptions}
       />
       <FormField
         label="Grievance against"
