@@ -14,10 +14,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-async function fetchPage(slug: string, options?: { stega?: boolean }) {
-  const result = await fetchSanityOrNull(PAGE_QUERY, "the page", { slug }, options);
+export async function generateStaticParams() {
+  const { data } = await sanityFetchStaticParams({ query: PAGES_QUERY });
+  const params = data.flatMap(({ slug }) => (slug ? [{ slug }] : []));
 
-  return result?.data ?? null;
+  // Cache Components rejects an empty list; this placeholder 404s.
+  return params.length ? params : ([{ slug: "no-page-yet" }] as const);
 }
 
 export async function generateMetadata({ params }: EditorPageProps) {
@@ -41,14 +43,6 @@ export async function generateMetadata({ params }: EditorPageProps) {
       description: page.description,
     },
   } as const;
-}
-
-export async function generateStaticParams() {
-  const { data } = await sanityFetchStaticParams({ query: PAGES_QUERY });
-  const params = data.flatMap(({ slug }) => (slug ? [{ slug }] : []));
-
-  // Cache Components rejects an empty list; this placeholder 404s.
-  return params.length ? params : ([{ slug: "no-page-yet" }] as const);
 }
 
 interface EditorPageProps {
@@ -103,4 +97,10 @@ function EventSummary({ event }: EventSummaryProps) {
       <Link href={`/calendar/${event._id}`}>{summary}</Link>
     </P>
   );
+}
+
+async function fetchPage(slug: string, options?: { stega?: boolean }) {
+  const result = await fetchSanityOrNull(PAGE_QUERY, "the page", { slug }, options);
+
+  return result?.data ?? null;
 }

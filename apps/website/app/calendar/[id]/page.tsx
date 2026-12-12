@@ -13,8 +13,10 @@ import { Suspense } from "react";
 
 const MAX_NOTE_LENGTH = 120;
 
-interface CalendarEventPageProps {
-  params: Promise<{ id: string }>;
+export async function generateStaticParams() {
+  const { data } = await sanityFetchStaticParams({ query: CALENDAR_EVENTS_QUERY });
+
+  return data.map(({ _id }) => ({ id: _id }));
 }
 
 export async function generateMetadata({ params }: CalendarEventPageProps): Promise<Metadata> {
@@ -44,10 +46,8 @@ export async function generateMetadata({ params }: CalendarEventPageProps): Prom
   } as const;
 }
 
-export async function generateStaticParams() {
-  const { data } = await sanityFetchStaticParams({ query: CALENDAR_EVENTS_QUERY });
-
-  return data.map(({ _id }) => ({ id: _id }));
+interface CalendarEventPageProps {
+  params: Promise<{ id: string }>;
 }
 
 export default function CalendarEventPage({ params }: CalendarEventPageProps) {

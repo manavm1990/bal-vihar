@@ -14,8 +14,10 @@ import { Suspense } from "react";
 
 const IMAGE_WIDTH = 960;
 
-interface PhotoPageProps {
-  params: Promise<{ slug: string; key: string }>;
+export async function generateStaticParams() {
+  const { data } = await sanityFetchStaticParams({ query: PHOTO_ALBUMS_QUERY });
+
+  return data.flatMap(({ slug, photoKeys }) => (photoKeys ?? []).map((key) => ({ slug, key })));
 }
 
 export async function generateMetadata({ params }: PhotoPageProps): Promise<Metadata> {
@@ -25,10 +27,8 @@ export async function generateMetadata({ params }: PhotoPageProps): Promise<Meta
   return createPhotoMetadata(album, findAlbumPhoto(album, key).index);
 }
 
-export async function generateStaticParams() {
-  const { data } = await sanityFetchStaticParams({ query: PHOTO_ALBUMS_QUERY });
-
-  return data.flatMap(({ slug, photoKeys }) => (photoKeys ?? []).map((key) => ({ slug, key })));
+interface PhotoPageProps {
+  params: Promise<{ slug: string; key: string }>;
 }
 
 export default function PhotoPage({ params }: PhotoPageProps) {
