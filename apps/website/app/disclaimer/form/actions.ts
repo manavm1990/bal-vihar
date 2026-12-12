@@ -1,7 +1,7 @@
 "use server";
 
 import { createFormAction } from "@lib/form";
-import { type DisclaimerFormInputs, DisclaimerFormSchema } from "./types";
+import { type DisclaimerFormInputs, DisclaimerFormSchema } from "./form.types";
 
 export const submitDisclaimer = createFormAction({
   schema: DisclaimerFormSchema,
