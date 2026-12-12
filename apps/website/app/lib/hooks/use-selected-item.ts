@@ -17,5 +17,5 @@ export default function useSelectedItem<T extends { key: string }>(items: readon
     setHasPicked(true);
   };
 
-  return { selected, select, fadeIn };
+  return { selected, select, fadeIn } as const;
 }
