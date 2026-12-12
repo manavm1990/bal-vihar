@@ -22,7 +22,7 @@ export const CALENDAR_EVENTS_QUERY = defineQuery(`*[_type == "calendarEvent"] | 
   time,
   description,
   isHighlighted,
-  "detailsSlug": *[_type == "page" && (event._ref == ^._id || "drafts." + event._ref == ^._id)][0].slug.current
+  "detailsSlug": *[_type == "page" && event._ref == ^._id][0].slug.current
 }`);
 
 export const CLASS_PAGE_QUERY = defineQuery(`*[_type == "classPage" && slug.current == $slug][0]{
