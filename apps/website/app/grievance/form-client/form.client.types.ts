@@ -1,4 +1,4 @@
-import { BaseFormSchema } from "@lib/form";
+import { BaseFormSchema, createRequiredText } from "@lib/form";
 import * as v from "valibot";
 
 export const GRIEVANCE_ASSOCIATIONS = ["Teacher", "Parent", "Volunteer", "Other"] as const;
@@ -15,11 +15,7 @@ export const GrievanceFormSchema = v.object({
     v.string(),
     v.picklist(GRIEVANCE_ASSOCIATIONS, "Please choose your association with Bal Vihar."),
   ),
-  grievanceAgainst: v.pipe(
-    v.string(),
-    v.trim(),
-    v.nonEmpty("Please enter who the grievance is against."),
-  ),
+  grievanceAgainst: createRequiredText("Please enter who the grievance is against."),
   message: BaseFormSchema.entries.message,
 });
 

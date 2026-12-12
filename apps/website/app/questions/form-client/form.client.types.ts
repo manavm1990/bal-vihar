@@ -2,8 +2,8 @@ import { BaseFormSchema, createRequiredText, PhoneSchema } from "@lib/form";
 import * as v from "valibot";
 
 const ContactFieldsSchema = v.object({
-  firstName: v.pipe(v.string(), v.trim(), v.nonEmpty("Please enter your first name.")),
-  lastName: v.pipe(v.string(), v.trim(), v.nonEmpty("Please enter your last name.")),
+  firstName: createRequiredText("Please enter your first name."),
+  lastName: createRequiredText("Please enter your last name."),
   phone: PhoneSchema,
   reason: createRequiredText("Please choose what you would like to do."),
 });

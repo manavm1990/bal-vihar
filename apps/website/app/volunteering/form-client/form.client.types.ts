@@ -1,4 +1,4 @@
-import { BaseFormSchema, PhoneSchema } from "@lib/form";
+import { BaseFormSchema, createRequiredText, PhoneSchema } from "@lib/form";
 import * as v from "valibot";
 
 export const VOLUNTEER_INTERESTS = [
@@ -12,7 +12,7 @@ export const VOLUNTEER_INTERESTS = [
 ] as const;
 
 export const VolunteerApplicationSchema = v.object({
-  name: v.pipe(v.string(), v.trim(), v.nonEmpty("Please enter your name.")),
+  name: createRequiredText("Please enter your name."),
   email: BaseFormSchema.entries.email,
   phone: PhoneSchema,
   interest: v.pipe(

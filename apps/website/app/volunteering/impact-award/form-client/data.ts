@@ -1,3 +1,4 @@
+import { createUploadFormData, parseUploadFields } from "@lib/form";
 import type { AwardApplicationInputs } from "./form.client.types";
 
 const documentKeys = ["trackingLog", "signOffProof", "outsideProof"] as const;
@@ -8,10 +9,8 @@ export function createAwardFormData({
   outsideProof,
   ...fields
 }: AwardApplicationInputs) {
-  const formData = new FormData();
+  const formData = createUploadFormData(fields);
   const documents = { trackingLog, signOffProof, outsideProof };
-
-  formData.set("fields", JSON.stringify(fields));
 
   for (const key of documentKeys) {
     const document = documents[key];
@@ -22,15 +21,7 @@ export function createAwardFormData({
 }
 
 export function parseAwardFormData(formData: FormData): unknown {
-  const fieldsJson = formData.get("fields");
-  if (typeof fieldsJson !== "string") return null;
-
-  let fields: unknown;
-  try {
-    fields = JSON.parse(fieldsJson);
-  } catch {
-    return null;
-  }
+  const fields = parseUploadFields(formData);
 
   if (typeof fields !== "object" || fields === null) return fields;
 

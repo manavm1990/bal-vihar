@@ -1,6 +1,8 @@
 import * as v from "valibot";
 import isMobilePhone from "validator/lib/isMobilePhone";
 
+const FIELDS_KEY = "fields";
+
 export const BaseFormSchema = v.object({
   email: v.pipe(
     v.string(),
@@ -59,3 +61,21 @@ export const createFormAction =
               : getSuccessMessage,
         } as const);
   };
+
+export function createUploadFormData(fields: unknown) {
+  const formData = new FormData();
+  formData.set(FIELDS_KEY, JSON.stringify(fields));
+
+  return formData;
+}
+
+export function parseUploadFields(formData: FormData): unknown {
+  const fieldsJson = formData.get(FIELDS_KEY);
+  if (typeof fieldsJson !== "string") return null;
+
+  try {
+    return JSON.parse(fieldsJson);
+  } catch {
+    return null;
+  }
+}

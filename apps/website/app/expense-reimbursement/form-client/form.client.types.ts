@@ -1,4 +1,4 @@
-import { BaseFormSchema, PhoneSchema } from "@lib/form";
+import { BaseFormSchema, createRequiredText, PhoneSchema } from "@lib/form";
 import * as v from "valibot";
 
 export const EXPENSE_CATEGORIES = [
@@ -73,11 +73,11 @@ const ExpenseItemSchema = v.pipe(
 );
 
 export const ExpenseFormSchema = v.object({
-  name: v.pipe(v.string(), v.trim(), v.nonEmpty("Please enter your full name.")),
+  name: createRequiredText("Please enter your full name."),
   email: BaseFormSchema.entries.email,
   phone: PhoneSchema,
-  address: v.pipe(v.string(), v.trim(), v.nonEmpty("Please enter your street address.")),
-  cityStateZip: v.pipe(v.string(), v.trim(), v.nonEmpty("Please enter your city, state and zip.")),
+  address: createRequiredText("Please enter your street address."),
+  cityStateZip: createRequiredText("Please enter your city, state and zip."),
   items: v.pipe(
     v.array(ExpenseItemSchema),
     v.minLength(1, "Please add at least one expense."),
