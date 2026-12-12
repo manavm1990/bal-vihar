@@ -9,14 +9,14 @@ import { PHOTO_ALBUM_QUERY, PHOTO_ALBUMS_QUERY } from "./queries";
 
 const LINK_PREVIEW_SIZE = { width: 1200, height: 630 };
 
-export type AlbumPhoto = Omit<RawPhoto, "alt"> & { alt: string; path: string; shareHref: string };
+type AlbumPhoto = Omit<RawPhoto, "alt"> & { alt: string; path: string; shareHref: string };
 type AlbumResult = WithSchoolYear<NonNullable<PHOTO_ALBUM_QUERY_RESULT>>;
 
 interface FetchPhotoAlbumOptions {
   stega?: boolean;
 }
 
-export interface PhotoAlbum extends Omit<AlbumResult, "photos"> {
+interface PhotoAlbum extends Omit<AlbumResult, "photos"> {
   description: string;
   path: string;
   photos: AlbumPhoto[];

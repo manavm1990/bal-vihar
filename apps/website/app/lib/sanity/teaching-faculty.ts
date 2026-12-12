@@ -20,7 +20,7 @@ export interface FacultyGroup {
   teams: FacultyTeam[];
 }
 
-export interface FacultyPerson extends DirectoryPerson {
+interface FacultyPerson extends DirectoryPerson {
   isBackup: boolean;
 }
 

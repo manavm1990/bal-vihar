@@ -3,20 +3,15 @@ import type { PortableText } from "next-sanity";
 import type { ComponentProps } from "react";
 import type { POLICIES_QUERY_RESULT } from "sanity.types";
 
-export interface NumberedPolicySection {
-  number: number;
-  section: PolicySectionView;
-}
-
 export type PolicyBody = ComponentProps<typeof PortableText>["value"];
 
-export interface PolicyCallToAction {
+interface PolicyCallToAction {
   text: string | null;
   label: string;
   href: string;
 }
 
-export interface PolicyItemView {
+interface PolicyItemView {
   key: string;
   title: string;
   body: PolicyBody;
@@ -31,7 +26,7 @@ export interface PolicySectionView {
   items: PolicyItemView[];
 }
 
-export interface PoliciesView {
+interface PoliciesView {
   intro: string;
   sections: PolicySectionView[];
 }

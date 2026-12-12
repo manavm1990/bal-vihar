@@ -12,7 +12,7 @@ const TIER_LEVELS = [
 ] as const;
 export const TO_BE_ANNOUNCED = "To be announced";
 
-export interface AwardContact {
+interface AwardContact {
   name: string;
   role: string | null;
   email: string | null;
@@ -96,7 +96,7 @@ function getTiers(tiers: ImpactAwardData["tiers"] | undefined): AwardTier[] {
   });
 }
 
-export const getImpactAward = (data: IMPACT_AWARD_QUERY_RESULT | undefined): ImpactAwardView => ({
+const getImpactAward = (data: IMPACT_AWARD_QUERY_RESULT | undefined): ImpactAwardView => ({
   year: clean(data?.awardYear),
   dates: {
     trackingStart: clean(data?.dates?.trackingStart),
