@@ -82,6 +82,20 @@ const createPhotoWhatsAppShareUrl = ({ schoolYear, title }: AlbumResult, path: s
     `${SITE_URL}${path}`,
   ]);
 
+const describeAlbum = ({
+  schoolYear,
+  photoCount,
+}: {
+  schoolYear: string | null;
+  photoCount: number | null;
+}) =>
+  [
+    schoolYear ? `School year ${schoolYear}` : null,
+    `${photoCount ?? 0} ${photoCount === 1 ? "photo" : "photos"}`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
 const getAlbumPath = (slug: string) => `/photos/${stegaClean(slug)}`;
 
 const getLinkPreviewImageUrl = (photo: AlbumPhoto) =>
@@ -120,20 +134,6 @@ export function createPhotoMetadata(album: PhotoAlbum | null, index: number): Me
     photo,
   );
 }
-
-export const describeAlbum = ({
-  schoolYear,
-  photoCount,
-}: {
-  schoolYear: string | null;
-  photoCount: number | null;
-}) =>
-  [
-    schoolYear ? `School year ${schoolYear}` : null,
-    `${photoCount ?? 0} ${photoCount === 1 ? "photo" : "photos"}`,
-  ]
-    .filter(Boolean)
-    .join(" · ");
 
 export async function fetchPhotoAlbum(slug: string, options?: FetchPhotoAlbumOptions) {
   const result = await fetchSanityOrNull(PHOTO_ALBUM_QUERY, "the photo gallery", { slug }, options);

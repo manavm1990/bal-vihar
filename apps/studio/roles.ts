@@ -26,7 +26,7 @@ export const DEMO_VIEWS = {
   volunteers: { title: "Volunteer coordinator", person: { role: "volunteers" } },
 } as const satisfies Record<string, { title: string; person: Person }>;
 
-export const ROLES = {
+const ROLES = {
   bVision: ["impactAward"],
   communications: ["calendar", "faqs", "notice", "pages", "quickLinks"],
   education: ["adminTeam", "classes", "faculty"],
@@ -53,7 +53,7 @@ export const SECTION_IDS = [
   "quickLinks",
 ] as const;
 
-export const SECTION_TYPES = {
+const SECTION_TYPES = {
   adminTeam: ["volunteersList"],
   banners: ["photoGallery"],
   calendar: ["calendarEvent", "spreadsheetImport"],

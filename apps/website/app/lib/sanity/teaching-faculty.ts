@@ -93,6 +93,8 @@ function createPerson(person: SanityPerson | null, isBackup = false): FacultyPer
       };
 }
 
+const formatSubject = (subject: string) => (subject === "Teachers" ? "Youth" : subject);
+
 const getAssistantCredits = (assistants: FacultyAssistant[], label: string): Credit[] =>
   assistants.map(({ name, level }) => ({
     kind: "assistant",
@@ -196,5 +198,3 @@ export function getTeachingFacultyView(
     directory: buildDirectory(groups, programs),
   };
 }
-
-export const formatSubject = (subject: string) => (subject === "Teachers" ? "Youth" : subject);
