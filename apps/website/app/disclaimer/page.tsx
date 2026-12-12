@@ -5,17 +5,17 @@ import { BASE_TITLE } from "@lib/constants";
 import type { Metadata } from "next";
 import DisclaimerForm from "./form/client";
 
-const pageTitle = "Disclaimer Form";
+const TITLE = "Disclaimer Form";
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${TITLE}`,
   description:
     "Parent consent and liability disclaimer for Bal Vihar of St. Louis school activities.",
 };
 
 export default function DisclaimerPage() {
   return (
-    <Article title={pageTitle} className="md:columns-1">
+    <Article title={TITLE} className="md:columns-1">
       <div className="grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-12">
         <div className="space-y-3 text-sm sm:text-base">
           <P>
