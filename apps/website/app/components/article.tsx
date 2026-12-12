@@ -1,14 +1,15 @@
+import { cn } from "@lib/utils";
 import PagePhoto from "./page-photo";
-import type { TextColumnsProps } from "./text-columns";
-import TextColumns from "./text-columns";
 import { H1, LeadP } from "./ui/typography";
 
-interface ArticleProps extends TextColumnsProps {
+interface ArticleProps {
   title: string;
   subtitle?: string;
   photoPath?: string;
   intro?: React.ReactNode;
   outro?: React.ReactNode;
+  children: React.ReactNode;
+  className?: string;
 }
 
 export default function Article({
@@ -26,7 +27,14 @@ export default function Article({
       {subtitle && <LeadP>{subtitle}</LeadP>}
       <PagePhoto path={photoPath} />
       {intro}
-      <TextColumns className={className}>{children}</TextColumns>
+      <div
+        className={cn(
+          "columns-1 space-y-6 py-4 md:columns-2 md:gap-x-12 [&_p]:text-pretty [&_section]:break-inside-avoid-column",
+          className,
+        )}
+      >
+        {children}
+      </div>
       {outro}
     </article>
   );
