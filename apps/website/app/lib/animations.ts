@@ -1,3 +1,5 @@
+import type { MotionNodeOptions } from "motion/react";
+
 const HORIZONTAL_REVEAL_BASE = {
   initial: {
     width: 0,
@@ -24,7 +26,7 @@ export const BOUNCE_ROTATE = {
       times: [0, 0.7, 1],
     },
   },
-} as const;
+} satisfies MotionNodeOptions;
 
 export const FADE = {
   initial: { opacity: 0 },
@@ -58,14 +60,18 @@ export const FADE_IN_SCALE = {
 export const FADE_SCALE = {
   initial: { opacity: 0, scale: 0.95 },
   animate: { opacity: 1, scale: 1 },
-  exit: { opacity: 0, scale: 0.95, y: 20 },
-  transition: {
-    duration: 0.2,
-    ease: "easeOut",
-    exit: {
+  exit: {
+    opacity: 0,
+    scale: 0.95,
+    y: 20,
+    transition: {
       duration: 0.15,
       ease: "easeIn",
     },
+  },
+  transition: {
+    duration: 0.2,
+    ease: "easeOut",
   },
 } as const;
 
@@ -145,10 +151,13 @@ export const SLIDE_FROM_LEFT = {
 } as const;
 
 export const SPRING_LAYOUT = {
-  layout: {
-    type: "spring",
-    bounce: 0.2,
-    duration: 0.3,
+  layout: true,
+  transition: {
+    layout: {
+      type: "spring",
+      bounce: 0.2,
+      duration: 0.3,
+    },
   },
 } as const;
 
