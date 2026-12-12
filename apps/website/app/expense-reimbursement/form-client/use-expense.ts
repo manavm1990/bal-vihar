@@ -22,7 +22,7 @@ const defaultValues: ExpenseFormInputs = {
 export default function useExpense() {
   return useActionForm({
     schema: ExpenseFormSchema,
-    defaultValues: defaultValues,
+    defaultValues,
     action: (values) => submitExpense(createExpenseFormData(values)),
   });
 }
