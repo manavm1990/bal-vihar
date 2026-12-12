@@ -1,8 +1,8 @@
 "use client";
 
 import { Card } from "@components/ui/card";
-import { FieldError, FormField, FormSubmit } from "@components/ui/form/fields";
-import FormSuccess from "@components/ui/form/success";
+import ActionForm from "@components/ui/form";
+import { FieldError, FormField } from "@components/ui/form/fields";
 import { H2, H3, MutedP } from "@components/ui/typography";
 import { motion, useReducedMotion } from "motion/react";
 import type { UseFormRegister } from "react-hook-form";
@@ -10,43 +10,34 @@ import { VOLUNTEER_INTERESTS, type VolunteerApplicationInputs } from "./form.cli
 import useVolunteerApplication from "./use-volunteer-application";
 
 export default function VolunteerApplicationForm() {
-  const { register, errors, onSubmit, isPending, successMessage, errorMessage } =
-    useVolunteerApplication();
+  const { register, errors, formProps } = useVolunteerApplication();
   const shouldReduceMotion = useReducedMotion();
-
-  if (successMessage)
-    return (
-      <Card className="overflow-hidden">
-        <TricolorBand />
-        <div className="p-5 sm:p-8">
-          <FormSuccess title="Thank you for volunteering!" message={successMessage} />
-        </div>
-      </Card>
-    );
 
   return (
     <Card className="overflow-hidden">
       <TricolorBand />
-      <form noValidate onSubmit={onSubmit} aria-busy={isPending} className="space-y-8 p-5 sm:p-8">
-        <header className="space-y-2">
-          <H2 variant="plain" size="sm">
-            Tell us how you would like to help
-          </H2>
-          <MutedP>
-            Fields marked{" "}
-            <span aria-hidden="true" className="text-destructive">
-              *
-            </span>
-            <span className="sr-only">with an asterisk</span> are required.
-          </MutedP>
-        </header>
-
-        <fieldset
-          disabled={isPending}
-          className="min-w-0 space-y-10 lg:grid lg:grid-cols-2 lg:gap-x-16 lg:space-y-0"
+      <div className="space-y-8 p-5 sm:p-8">
+        {!formProps.successMessage && (
+          <header className="space-y-2">
+            <H2 variant="plain" size="sm">
+              Tell us how you would like to help
+            </H2>
+            <MutedP>
+              Fields marked{" "}
+              <span aria-hidden="true" className="text-destructive">
+                *
+              </span>
+              <span className="sr-only">with an asterisk</span> are required.
+            </MutedP>
+          </header>
+        )}
+        <ActionForm
+          {...formProps}
+          variant="columns"
+          legend="Volunteer application"
+          submitLabel="Submit application"
+          successTitle="Thank you for volunteering!"
         >
-          <legend className="sr-only">Volunteer application</legend>
-
           <motion.section className="space-y-5" {...getRevealProps(0, shouldReduceMotion)}>
             <StepHeading number="01" title="About you" />
             <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-1">
@@ -88,15 +79,8 @@ export default function VolunteerApplicationForm() {
               error={errors.comments?.message}
             />
           </motion.section>
-        </fieldset>
-
-        <FormSubmit
-          label="Submit application"
-          pendingLabel="Submitting…"
-          isPending={isPending}
-          error={errorMessage}
-        />
-      </form>
+        </ActionForm>
+      </div>
     </Card>
   );
 }

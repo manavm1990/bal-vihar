@@ -52,9 +52,11 @@ export default function useActionForm<Values extends FieldValues, Parsed>({
     register,
     control,
     errors,
-    onSubmit,
-    isPending,
-    successMessage: result?.success ? result.message : undefined,
-    errorMessage: result && !result.success ? result.message : undefined,
+    formProps: {
+      onSubmit,
+      isPending,
+      successMessage: result?.success ? result.message : undefined,
+      errorMessage: result && !result.success ? result.message : undefined,
+    },
   } as const;
 }
