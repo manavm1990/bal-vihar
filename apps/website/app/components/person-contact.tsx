@@ -1,3 +1,4 @@
+import { P, TextLink } from "@components/ui/typography";
 import type { DirectoryPerson } from "@lib/sanity/directory";
 
 interface PersonContactProps {
@@ -7,23 +8,26 @@ interface PersonContactProps {
 export default function PersonContact({ person }: PersonContactProps) {
   return (
     <div className="min-w-0 space-y-0.5">
-      <p className="font-semibold">
+      <P className="font-semibold">
         {person.name}
         {person.isBackup && (
           <span className="bg-muted text-muted-foreground ml-2 rounded px-2 py-0.5 text-xs font-normal">
             Backup
           </span>
         )}
-      </p>
+      </P>
       {person.email && (
-        <a className="block w-fit max-w-full text-sm break-all" href={`mailto:${person.email}`}>
+        <TextLink
+          className="block w-fit max-w-full text-sm break-all"
+          href={`mailto:${person.email}`}
+        >
           {person.email}
-        </a>
+        </TextLink>
       )}
       {person.phone && (
-        <a className="block w-fit text-sm" href={`tel:${getDialableNumber(person.phone)}`}>
+        <TextLink className="block w-fit text-sm" href={`tel:${getDialableNumber(person.phone)}`}>
           {person.phone}
-        </a>
+        </TextLink>
       )}
     </div>
   );

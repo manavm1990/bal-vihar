@@ -1,4 +1,5 @@
 import Article from "@components/article";
+import PersonContact from "@components/person-contact";
 import { H2, MutedP, P, Ul } from "@components/ui/typography";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { VOLUNTEERS_LIST_QUERY } from "@lib/sanity/queries";
@@ -47,18 +48,8 @@ function VolunteerContact({ member }: VolunteerContactProps) {
   const { email, phone } = getVolunteerContactLinks(member.email, member.phone);
 
   return !member.name ? null : (
-    <li className="min-w-0 space-y-1">
-      <span className="font-semibold">{member.name}</span>
-      {email ? (
-        <a className="block w-fit max-w-full break-all" href={`mailto:${email}`}>
-          {email}
-        </a>
-      ) : null}
-      {phone ? (
-        <a className="block w-fit" href={`tel:${phone.replace(/[ ()-]/g, "")}`}>
-          {phone}
-        </a>
-      ) : null}
+    <li className="min-w-0">
+      <PersonContact person={{ email, name: member.name, phone }} />
     </li>
   );
 }
