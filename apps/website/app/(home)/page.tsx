@@ -111,7 +111,7 @@ export default async function HomePage() {
       </aside>
       <Stats />
       <section className="space-y-4 lg:col-start-1">
-        <h2 className="text-secondary text-3xl font-semibold tracking-tight">A typical Sunday</h2>
+        <H2 variant="plain">A typical Sunday</H2>
         <TypicalSunday />
       </section>
       <LearningPillars />
@@ -140,12 +140,13 @@ function Intro() {
         </Button>
       </div>
       <div className="space-y-2">
-        <p
+        <Eyebrow
           id="audience-links-title"
-          className="text-secondary text-xs font-semibold tracking-[0.2em] uppercase sm:text-sm"
+          variant="secondary"
+          className="tracking-[0.2em] sm:text-sm"
         >
           I am a...
-        </p>
+        </Eyebrow>
         <Ul
           variant="unstyled"
           aria-labelledby="audience-links-title"
