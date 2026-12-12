@@ -1,6 +1,6 @@
 import type { SearchDocument } from "./search";
 
-export type AlgoliaSearchRecord = ReturnType<typeof createRecordWithText>;
+type AlgoliaSearchRecord = ReturnType<typeof createRecordWithText>;
 
 const createRecordWithText = (document: SearchDocument, text: string) => ({
   objectID: document.id,

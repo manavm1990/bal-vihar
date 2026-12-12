@@ -2,7 +2,7 @@ export interface MenuNavigationItem extends NavigationSubItem {
   menu: string;
 }
 
-export interface NavigationItem {
+interface NavigationItem {
   name: string;
   link: string;
   align?: "right";
