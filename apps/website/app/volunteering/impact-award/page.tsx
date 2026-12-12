@@ -1,4 +1,5 @@
 import ContentSection from "@components/content-section";
+import SectionNav from "@components/section-nav";
 import {
   Accordion,
   AccordionContent,
@@ -50,12 +51,12 @@ import {
 
 const pageTitle = "B-VISION Impact Award";
 const SECTIONS = [
-  { id: "who-can-apply", label: "Who can apply" },
-  { id: "your-year", label: "Your award year" },
-  { id: "awards", label: "Hours and awards" },
-  { id: "hours", label: "How hours count" },
-  { id: "tools", label: "Tracking sheet" },
-  { id: "apply", label: "Apply" },
+  { href: "#who-can-apply", title: "Who can apply" },
+  { href: "#your-year", title: "Your award year" },
+  { href: "#awards", title: "Hours and awards" },
+  { href: "#hours", title: "How hours count" },
+  { href: "#tools", title: "Tracking sheet" },
+  { href: "#apply", title: "Apply" },
 ] as const;
 
 const tierVariants = cva("flex flex-col gap-4 rounded-lg border border-t-8 p-4 shadow-sm", {
@@ -92,7 +93,12 @@ export default async function ImpactAwardPage() {
           believe in the cause, and Bal Vihar will recognize your hours.
         </P>
         <QuickFacts award={award} />
-        <SectionNav hasDownloads={award.downloads.length > 0} />
+        <SectionNav
+          label="On this page"
+          links={SECTIONS.filter(
+            (section) => award.downloads.length > 0 || section.href !== "#tools",
+          )}
+        />
       </header>
 
       <Eligibility dates={award.dates} />
@@ -329,29 +335,6 @@ function QuickFacts({ award }: QuickFactsProps) {
         )}
       </div>
     </div>
-  );
-}
-
-interface SectionNavProps {
-  hasDownloads: boolean;
-}
-
-function SectionNav({ hasDownloads }: SectionNavProps) {
-  return (
-    <nav aria-label="On this page">
-      <Ul variant="unstyled" className="flex flex-wrap gap-2">
-        {SECTIONS.filter((section) => hasDownloads || section.id !== "tools").map((section) => (
-          <li key={section.id}>
-            <a
-              href={`#${section.id}`}
-              className="border-border text-navy-600 hover:bg-accent hover:text-primary-ink inline-block rounded-full border px-4 py-1.5 text-sm font-medium hover:no-underline"
-            >
-              {section.label}
-            </a>
-          </li>
-        ))}
-      </Ul>
-    </nav>
   );
 }
 
