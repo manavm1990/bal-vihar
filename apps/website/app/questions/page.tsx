@@ -1,4 +1,4 @@
-import { PolicyText } from "@components/policy-section";
+import RichText from "@components/rich-text";
 import {
   Accordion,
   AccordionContent,
@@ -145,7 +145,7 @@ function Faq({ faqs }: { faqs: FaqItemView[] }) {
               <AccordionItem key={faq.key} value={faq.key}>
                 <AccordionTrigger>{faq.question}</AccordionTrigger>
                 <AccordionContent>
-                  <PolicyText value={faq.answer} />
+                  <RichText value={faq.answer} />
                 </AccordionContent>
               </AccordionItem>
             ))}

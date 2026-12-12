@@ -1,4 +1,4 @@
-import { PolicySectionBody } from "@components/policy-section";
+import PolicySection from "@components/policy-section";
 import StaticContentPage from "@components/static-content-page";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { getPolicySection } from "@lib/sanity/policies";
@@ -18,7 +18,7 @@ export default async function EducationPage() {
     <StaticContentPage page={page} photoPath="/education">
       {policies && (
         <div className="[&_h5]:mt-2 [&_ul]:my-2">
-          <PolicySectionBody {...policies} />
+          <PolicySection {...policies} />
         </div>
       )}
     </StaticContentPage>

@@ -1,6 +1,6 @@
 import PolicySection from "@components/policy-section";
 import SectionNav from "@components/section-nav";
-import { H1, LeadP, MutedP } from "@components/ui/typography";
+import { H1, H3, LeadP, MutedP } from "@components/ui/typography";
 import { PAGE_DESCRIPTIONS } from "@lib/page-descriptions";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { getPolicies } from "@lib/sanity/policies";
@@ -34,7 +34,10 @@ export default async function PoliciesProceduresPage() {
       />
 
       {sections.map((section, index) => (
-        <PolicySection key={section.key} number={index + 1} section={section} />
+        <section key={section.key} id={section.slug} className="scroll-mt-6 space-y-4">
+          <H3>{`${index + 1}.0 ${section.title}`}</H3>
+          <PolicySection number={index + 1} section={section} />
+        </section>
       ))}
     </div>
   );

@@ -6,42 +6,9 @@ import {
 } from "@components/ui/accordion";
 import { Button } from "@components/ui/button";
 import { Card, CardContent } from "@components/ui/card";
-import { Em, H3, H5, P, Strong, Table, Ul } from "@components/ui/typography";
-import type { PolicyBody, PolicySectionView } from "@lib/sanity/policies";
+import type { PolicySectionView } from "@lib/sanity/policies";
 import Link from "next/link";
-import { PortableText } from "next-sanity";
-import type { ComponentProps } from "react";
-import SmartLink from "./smart-link";
-
-interface PolicyTableValue {
-  headers?: string[];
-  rows?: { cells?: string[] }[];
-  footer?: string;
-}
-
-const policyTextComponents: ComponentProps<typeof PortableText>["components"] = {
-  block: {
-    normal: ({ children }) => <P>{children}</P>,
-    h5: ({ children }) => <H5>{children}</H5>,
-  },
-  list: {
-    bullet: ({ children }) => <Ul>{children}</Ul>,
-  },
-  listItem: {
-    bullet: ({ children }) => <li>{children}</li>,
-  },
-  marks: {
-    strong: ({ children }) => <Strong>{children}</Strong>,
-    em: ({ children }) => <Em>{children}</Em>,
-    link: ({ children, value }) => (
-      <SmartLink href={String(value?.href ?? "")}>{children}</SmartLink>
-    ),
-  },
-  types: {
-    // The schema's `policyTable` object guarantees this shape; Portable Text types `value` as `any`.
-    policyTable: ({ value }) => <PolicyTable table={value as PolicyTableValue} />,
-  },
-};
+import RichText from "./rich-text";
 
 interface PolicySectionProps {
   number: number;
@@ -49,20 +16,11 @@ interface PolicySectionProps {
 }
 
 export default function PolicySection({ number, section }: PolicySectionProps) {
-  return (
-    <section id={section.slug} className="scroll-mt-6 space-y-4">
-      <H3>{`${number}.0 ${section.title}`}</H3>
-      <PolicySectionBody number={number} section={section} />
-    </section>
-  );
-}
-
-export function PolicySectionBody({ number, section }: PolicySectionProps) {
   const { callToAction } = section;
 
   return (
     <div className="space-y-4">
-      <PolicyText value={section.intro} />
+      <RichText value={section.intro} />
 
       <Accordion
         type="single"
@@ -73,7 +31,7 @@ export function PolicySectionBody({ number, section }: PolicySectionProps) {
           <AccordionItem key={item.key} value={item.key}>
             <AccordionTrigger>{`${number}.${index + 1} ${item.title}`}</AccordionTrigger>
             <AccordionContent className="space-y-3 pr-4 sm:pr-12">
-              <PolicyText value={item.body} />
+              <RichText value={item.body} />
             </AccordionContent>
           </AccordionItem>
         ))}
@@ -93,26 +51,4 @@ export function PolicySectionBody({ number, section }: PolicySectionProps) {
       )}
     </div>
   );
-}
-
-interface PolicyTableProps {
-  table: PolicyTableValue;
-}
-
-function PolicyTable({ table }: PolicyTableProps) {
-  return (
-    <Table
-      headers={table.headers ?? []}
-      rows={(table.rows ?? []).map((row) => row.cells ?? [])}
-      footer={table.footer}
-    />
-  );
-}
-
-interface PolicyTextProps {
-  value: PolicyBody;
-}
-
-export function PolicyText({ value }: PolicyTextProps) {
-  return <PortableText value={value} components={policyTextComponents} />;
 }
