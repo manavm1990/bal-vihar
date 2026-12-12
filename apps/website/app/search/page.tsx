@@ -1,5 +1,6 @@
 import Article from "@components/article";
 import Highlighted from "@components/highlighted";
+import LinkCard from "@components/link-card";
 import { Button } from "@components/ui/button";
 import { CONTROL_CLASS, Label } from "@components/ui/form/fields";
 import { MutedP, P, Ul } from "@components/ui/typography";
@@ -89,10 +90,7 @@ async function SearchResults({ searchParams }: SearchPageProps) {
           <Ul variant="unstyled" className="space-y-3">
             {results.map(({ document, title, snippet }) => (
               <li key={document.id}>
-                <Link
-                  href={document.href}
-                  className="bg-background hover:bg-primary-50 focus-visible:ring-ring block rounded-lg border p-4 shadow-sm hover:no-underline focus-visible:ring-2 focus-visible:outline-none"
-                >
+                <LinkCard href={document.href}>
                   <MutedP className="text-sm">{document.section}</MutedP>
                   <span className="text-secondary block text-lg font-semibold">
                     <Highlighted parts={title} />
@@ -102,7 +100,7 @@ async function SearchResults({ searchParams }: SearchPageProps) {
                       <Highlighted parts={snippet} />
                     </MutedP>
                   )}
-                </Link>
+                </LinkCard>
               </li>
             ))}
           </Ul>

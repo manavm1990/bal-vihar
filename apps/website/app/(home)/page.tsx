@@ -1,4 +1,5 @@
 import EventCard from "@components/event-card";
+import LinkCard from "@components/link-card";
 import { SanityImage } from "@components/sanity-image";
 import TypicalSunday from "@components/typical-sunday";
 import { Button } from "@components/ui/button";
@@ -154,13 +155,10 @@ function Intro() {
         >
           {AUDIENCE_LINKS.map((audience) => (
             <li key={audience.title} className="list-none">
-              <Link
-                href={audience.href}
-                className="bg-background hover:bg-primary-50 focus-visible:ring-ring flex h-full min-h-28 flex-col rounded-lg border p-4 shadow-sm transition-colors hover:no-underline focus-visible:ring-2 focus-visible:outline-none"
-              >
+              <LinkCard href={audience.href} className="flex h-full min-h-28 flex-col">
                 <span className="text-secondary text-base font-semibold">{audience.title}</span>
                 <span className="text-foreground mt-2 text-sm">{audience.description}</span>
-              </Link>
+              </LinkCard>
             </li>
           ))}
         </Ul>
@@ -292,13 +290,10 @@ function QuickLinks({ links }: QuickLinksProps) {
       <Ul variant="unstyled" className="grid gap-3 sm:grid-cols-2">
         {links.map((link) => (
           <li key={link._key}>
-            <Link
-              href={link.href}
-              className="bg-background hover:bg-primary-50 focus-visible:ring-ring block h-full min-h-14 rounded-lg border p-4 shadow-sm hover:no-underline focus-visible:ring-2 focus-visible:outline-none"
-            >
+            <LinkCard href={link.href} className="h-full min-h-14">
               <span className="text-secondary block text-lg font-semibold">{link.title}</span>
               {link.text ? <MutedP className="text-sm">{link.text}</MutedP> : null}
-            </Link>
+            </LinkCard>
           </li>
         ))}
       </Ul>
