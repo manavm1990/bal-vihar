@@ -12,29 +12,29 @@ interface Area {
   note?: string;
 }
 
-const LEFT_COLUMN: readonly Area[] = [
+const BOTTOM_ROW = [
+  { name: "Library" },
+  { name: "Y4 community service" },
+  { name: "Parents’ lounge" },
+] as const;
+
+const LEFT_COLUMN = [
   { id: "room-6", name: "Room 6" },
   { id: "room-5", name: "Room 5" },
   { id: "room-4", name: "Room 4" },
   { id: "room-3", name: "Room 3" },
   { id: "room-2", name: "Room 2" },
   { id: "room-1", name: "Room 1", note: "Y3" },
-];
+] as const;
 
-const RIGHT_COLUMN: readonly Area[] = [
+const RIGHT_COLUMN = [
   { id: "room-9", name: "Room 9" },
   { name: "Teachers’ lounge" },
   { id: "room-10", name: "Room 10" },
   { id: "room-11", name: "Room 11" },
   { id: "room-12", name: "Room 12", note: "Y2" },
   { id: "room-13", name: "Room 13", note: "Y1" },
-];
-
-const BOTTOM_ROW: readonly Area[] = [
-  { name: "Library" },
-  { name: "Y4 community service" },
-  { name: "Parents’ lounge" },
-];
+] as const;
 
 const NAMED_AREAS: readonly Area[] = [
   ...LEFT_COLUMN,
