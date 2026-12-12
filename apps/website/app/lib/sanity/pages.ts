@@ -2,7 +2,7 @@ import { HEADER_MENUS } from "@bv/schemas/route-config";
 import type { MenuNavigationItem } from "@components/header/navs/constants";
 import { type StegaBranded, stegaClean } from "@sanity/client/stega";
 import type { PAGES_QUERY_RESULT } from "sanity.types";
-import { chicagoToday } from "./map-calendar-events";
+import { chicagoToday } from "./maps/calendar";
 
 type CurrentPage = Pick<MenuPage, "endsOn" | "slug">;
 type MenuPage = PAGES_QUERY_RESULT[number];

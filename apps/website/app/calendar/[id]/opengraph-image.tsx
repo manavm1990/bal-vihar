@@ -1,7 +1,7 @@
 import { BASE_TITLE, ORGANIZATION_LEGAL_NAME } from "@lib/constants";
 import { COLORS, logoSrc } from "@lib/og-image";
 import { fetchCalendarEvent } from "@lib/sanity/calendar-event";
-import { formatCalendarEventMeta } from "@lib/sanity/map-calendar-events";
+import { formatCalendarEventMeta } from "@lib/sanity/maps/calendar";
 import { ImageResponse } from "next/og";
 import DefaultImage, { contentType, alt as defaultAlt, size } from "../../opengraph-image";
 

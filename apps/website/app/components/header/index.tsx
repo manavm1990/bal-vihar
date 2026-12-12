@@ -8,8 +8,8 @@ import {
   formatCalendarDate,
   getUpcomingCalendarEvents,
   mapCalendarEvents,
-} from "@lib/sanity/map-calendar-events";
-import { type HomeNotice, mapHomePage } from "@lib/sanity/map-home-page";
+} from "@lib/sanity/maps/calendar";
+import { type HomeNotice, mapHomePage } from "@lib/sanity/maps/home";
 import { getMenuPages } from "@lib/sanity/pages";
 import { CALENDAR_EVENTS_QUERY, HOME_PAGE_QUERY, PAGES_QUERY } from "@lib/sanity/queries";
 import Image from "next/image";

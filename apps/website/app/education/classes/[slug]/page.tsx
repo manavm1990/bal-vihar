@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@components/ui/card";
 import { H2, LeadP, MutedP, P, Small, Strong, Ul } from "@components/ui/typography";
 import { BASE_TITLE } from "@lib/constants";
 import { fetchSanityOrNull, sanityFetchStaticParams } from "@lib/sanity/fetch";
-import { formatCalendarDate } from "@lib/sanity/map-calendar-events";
+import { formatCalendarDate } from "@lib/sanity/maps/calendar";
 import { CLASS_PAGE_QUERY, CLASS_PAGES_QUERY } from "@lib/sanity/queries";
 import { stegaClean } from "@sanity/client/stega";
 import type { Metadata } from "next";

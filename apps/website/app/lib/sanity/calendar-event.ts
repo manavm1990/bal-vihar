@@ -1,5 +1,5 @@
 import { fetchSanityOrNull } from "./fetch";
-import { mapCalendarEvents } from "./map-calendar-events";
+import { mapCalendarEvents } from "./maps/calendar";
 import { CALENDAR_EVENTS_QUERY } from "./queries";
 
 export async function fetchCalendarEvent(id: string, options?: { stega?: boolean }) {

@@ -1,7 +1,7 @@
 import { type StegaBranded, stegaClean } from "@sanity/client/stega";
 import type { CALENDAR_EVENTS_QUERY_RESULT } from "sanity.types";
-import { SITE_URL } from "../constants";
-import { createWhatsAppShareUrl } from "../share";
+import { SITE_URL } from "../../constants";
+import { createWhatsAppShareUrl } from "../../share";
 
 export type CalendarEvent = Omit<CalendarRow, "date" | "detailsSlug" | "eventType"> & {
   date: string;

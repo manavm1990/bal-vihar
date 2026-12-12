@@ -5,7 +5,7 @@ import { MutedP, Ul } from "@components/ui/typography";
 import { getCachedNow } from "@lib/clock";
 import { BASE_TITLE } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
-import { getUpcomingCalendarEvents, mapCalendarEvents } from "@lib/sanity/map-calendar-events";
+import { getUpcomingCalendarEvents, mapCalendarEvents } from "@lib/sanity/maps/calendar";
 import { CALENDAR_EVENTS_QUERY } from "@lib/sanity/queries";
 import type { Metadata } from "next";
 

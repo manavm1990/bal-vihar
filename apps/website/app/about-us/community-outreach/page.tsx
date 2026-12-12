@@ -3,7 +3,7 @@ import StaticContentPage from "@components/static-content-page";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@components/ui/card";
 import { H5, MutedP, Ul } from "@components/ui/typography";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
-import { type GalleryPhoto, mapPhotoGallery } from "@lib/sanity/map-photo-gallery";
+import { type GalleryPhoto, mapPhotoGallery } from "@lib/sanity/maps/gallery";
 import { PHOTO_GALLERY_QUERY } from "@lib/sanity/queries";
 import { createStaticPageMetadata, STATIC_PAGES } from "@lib/static-page-content";
 

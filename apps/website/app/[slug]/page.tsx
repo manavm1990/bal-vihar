@@ -5,7 +5,7 @@ import { MutedP, P } from "@components/ui/typography";
 import { getCachedNow } from "@lib/clock";
 import { BASE_TITLE } from "@lib/constants";
 import { fetchSanityOrNull, sanityFetchStaticParams } from "@lib/sanity/fetch";
-import { formatCalendarDate } from "@lib/sanity/map-calendar-events";
+import { formatCalendarDate } from "@lib/sanity/maps/calendar";
 import { isPageCurrent } from "@lib/sanity/pages";
 import { PAGE_QUERY, PAGES_QUERY } from "@lib/sanity/queries";
 import { stegaClean } from "@sanity/client/stega";

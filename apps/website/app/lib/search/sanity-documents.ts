@@ -12,7 +12,7 @@ import {
   type CalendarEvent,
   formatCalendarEventMeta,
   mapCalendarEvents,
-} from "../sanity/map-calendar-events";
+} from "../sanity/maps/calendar";
 import { getCurrentPages } from "../sanity/pages";
 import { getPolicies, type PolicySectionView } from "../sanity/policies";
 import { extractText } from "../sanity/portable-text";

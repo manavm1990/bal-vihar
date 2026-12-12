@@ -1,5 +1,5 @@
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
-import { mapPhotoGallery } from "@lib/sanity/map-photo-gallery";
+import { mapPhotoGallery } from "@lib/sanity/maps/gallery";
 import { PHOTO_GALLERY_QUERY } from "@lib/sanity/queries";
 import SanityImage from "./sanity-image";
 

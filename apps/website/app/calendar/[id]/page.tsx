@@ -4,7 +4,7 @@ import { MutedP } from "@components/ui/typography";
 import { BASE_TITLE } from "@lib/constants";
 import { fetchCalendarEvent } from "@lib/sanity/calendar-event";
 import { sanityFetchStaticParams } from "@lib/sanity/fetch";
-import { formatCalendarEventMeta } from "@lib/sanity/map-calendar-events";
+import { formatCalendarEventMeta } from "@lib/sanity/maps/calendar";
 import { CALENDAR_EVENTS_QUERY } from "@lib/sanity/queries";
 import type { Metadata } from "next";
 import Link from "next/link";

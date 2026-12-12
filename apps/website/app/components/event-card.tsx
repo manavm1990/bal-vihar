@@ -7,7 +7,7 @@ import {
   createCalendarEventShareUrl,
   formatCalendarDate,
   formatCalendarEventMeta,
-} from "@lib/sanity/map-calendar-events";
+} from "@lib/sanity/maps/calendar";
 import { cn } from "@lib/utils";
 import { CalendarIcon, Cross2Icon, Share1Icon } from "@radix-ui/react-icons";
 import Link from "next/link";

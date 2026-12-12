@@ -1,7 +1,7 @@
 import { createImageUrlBuilder } from "@sanity/image-url";
 import type { PAGE_QUERY_RESULT, PHOTO_ALBUM_QUERY_RESULT } from "sanity.types";
 import { dataset, projectId } from "./env";
-import type { GalleryPhoto } from "./map-photo-gallery";
+import type { GalleryPhoto } from "./maps/gallery";
 
 export type SanityImageValue =
   | NonNullable<GalleryPhoto["image"]>

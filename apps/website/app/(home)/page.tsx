@@ -12,9 +12,9 @@ import {
   type CalendarEvent,
   getUpcomingCalendarEvents,
   mapCalendarEvents,
-} from "@lib/sanity/map-calendar-events";
-import { mapQuickLinks } from "@lib/sanity/map-home-page";
-import { type GalleryPhoto, mapPhotoGallery } from "@lib/sanity/map-photo-gallery";
+} from "@lib/sanity/maps/calendar";
+import { type GalleryPhoto, mapPhotoGallery } from "@lib/sanity/maps/gallery";
+import { mapQuickLinks } from "@lib/sanity/maps/home";
 import {
   CALENDAR_EVENTS_QUERY,
   HOME_PAGE_QUERY,
