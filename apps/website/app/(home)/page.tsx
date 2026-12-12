@@ -2,7 +2,7 @@ import EventCard from "@components/event-card";
 import { SanityImage } from "@components/sanity-image";
 import TypicalSunday from "@components/typical-sunday";
 import { Button } from "@components/ui/button";
-import { Bq, Eyebrow, H1, H2, LeadP, MutedP, P } from "@components/ui/typography";
+import { Bq, Eyebrow, H1, H2, LeadP, MutedP, P, Ul } from "@components/ui/typography";
 import { getCachedNow } from "@lib/clock";
 import { REGISTRATION_URL } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
@@ -146,7 +146,8 @@ function Intro() {
         >
           I am a...
         </p>
-        <ul
+        <Ul
+          variant="unstyled"
           aria-labelledby="audience-links-title"
           className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
         >
@@ -161,7 +162,7 @@ function Intro() {
               </Link>
             </li>
           ))}
-        </ul>
+        </Ul>
       </div>
       <Bq>{MISSION}</Bq>
     </section>
@@ -249,7 +250,7 @@ function PhotoStrip({ photos }: PhotoStripProps) {
   return photos.length === 0 ? null : (
     <section className="space-y-4 lg:col-start-1">
       <H2 variant="plain">Around Bal Vihar</H2>
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <Ul variant="unstyled" className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {photos.map((photo) => (
           <li key={photo._key}>
             <Link
@@ -271,7 +272,7 @@ function PhotoStrip({ photos }: PhotoStripProps) {
             </Link>
           </li>
         ))}
-      </ul>
+      </Ul>
       <Link href="/photos" className="inline-block font-semibold">
         More photos
       </Link>
@@ -287,7 +288,7 @@ function QuickLinks({ links }: QuickLinksProps) {
   return links.length === 0 ? null : (
     <section className="space-y-4 lg:col-start-1">
       <H2 variant="plain">Find it fast</H2>
-      <ul className="grid gap-3 sm:grid-cols-2">
+      <Ul variant="unstyled" className="grid gap-3 sm:grid-cols-2">
         {links.map((link) => (
           <li key={link._key}>
             <Link
@@ -299,7 +300,7 @@ function QuickLinks({ links }: QuickLinksProps) {
             </Link>
           </li>
         ))}
-      </ul>
+      </Ul>
     </section>
   );
 }
@@ -330,13 +331,13 @@ function UpcomingEvents({ events }: UpcomingEventsProps) {
       {events.length === 0 ? (
         <MutedP>No upcoming events are scheduled right now.</MutedP>
       ) : (
-        <ul className="space-y-3">
+        <Ul variant="unstyled" className="space-y-3">
           {events.map((event) => (
             <li key={event._id}>
               <EventCard event={event} />
             </li>
           ))}
-        </ul>
+        </Ul>
       )}
       <Link href="/calendar" className="inline-block font-semibold">
         Full calendar

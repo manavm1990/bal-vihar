@@ -2,7 +2,7 @@
 
 import Highlighted from "@components/highlighted";
 import { Button } from "@components/ui/button";
-import { Eyebrow, MutedP } from "@components/ui/typography";
+import { Eyebrow, MutedP, Ul } from "@components/ui/typography";
 import { SEARCH_SUGGESTIONS } from "@lib/search/constants";
 import type { SearchHit } from "@lib/search/find-results";
 import { cn } from "@lib/utils";
@@ -182,7 +182,7 @@ function Results({ query, hits, hasFailed, isPending, onSelect }: ResultsProps) 
 
       {hits.length === 0 ? null : (
         <>
-          <ul className="space-y-0.5">
+          <Ul variant="unstyled" className="space-y-0.5">
             {hits.map((hit) => (
               <li key={hit.id}>
                 <Link
@@ -202,7 +202,7 @@ function Results({ query, hits, hasFailed, isPending, onSelect }: ResultsProps) 
                 </Link>
               </li>
             ))}
-          </ul>
+          </Ul>
 
           <Link
             href={`/search?q=${encodeURIComponent(query)}`}
@@ -226,7 +226,7 @@ function Suggestions({ onSelect }: SuggestionsProps) {
   return (
     <div className="space-y-2">
       <Eyebrow>Popular searches</Eyebrow>
-      <ul className="flex flex-wrap gap-2">
+      <Ul variant="unstyled" className="flex flex-wrap gap-2">
         {SEARCH_SUGGESTIONS.map((suggestion) => (
           <li key={suggestion}>
             <Link
@@ -238,7 +238,7 @@ function Suggestions({ onSelect }: SuggestionsProps) {
             </Link>
           </li>
         ))}
-      </ul>
+      </Ul>
     </div>
   );
 }

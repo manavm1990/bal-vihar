@@ -2,7 +2,7 @@ import Article from "@components/article";
 import Highlighted from "@components/highlighted";
 import { Button } from "@components/ui/button";
 import { CONTROL_CLASS, Label } from "@components/ui/form/fields";
-import { MutedP, P } from "@components/ui/typography";
+import { MutedP, P, Ul } from "@components/ui/typography";
 import { BASE_TITLE } from "@lib/constants";
 import { SEARCH_SUGGESTIONS } from "@lib/search/constants";
 import { findResults } from "@lib/search/find-results";
@@ -86,7 +86,7 @@ async function SearchResults({ searchParams }: SearchPageProps) {
           <MutedP role="status">
             {results.length === 1 ? "1 result" : `${results.length} results`} for “{query}”
           </MutedP>
-          <ul className="space-y-3">
+          <Ul variant="unstyled" className="space-y-3">
             {results.map(({ document, title, snippet }) => (
               <li key={document.id}>
                 <Link
@@ -105,7 +105,7 @@ async function SearchResults({ searchParams }: SearchPageProps) {
                 </Link>
               </li>
             ))}
-          </ul>
+          </Ul>
         </>
       )}
     </div>
@@ -116,7 +116,7 @@ function SearchSuggestions() {
   return (
     <div className="space-y-2">
       <MutedP>Not sure what to type? Try one of these:</MutedP>
-      <ul className="flex flex-wrap gap-2">
+      <Ul variant="unstyled" className="flex flex-wrap gap-2">
         {SEARCH_SUGGESTIONS.map((suggestion) => (
           <li key={suggestion}>
             <Button asChild variant="outline" size="sm">
@@ -124,7 +124,7 @@ function SearchSuggestions() {
             </Button>
           </li>
         ))}
-      </ul>
+      </Ul>
     </div>
   );
 }

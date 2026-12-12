@@ -165,7 +165,7 @@ interface DownloadsProps {
 function Downloads({ downloads }: DownloadsProps) {
   return downloads.length === 0 ? null : (
     <ContentSection id="tools" title="Tracking sheet and templates" className="space-y-4">
-      <ul className="bg-background divide-y rounded-lg border shadow-sm">
+      <Ul variant="unstyled" className="bg-background divide-y rounded-lg border shadow-sm">
         {downloads.map((item) => (
           <li key={item.href}>
             <a
@@ -184,7 +184,7 @@ function Downloads({ downloads }: DownloadsProps) {
             </a>
           </li>
         ))}
-      </ul>
+      </Ul>
     </ContentSection>
   );
 }
@@ -339,7 +339,7 @@ interface SectionNavProps {
 function SectionNav({ hasDownloads }: SectionNavProps) {
   return (
     <nav aria-label="On this page">
-      <ul className="flex flex-wrap gap-2">
+      <Ul variant="unstyled" className="flex flex-wrap gap-2">
         {SECTIONS.filter((section) => hasDownloads || section.id !== "tools").map((section) => (
           <li key={section.id}>
             <a
@@ -350,7 +350,7 @@ function SectionNav({ hasDownloads }: SectionNavProps) {
             </a>
           </li>
         ))}
-      </ul>
+      </Ul>
     </nav>
   );
 }

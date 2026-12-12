@@ -142,7 +142,7 @@ function PageCards({ cards }: PageCardsProps) {
   const items = (cards.cards ?? []).filter((card) => card.title);
 
   return items.length === 0 ? null : (
-    <ul className="grid gap-4 sm:grid-cols-2">
+    <Ul variant="unstyled" className="grid gap-4 sm:grid-cols-2">
       {items.map((card) => (
         <li key={card._key} className="min-w-0">
           <InfoCard title={card.title ?? ""}>
@@ -155,7 +155,7 @@ function PageCards({ cards }: PageCardsProps) {
           </InfoCard>
         </li>
       ))}
-    </ul>
+    </Ul>
   );
 }
 

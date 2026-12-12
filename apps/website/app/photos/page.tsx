@@ -1,7 +1,7 @@
 import Article from "@components/article";
 import { SanityImage } from "@components/sanity-image";
 import { Card, CardContent } from "@components/ui/card";
-import { MutedP, P } from "@components/ui/typography";
+import { MutedP, P, Ul } from "@components/ui/typography";
 import { BASE_TITLE } from "@lib/constants";
 import { fetchPhotoAlbums, type PhotoAlbumSummary } from "@lib/sanity/photo-albums";
 import type { Metadata } from "next";
@@ -29,13 +29,13 @@ export default async function PhotosPage() {
             Highlights from Bal Vihar events and service projects. Pick a gallery to see all of its
             photos.
           </P>
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Ul variant="unstyled" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {albums.map((album) => (
               <li key={album._id}>
                 <AlbumCard album={album} />
               </li>
             ))}
-          </ul>
+          </Ul>
         </div>
       )}
     </Article>

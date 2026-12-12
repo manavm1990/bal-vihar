@@ -1,6 +1,6 @@
 import { SanityImage } from "@components/sanity-image";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@components/ui/card";
-import { H5, MutedP } from "@components/ui/typography";
+import { H5, MutedP, Ul } from "@components/ui/typography";
 import type { GalleryPhoto } from "@lib/sanity/map-photo-gallery";
 
 interface PhotoGridProps {
@@ -23,13 +23,13 @@ export function PhotoGrid({
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent>
-        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <Ul variant="unstyled" className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {withImages.map((item) => (
             <li key={item._key}>
               <PhotoCard item={item} />
             </li>
           ))}
-        </ul>
+        </Ul>
       </CardContent>
     </Card>
   );

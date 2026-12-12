@@ -7,6 +7,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import Image, { type StaticImageData } from "next/image";
 import { type KeyboardEvent, useCallback, useSyncExternalStore } from "react";
 import { Button } from "../button";
+import { Ul } from "../typography";
 import useImageGallery from "./use-image-gallery";
 
 interface GalleryImageBase {
@@ -51,7 +52,7 @@ export default function ImageGallery({ images, label }: ImageGalleryProps) {
 
   return (
     <>
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+      <Ul variant="unstyled" className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
         {images.map((image, position) => (
           <li key={getImageKey(image)}>
             <button
@@ -74,7 +75,7 @@ export default function ImageGallery({ images, label }: ImageGalleryProps) {
             </button>
           </li>
         ))}
-      </ul>
+      </Ul>
       <dialog
         ref={dialogRef}
         aria-label={label}

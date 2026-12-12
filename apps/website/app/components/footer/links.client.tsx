@@ -1,5 +1,6 @@
 "use client";
 
+import { Ul } from "@components/ui/typography";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -19,13 +20,16 @@ export default function Links() {
   const pathname = usePathname();
 
   return (
-    <ul className="[&_a]:text-navy-200 hover:[&_a]:text-primary flex flex-wrap gap-x-4 gap-y-2 text-xs">
+    <Ul
+      variant="unstyled"
+      className="[&_a]:text-navy-200 hover:[&_a]:text-primary flex flex-wrap gap-x-4 gap-y-2 text-xs"
+    >
       {filterLinks(pathname).map((link) => (
         <li key={link.href}>
           <Link href={link.href}>{link.label}</Link>
         </li>
       ))}
-    </ul>
+    </Ul>
   );
 }
 

@@ -1,7 +1,7 @@
 import Article from "@components/article";
 import EventCard from "@components/event-card";
 import { Card, CardContent } from "@components/ui/card";
-import { MutedP } from "@components/ui/typography";
+import { MutedP, Ul } from "@components/ui/typography";
 import { getCachedNow } from "@lib/clock";
 import { BASE_TITLE } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
@@ -43,12 +43,12 @@ async function CalendarEvents() {
   ) : upcoming.length === 0 ? (
     <MutedP>No upcoming events are scheduled right now.</MutedP>
   ) : (
-    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+    <Ul variant="unstyled" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
       {upcoming.map((event) => (
         <li key={event._id} className="min-w-0">
           <EventCard event={event} />
         </li>
       ))}
-    </ul>
+    </Ul>
   );
 }

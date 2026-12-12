@@ -1,3 +1,5 @@
+import { Ul } from "@components/ui/typography";
+
 interface SectionNavLink {
   href: string;
   title: string;
@@ -11,7 +13,7 @@ interface SectionNavProps {
 export default function SectionNav({ label, links }: SectionNavProps) {
   return (
     <nav aria-label={label}>
-      <ul className="flex flex-wrap gap-2">
+      <Ul variant="unstyled" className="flex flex-wrap gap-2">
         {links.map((link) => (
           <li key={link.href}>
             <a
@@ -22,7 +24,7 @@ export default function SectionNav({ label, links }: SectionNavProps) {
             </a>
           </li>
         ))}
-      </ul>
+      </Ul>
     </nav>
   );
 }
