@@ -17,11 +17,11 @@ interface GalleryImageBase {
   shareHref?: string;
 }
 
-export interface GalleryImage extends GalleryImageBase {
+interface GalleryImage extends GalleryImageBase {
   src: StaticImageData;
 }
 
-export interface GalleryPhoto extends GalleryImageBase {
+interface GalleryPhoto extends GalleryImageBase {
   image: SanityImageValue;
 }
 
