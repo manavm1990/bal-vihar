@@ -7,16 +7,16 @@ import Link from "next/link";
 import { Suspense } from "react";
 import ExpenseForm from "./form-client";
 
-const pageTitle = "Expense Reimbursement";
+const TITLE = "Expense Reimbursement";
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${TITLE}`,
   description: "Submit an expense for reimbursement from Bal Vihar of St. Louis.",
 };
 
 export default function ExpenseReimbursementPage() {
   return (
-    <Article title={pageTitle} className="md:columns-1">
+    <Article title={TITLE} className="md:columns-1">
       <P>
         Parents and volunteers who buy goods or services for approved Bal Vihar activities can
         submit the expense here. Please read the{" "}
