@@ -1,4 +1,3 @@
-import { draftMode } from "next/headers";
 import type { QueryParams } from "next-sanity";
 import {
   type DynamicFetchOptions,
@@ -41,8 +40,15 @@ async function fetchSanityResult<const QueryString extends string>(
   params: QueryParams = {},
   { stega = true }: FetchOptions = {},
 ) {
-  const { isEnabled: isDraftMode } = await draftMode();
-  const dynamic = isDraftMode ? await getDynamicFetchOptions() : publishedOptions;
+  const dynamic = await getDynamicFetchOptions();
 
   return fetchCachedSanity(query, params, { ...dynamic, stega: dynamic.stega && stega });
 }
+
+export const sanityFetchStaticParams = <const QueryString extends string>({
+  query,
+  params = {},
+}: {
+  query: QueryString;
+  params?: QueryParams;
+}) => fetchCachedSanity(query, params, publishedOptions);

@@ -1,5 +1,4 @@
 import { cookies, draftMode } from "next/headers";
-import type { QueryParams } from "next-sanity";
 import { defineLive, type LivePerspective, resolvePerspectiveFromCookies } from "next-sanity/live";
 import { client } from "./client";
 import { apiVersion, sanityReadToken } from "./env";
@@ -28,24 +27,4 @@ export async function getDynamicFetchOptions(): Promise<DynamicFetchOptions> {
     perspective: (await resolvePerspectiveFromCookies({ cookies: await cookies() })) ?? "drafts",
     stega: true,
   } as const;
-}
-
-export async function sanityFetchStaticParams<const QueryString extends string>({
-  query,
-  params = {},
-}: {
-  query: QueryString;
-  params?: QueryParams;
-}) {
-  "use cache";
-
-  const { data } = await sanityFetch({
-    query,
-    params,
-    perspective: "published",
-    stega: false,
-    tags: [sanityContentTag],
-  });
-
-  return { data } as const;
 }

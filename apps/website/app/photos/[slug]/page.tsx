@@ -1,7 +1,7 @@
 import Article from "@components/article";
 import ImageGallery from "@components/ui/image-gallery";
 import { MutedP } from "@components/ui/typography";
-import { sanityFetchStaticParams } from "@lib/sanity/live";
+import { sanityFetchStaticParams } from "@lib/sanity/fetch";
 import { createAlbumMetadata, fetchPhotoAlbum } from "@lib/sanity/photo-albums";
 import { PHOTO_ALBUMS_QUERY } from "@lib/sanity/queries";
 import type { Metadata } from "next";
