@@ -2,7 +2,7 @@
 
 import { createFormAction } from "@lib/form";
 import { parseAwardFormData } from "./data";
-import { AwardApplicationSchema } from "./types";
+import { AwardApplicationSchema } from "./form.client.types";
 
 export const submitAwardApplication = createFormAction({
   schema: AwardApplicationSchema,

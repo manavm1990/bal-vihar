@@ -15,7 +15,7 @@ import { H1, H3, LeadP, P, Ul } from "@components/ui/typography";
 import { BASE_TITLE } from "@lib/constants";
 import type { Metadata } from "next";
 import Link from "next/link";
-import VolunteerApplicationForm from "./form/client";
+import VolunteerApplicationForm from "./form-client";
 
 const pageTitle = "Volunteering";
 

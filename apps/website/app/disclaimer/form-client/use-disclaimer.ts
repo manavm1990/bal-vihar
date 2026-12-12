@@ -1,6 +1,6 @@
 import useActionForm from "@lib/hooks/use-action-form";
 import { submitDisclaimer } from "./actions";
-import { DisclaimerFormSchema } from "./form.types";
+import { DisclaimerFormSchema } from "./form.client.types";
 
 const defaultValues = {
   address: "",

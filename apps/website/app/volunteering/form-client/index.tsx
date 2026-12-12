@@ -6,7 +6,7 @@ import FormSuccess from "@components/ui/form/success";
 import { H2, H3, MutedP } from "@components/ui/typography";
 import { motion, useReducedMotion } from "motion/react";
 import type { UseFormRegister } from "react-hook-form";
-import { VOLUNTEER_INTERESTS, type VolunteerApplicationInputs } from "./types";
+import { VOLUNTEER_INTERESTS, type VolunteerApplicationInputs } from "./form.client.types";
 import useVolunteerApplication from "./use-volunteer-application";
 
 export default function VolunteerApplicationForm() {

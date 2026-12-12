@@ -33,7 +33,7 @@ import {
 import { cn } from "@lib/utils";
 import { cva } from "class-variance-authority";
 import type { Metadata } from "next";
-import AwardApplicationForm from "./form/client";
+import AwardApplicationForm from "./form-client";
 import {
   AWARD_AGE_GROUP_NOTE,
   type AwardStep,

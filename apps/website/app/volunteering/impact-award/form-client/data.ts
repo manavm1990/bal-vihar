@@ -1,4 +1,4 @@
-import type { AwardApplicationInputs } from "./types";
+import type { AwardApplicationInputs } from "./form.client.types";
 
 const documentKeys = ["trackingLog", "signOffProof", "outsideProof"] as const;
 

@@ -18,7 +18,7 @@ import { stegaClean } from "@sanity/client/stega";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { FAQPage, WithContext } from "schema-dts";
-import ContactForm from "./form/client";
+import ContactForm from "./form-client";
 
 const pageTitle = "Questions & Contact";
 

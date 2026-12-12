@@ -1,7 +1,7 @@
 import useActionForm from "@lib/hooks/use-action-form";
 import { submitAwardApplication } from "./actions";
 import { createAwardFormData } from "./data";
-import { AwardApplicationSchema } from "./types";
+import { AwardApplicationSchema } from "./form.client.types";
 
 export default function useAwardApplication() {
   return useActionForm({

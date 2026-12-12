@@ -11,7 +11,7 @@ import {
   Tailwind,
   Text,
 } from "@react-email/components";
-import type { ContactFormInputs } from "./types";
+import type { ContactFormInputs } from "./form.client.types";
 
 export default function EmailTemplate({
   firstName,

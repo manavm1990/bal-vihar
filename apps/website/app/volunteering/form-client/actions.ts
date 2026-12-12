@@ -1,7 +1,7 @@
 "use server";
 
 import { createFormAction } from "@lib/form";
-import { type VolunteerApplicationInputs, VolunteerApplicationSchema } from "./types";
+import { type VolunteerApplicationInputs, VolunteerApplicationSchema } from "./form.client.types";
 
 export const submitVolunteerApplication = createFormAction({
   schema: VolunteerApplicationSchema,

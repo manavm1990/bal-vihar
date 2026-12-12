@@ -1,6 +1,6 @@
 import useActionForm from "@lib/hooks/use-action-form";
 import { submitVolunteerApplication } from "./actions";
-import { VolunteerApplicationSchema } from "./types";
+import { VolunteerApplicationSchema } from "./form.client.types";
 
 const defaultValues = {
   name: "",
