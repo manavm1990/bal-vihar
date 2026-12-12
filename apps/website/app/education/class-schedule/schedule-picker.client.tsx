@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@components/ui/button";
+import Button from "@components/ui/button";
 import { H2, H3, MutedP, Ol } from "@components/ui/typography";
 import useSelectedItem from "@lib/hooks/use-selected-item";
 import { cn } from "@lib/utils";

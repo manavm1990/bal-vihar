@@ -6,7 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@components/ui/accordion";
-import { Button } from "@components/ui/button";
+import Button from "@components/ui/button";
 import { Card, CardContent } from "@components/ui/card";
 import { ExternalIcon } from "@components/ui/icons";
 import {

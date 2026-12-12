@@ -12,7 +12,7 @@ interface SanityImageProps {
   fill?: boolean;
 }
 
-export function SanityImage({
+export default function SanityImage({
   value,
   fallbackAlt = "",
   width = 800,

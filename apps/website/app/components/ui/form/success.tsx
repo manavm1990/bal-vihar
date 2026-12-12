@@ -10,7 +10,7 @@ interface FormSuccessProps {
   message: string;
 }
 
-export function FormSuccess({ title, message }: FormSuccessProps) {
+export default function FormSuccess({ title, message }: FormSuccessProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (

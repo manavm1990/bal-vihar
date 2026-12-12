@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@components/ui/button";
+import Button from "@components/ui/button";
 import { usePathname } from "next/navigation";
 import { useVisualEditingEnvironment } from "next-sanity/hooks";
 
@@ -8,7 +8,7 @@ import { useVisualEditingEnvironment } from "next-sanity/hooks";
  * Lets editors leave draft preview and see the published site again.
  * Hidden inside the Presentation iframe (Studio already owns that chrome).
  */
-export function DisableDraftMode() {
+export default function DisableDraftMode() {
   const environment = useVisualEditingEnvironment();
   const pathname = usePathname();
 

@@ -4,7 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@components/ui/accordion";
-import { Button } from "@components/ui/button";
+import Button from "@components/ui/button";
 import { Card, CardContent } from "@components/ui/card";
 import type { PolicySectionView } from "@lib/sanity/policies";
 import Link from "next/link";

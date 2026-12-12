@@ -4,7 +4,7 @@ import useSelectedItem from "@lib/hooks/use-selected-item";
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import PageSection from "./page-section";
-import { Button } from "./ui/button";
+import Button from "./ui/button";
 
 interface Option {
   key: string;

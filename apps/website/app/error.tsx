@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@components/ui/button";
+import Button from "@components/ui/button";
 import { H1, LeadP, MutedP } from "@components/ui/typography";
 import Link from "next/link";
 

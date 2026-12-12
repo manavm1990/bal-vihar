@@ -6,7 +6,7 @@ import { ChevronLeftIcon, ChevronRightIcon, Cross2Icon, Share1Icon } from "@radi
 import useEmblaCarousel from "embla-carousel-react";
 import Image, { type StaticImageData } from "next/image";
 import { type KeyboardEvent, useCallback, useSyncExternalStore } from "react";
-import { Button } from "../button";
+import Button from "../button";
 import { Ul } from "../typography";
 import useImageGallery from "./use-image-gallery";
 

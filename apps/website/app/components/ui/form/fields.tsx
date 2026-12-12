@@ -9,7 +9,7 @@ import type {
   TextareaHTMLAttributes,
 } from "react";
 import type { UseFormRegisterReturn } from "react-hook-form";
-import { Button } from "../button";
+import Button from "../button";
 import { CheckIcon, ChevronDownIcon } from "../icons";
 import { MutedP } from "../typography";
 

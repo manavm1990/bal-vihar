@@ -1,4 +1,4 @@
-import { Button } from "@components/ui/button";
+import Button from "@components/ui/button";
 import { H1, LeadP } from "@components/ui/typography";
 import { BASE_TITLE } from "@lib/constants";
 import type { Metadata } from "next";

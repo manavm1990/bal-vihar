@@ -1,6 +1,6 @@
 import Article from "@components/article";
-import { SanityImage } from "@components/sanity-image";
-import { Button } from "@components/ui/button";
+import SanityImage from "@components/sanity-image";
+import Button from "@components/ui/button";
 import { MutedP } from "@components/ui/typography";
 import type { SanityImageValue } from "@lib/sanity/image";
 import { sanityFetchStaticParams } from "@lib/sanity/live";

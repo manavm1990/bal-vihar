@@ -1,4 +1,4 @@
-import { DisableDraftMode } from "@components/disable-draft-mode";
+import DisableDraftMode from "@components/disable-draft-mode";
 import Footer from "@components/footer";
 import Header from "@components/header";
 import { BASE_TITLE, DESCRIPTION, ORGANIZATION_LEGAL_NAME, SITE_URL } from "@lib/constants";

@@ -11,7 +11,7 @@ import {
 import { cn } from "@lib/utils";
 import { CalendarIcon, Cross2Icon, Share1Icon } from "@radix-ui/react-icons";
 import Link from "next/link";
-import { Button } from "./ui/button";
+import Button from "./ui/button";
 import { Card } from "./ui/card";
 import { H2, MutedP, P } from "./ui/typography";
 

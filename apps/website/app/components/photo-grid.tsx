@@ -1,4 +1,4 @@
-import { SanityImage } from "@components/sanity-image";
+import SanityImage from "@components/sanity-image";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@components/ui/card";
 import { H5, MutedP, Ul } from "@components/ui/typography";
 import type { GalleryPhoto } from "@lib/sanity/map-photo-gallery";
@@ -9,7 +9,7 @@ interface PhotoGridProps {
   description?: string;
 }
 
-export function PhotoGrid({
+export default function PhotoGrid({
   items,
   title = "Community photos",
   description = "Highlights from Bal Vihar events and service projects.",

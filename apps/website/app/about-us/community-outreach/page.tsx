@@ -1,4 +1,4 @@
-import { PhotoGrid } from "@components/photo-grid";
+import PhotoGrid from "@components/photo-grid";
 import StaticContentPage from "@components/static-content-page";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { mapPhotoGallery } from "@lib/sanity/map-photo-gallery";

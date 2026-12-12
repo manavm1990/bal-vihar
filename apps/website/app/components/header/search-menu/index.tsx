@@ -1,7 +1,7 @@
 "use client";
 
 import Highlighted from "@components/highlighted";
-import { Button } from "@components/ui/button";
+import Button from "@components/ui/button";
 import { Eyebrow, MutedP, Ul } from "@components/ui/typography";
 import { SEARCH_SUGGESTIONS } from "@lib/search/constants";
 import type { SearchHit } from "@lib/search/find-results";

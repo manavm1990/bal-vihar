@@ -1,5 +1,5 @@
 import Article from "@components/article";
-import { SanityImage } from "@components/sanity-image";
+import SanityImage from "@components/sanity-image";
 import { Card, CardContent } from "@components/ui/card";
 import { MutedP, P, Ul } from "@components/ui/typography";
 import { BASE_TITLE } from "@lib/constants";

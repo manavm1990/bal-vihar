@@ -1,7 +1,7 @@
 import Article from "@components/article";
 import Highlighted from "@components/highlighted";
 import LinkCard from "@components/link-card";
-import { Button } from "@components/ui/button";
+import Button from "@components/ui/button";
 import { CONTROL_CLASS, Label } from "@components/ui/form/fields";
 import { MutedP, P, Ul } from "@components/ui/typography";
 import { BASE_TITLE } from "@lib/constants";

@@ -4,14 +4,14 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@components/ui/accordion";
-import { Button } from "@components/ui/button";
+import Button from "@components/ui/button";
 import { Em, H2, H3, Ol, P, Strong, Ul } from "@components/ui/typography";
 import type { SanityImageValue } from "@lib/sanity/image";
 import { PortableText } from "next-sanity";
 import type { ComponentProps } from "react";
 import Callout from "./callout";
 import InfoCard from "./info-card";
-import { SanityImage } from "./sanity-image";
+import SanityImage from "./sanity-image";
 import SmartLink from "./smart-link";
 
 type PageBodyValue = ComponentProps<typeof PortableText>["value"];

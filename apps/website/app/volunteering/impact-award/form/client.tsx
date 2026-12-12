@@ -8,7 +8,7 @@ import {
   FormSubmit,
   Select,
 } from "@components/ui/form/fields";
-import { FormSuccess } from "@components/ui/form/success";
+import FormSuccess from "@components/ui/form/success";
 import { H3 } from "@components/ui/typography";
 import { Controller } from "react-hook-form";
 import useAwardApplication from "./use-award-application";

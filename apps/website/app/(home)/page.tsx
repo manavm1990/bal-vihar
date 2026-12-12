@@ -1,8 +1,8 @@
 import EventCard from "@components/event-card";
 import LinkCard from "@components/link-card";
-import { SanityImage } from "@components/sanity-image";
+import SanityImage from "@components/sanity-image";
 import TypicalSunday from "@components/typical-sunday";
-import { Button } from "@components/ui/button";
+import Button from "@components/ui/button";
 import { Card } from "@components/ui/card";
 import { Bq, Eyebrow, H1, H2, H3, LeadP, MutedP, P, Ul } from "@components/ui/typography";
 import { getCachedNow } from "@lib/clock";

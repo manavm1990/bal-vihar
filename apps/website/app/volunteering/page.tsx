@@ -9,7 +9,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@components/ui/accordion";
-import { Button } from "@components/ui/button";
+import Button from "@components/ui/button";
 import { Card } from "@components/ui/card";
 import { H1, H3, LeadP, P, Ul } from "@components/ui/typography";
 import { BASE_TITLE } from "@lib/constants";

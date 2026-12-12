@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@components/ui/button";
+import Button from "@components/ui/button";
 import { Eyebrow } from "@components/ui/typography";
 import { REGISTRATION_URL } from "@lib/constants";
 import { ChevronDownIcon, Cross1Icon as CrossIcon, HamburgerMenuIcon } from "@radix-ui/react-icons";

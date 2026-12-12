@@ -2,7 +2,7 @@
 
 import { Card } from "@components/ui/card";
 import { FieldError, FormField, FormSubmit } from "@components/ui/form/fields";
-import { FormSuccess } from "@components/ui/form/success";
+import FormSuccess from "@components/ui/form/success";
 import { H2, H3, MutedP } from "@components/ui/typography";
 import { motion, useReducedMotion } from "motion/react";
 import type { UseFormRegister } from "react-hook-form";

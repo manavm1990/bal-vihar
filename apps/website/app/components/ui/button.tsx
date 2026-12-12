@@ -4,7 +4,7 @@ import { cn } from "@lib/utils";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 
-export const buttonVariants = cva(
+const buttonVariants = cva(
   "inline-flex cursor-pointer items-center justify-center rounded-full text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:no-underline",
   {
     variants: {
@@ -36,7 +36,7 @@ interface ButtonProps
   asChild?: boolean;
 }
 
-export function Button({
+export default function Button({
   className,
   variant,
   size,

@@ -1,4 +1,4 @@
-import { Button } from "@components/ui/button";
+import Button from "@components/ui/button";
 import { TextLink } from "@components/ui/typography";
 import { getCachedNow } from "@lib/clock";
 import { BASE_TITLE, ORGANIZATION_LEGAL_NAME, REGISTRATION_URL } from "@lib/constants";

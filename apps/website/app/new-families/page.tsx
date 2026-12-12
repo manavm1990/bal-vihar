@@ -3,7 +3,7 @@ import ContentSection from "@components/content-section";
 import InfoCard from "@components/info-card";
 import SectionNav from "@components/section-nav";
 import TypicalSunday from "@components/typical-sunday";
-import { Button } from "@components/ui/button";
+import Button from "@components/ui/button";
 import { H1, H3, LeadP, MutedP, P, Ul } from "@components/ui/typography";
 import { BASE_TITLE, SUNDAY_BRING_ITEMS } from "@lib/constants";
 import { CheckIcon } from "@radix-ui/react-icons";
