@@ -8,10 +8,27 @@ type AccordionContentProps = React.ComponentPropsWithoutRef<typeof AccordionPrim
 type AccordionItemProps = React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Item>;
 type AccordionTriggerProps = React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger>;
 
+/**
+ * Accordion — List of questions or sections that expand in place. `type="single"` with `collapsible` keeps at most one open.
+ *
+ * @example
+ * <Accordion type="single" collapsible>
+ *   <AccordionItem value="parking">
+ *     <AccordionTrigger>Where do we park?</AccordionTrigger>
+ *     <AccordionContent>Use the main lot.</AccordionContent>
+ *   </AccordionItem>
+ * </Accordion>
+ */
 function Accordion(props: AccordionProps) {
   return <AccordionPrimitive.Root {...props} />;
 }
 
+/**
+ * AccordionContent — Body shown while its item is open.
+ *
+ * @example
+ * <AccordionContent className="space-y-3">Use the main lot.</AccordionContent>
+ */
 function AccordionContent({ className, children, ...props }: AccordionContentProps) {
   return (
     <AccordionPrimitive.Content
@@ -27,6 +44,17 @@ function AccordionContent({ className, children, ...props }: AccordionContentPro
 }
 AccordionContent.displayName = "AccordionContent";
 
+/**
+ * AccordionItem — One trigger and its content. `value` must be unique within the accordion.
+ *
+ * @example
+ * <AccordionItem value={faq.key}>
+ *   <AccordionTrigger>{faq.question}</AccordionTrigger>
+ *   <AccordionContent>
+ *     <RichText value={faq.answer} />
+ *   </AccordionContent>
+ * </AccordionItem>
+ */
 function AccordionItem({ className, ...props }: AccordionItemProps) {
   return (
     <AccordionPrimitive.Item className={cn("py-3 first:pt-0 last:pb-0", className)} {...props} />
@@ -34,6 +62,12 @@ function AccordionItem({ className, ...props }: AccordionItemProps) {
 }
 AccordionItem.displayName = "AccordionItem";
 
+/**
+ * AccordionTrigger — Heading button that opens and closes its item, with a plus or minus icon.
+ *
+ * @example
+ * <AccordionTrigger>Where do we park?</AccordionTrigger>
+ */
 function AccordionTrigger({ className, children, ...props }: AccordionTriggerProps) {
   return (
     <AccordionPrimitive.Header>
