@@ -2,7 +2,7 @@ import SectionNav from "@components/section-nav";
 import StaticContentPage from "@components/static-content-page";
 import { createStaticPageMetadata, STATIC_PAGES } from "@lib/static-page-content";
 import type { Metadata } from "next";
-import SchedulePicker from "./schedule-picker.client";
+import SchedulePicker from "./schedule-picker";
 
 const page = STATIC_PAGES.classSchedule;
 

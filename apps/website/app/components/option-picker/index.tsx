@@ -1,15 +1,11 @@
 "use client";
 
-import { FADE } from "@lib/animations";
-import { motion, useReducedMotion } from "motion/react";
-import { type ReactNode, useState } from "react";
-import PageSection from "./page-section";
-import { Button } from "./ui/button";
+import { motion } from "motion/react";
+import type { ReactNode } from "react";
+import PageSection from "../page-section";
+import { Button } from "../ui/button";
 
-interface Option {
-  key: string;
-  name: string;
-}
+import useSelectedOption, { type Option } from "./use-selected-option";
 
 interface OptionGroup<T extends Option> {
   legend: string;
@@ -80,22 +76,4 @@ function OptionButtons({ legend, options, selectedKey, onSelect }: OptionButtons
       </div>
     </fieldset>
   );
-}
-
-function useSelectedOption<T extends Option>(options: T[]) {
-  const [selectedKey, setSelectedKey] = useState<string | undefined>(options[0]?.key);
-  const selected = options.find((option) => option.key === selectedKey) ?? options[0];
-  const [hasPicked, setHasPicked] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
-  const fadeIn =
-    shouldReduceMotion || !hasPicked
-      ? {}
-      : { initial: FADE.initial, animate: FADE.animate, transition: FADE.transition };
-
-  const select = (key: string) => {
-    setSelectedKey(key);
-    setHasPicked(true);
-  };
-
-  return { selected, select, fadeIn };
 }

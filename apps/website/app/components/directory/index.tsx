@@ -1,10 +1,10 @@
 "use client";
 
 import type { DirectoryEntry } from "@lib/sanity/directory";
-import { useState } from "react";
-import PageSection from "./page-section";
-import PersonContact from "./person-contact";
-import { MutedP, Ul } from "./ui/typography";
+import PageSection from "../page-section";
+import PersonContact from "../person-contact";
+import { MutedP, Ul } from "../ui/typography";
+import useDirectorySearch from "./use-directory-search";
 
 interface DirectoryProps {
   entries: DirectoryEntry[];
@@ -56,14 +56,4 @@ export default function Directory({ entries }: DirectoryProps) {
       )}
     </PageSection>
   );
-}
-
-function useDirectorySearch(entries: DirectoryEntry[]) {
-  const [query, setQuery] = useState("");
-  const needle = query.trim().toLowerCase();
-  const shown = needle
-    ? entries.filter((entry) => entry.name.toLowerCase().includes(needle))
-    : entries;
-
-  return { query, setQuery, shown };
 }

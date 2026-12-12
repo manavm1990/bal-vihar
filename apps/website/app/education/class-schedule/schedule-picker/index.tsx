@@ -2,12 +2,11 @@
 
 import { Button } from "@components/ui/button";
 import { H2, H3, MutedP, Ol } from "@components/ui/typography";
-import { FADE } from "@lib/animations";
 import { cn } from "@lib/utils";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import Link from "next/link";
-import { useState } from "react";
-import FloorPlan, { type RoomId, type RoomLabels, type RoomNumber } from "./floor-plan";
+import FloorPlan, { type RoomId, type RoomLabels, type RoomNumber } from "../floor-plan";
+import useSelectedGroup from "./use-selected-group";
 
 type SlotKind = "class" | "end" | "pause" | "practice";
 
@@ -142,7 +141,7 @@ const SLOT_STYLES: Record<SlotKind, string> = {
 };
 
 export default function SchedulePicker() {
-  const { group, select, fadeIn } = useSelectedGroup();
+  const { group, select, fadeIn } = useSelectedGroup(GROUPS, DEFAULT_GROUP);
 
   return (
     <section aria-labelledby="k7-schedule" className="space-y-4">
@@ -204,22 +203,4 @@ function getRoomLabels(slots: readonly Slot[]) {
   }
 
   return labels satisfies RoomLabels;
-}
-
-function useSelectedGroup() {
-  const [selectedId, setSelectedId] = useState(DEFAULT_GROUP.id);
-  const group = GROUPS.find((item) => item.id === selectedId) ?? DEFAULT_GROUP;
-  const [hasPicked, setHasPicked] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
-  const fadeIn =
-    shouldReduceMotion || !hasPicked
-      ? {}
-      : { initial: FADE.initial, animate: FADE.animate, transition: FADE.transition };
-
-  const select = (id: string) => {
-    setSelectedId(id);
-    setHasPicked(true);
-  };
-
-  return { group, select, fadeIn };
 }
