@@ -49,20 +49,6 @@ function CardDescription(props: HTMLAttributes<HTMLParagraphElement>) {
 }
 
 /**
- * CardFooter — Bottom row above a rule, pushed to the end of a flex-column card.
- *
- * @example
- * <CardFooter>
- *   <Button>Register</Button>
- * </CardFooter>
- */
-function CardFooter({ className, ...props }: Props) {
-  return (
-    <div className={cn("flex items-center p-4 pt-0", "mt-auto border-t", className)} {...props} />
-  );
-}
-
-/**
  * CardHeader — Stacks the title and description at the top of a card.
  *
  * @example
@@ -93,4 +79,4 @@ function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) 
   );
 }
 
-export { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle };
+export { Card, CardContent, CardDescription, CardHeader, CardTitle };
