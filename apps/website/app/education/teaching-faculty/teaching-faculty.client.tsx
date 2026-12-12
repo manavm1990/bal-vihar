@@ -75,7 +75,7 @@ function GroupPicker({ groups }: GroupPickerProps) {
     >
       {(group) => (
         <>
-          <H3 className="text-xl">
+          <H3 size="sm">
             {group.kind === "youth" ? `Youth Group ${group.name}` : `Group ${group.name}`}
           </H3>
           {group.teams.length === 0 ? (
@@ -109,7 +109,7 @@ function Programs({ programs }: ProgramsProps) {
         {coordinated.length > 0 && (
           <Card className="mb-4 break-inside-avoid">
             <CardHeader>
-              <H3 className="text-xl">Coordinators</H3>
+              <H3 size="sm">Coordinators</H3>
             </CardHeader>
             <CardContent className="space-y-4">
               {coordinated.map((program) => (
@@ -126,7 +126,7 @@ function Programs({ programs }: ProgramsProps) {
         {teams.map((program) => (
           <Card key={program.key} className="mb-4 break-inside-avoid">
             <CardHeader>
-              <H3 className="text-xl">
+              <H3 size="sm">
                 {program.coordinators.length > 0 ? `${program.name} team` : program.name}
               </H3>
             </CardHeader>

@@ -29,7 +29,7 @@ export default function VolunteerApplicationForm() {
       <TricolorBand />
       <form noValidate onSubmit={onSubmit} aria-busy={isPending} className="space-y-8 p-5 sm:p-8">
         <header className="space-y-2">
-          <H2 variant="plain" className="text-2xl">
+          <H2 variant="plain" size="sm">
             Tell us how you would like to help
           </H2>
           <MutedP>
@@ -146,7 +146,7 @@ function StepHeading({ number, title }: StepHeadingProps) {
       <span aria-hidden="true" className="font-display text-primary-ink text-3xl leading-none">
         {number}
       </span>
-      <H3 className="text-xl">{title}</H3>
+      <H3 size="sm">{title}</H3>
     </div>
   );
 }

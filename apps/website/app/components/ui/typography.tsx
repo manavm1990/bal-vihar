@@ -4,7 +4,9 @@ import Link from "next/link";
 import { type ComponentPropsWithoutRef, isValidElement, type ReactNode } from "react";
 
 type EyebrowVariant = NonNullable<VariantProps<typeof eyebrowVariants>["variant"]>;
+type H2Size = NonNullable<VariantProps<typeof h2Variants>["size"]>;
 type H2Variant = NonNullable<VariantProps<typeof h2Variants>["variant"]>;
+type H3Size = NonNullable<VariantProps<typeof h3Variants>["size"]>;
 type OlVariant = NonNullable<VariantProps<typeof olVariants>["variant"]>;
 type TextLinkVariant = NonNullable<VariantProps<typeof textLinkVariants>["variant"]>;
 type UlVariant = NonNullable<VariantProps<typeof ulVariants>["variant"]>;
@@ -14,7 +16,12 @@ interface EyebrowProps extends ComponentPropsWithoutRef<"p"> {
 }
 
 interface H2Props extends ComponentPropsWithoutRef<"h2"> {
+  size?: H2Size;
   variant?: H2Variant;
+}
+
+interface H3Props extends ComponentPropsWithoutRef<"h3"> {
+  size?: H3Size;
 }
 
 interface OlProps extends ComponentPropsWithoutRef<"ol"> {
@@ -86,23 +93,23 @@ export function H1({ className, ...props }: ComponentPropsWithoutRef<"h1">) {
 }
 
 /**
- * H2 — Section heading. `underlined` (default) adds a bottom rule; `plain` drops it.
+ * H2 — Section heading. `underlined` (default) adds a bottom rule; `plain` drops it. `size="sm"` is one step smaller.
  *
  * @example
  * <H2 variant="plain">Upcoming events</H2>
  */
-export function H2({ className, variant, ...props }: H2Props) {
-  return <h2 className={cn(h2Variants({ variant }), className)} {...props} />;
+export function H2({ className, size, variant, ...props }: H2Props) {
+  return <h2 className={cn(h2Variants({ size, variant }), className)} {...props} />;
 }
 
 /**
- * H3 — Subsection heading.
+ * H3 — Subsection heading. `size="sm"` is one step smaller, for cards and nested sections.
  *
  * @example
- * <H3>History</H3>
+ * <H3 size="sm">History</H3>
  */
-export function H3({ className, ...props }: ComponentPropsWithoutRef<"h3">) {
-  return <h3 className={cn("scroll-m-20 text-2xl font-semibold", className)} {...props} />;
+export function H3({ className, size, ...props }: H3Props) {
+  return <h3 className={cn(h3Variants({ size }), className)} {...props} />;
 }
 
 /**
@@ -250,15 +257,32 @@ const eyebrowVariants = cva("text-xs font-semibold tracking-wide uppercase", {
   },
 });
 
-const h2Variants = cva("scroll-m-20 text-3xl font-bold first:mt-0", {
+const h2Variants = cva("scroll-m-20 font-bold first:mt-0", {
   variants: {
+    size: {
+      default: "text-3xl",
+      sm: "text-2xl",
+    },
     variant: {
       underlined: "border-b pb-2",
       plain: "",
     },
   },
   defaultVariants: {
+    size: "default",
     variant: "underlined",
+  },
+});
+
+const h3Variants = cva("scroll-m-20 font-semibold", {
+  variants: {
+    size: {
+      default: "text-2xl",
+      sm: "text-xl",
+    },
+  },
+  defaultVariants: {
+    size: "default",
   },
 });
 

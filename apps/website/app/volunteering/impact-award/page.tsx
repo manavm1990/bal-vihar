@@ -445,7 +445,7 @@ function TrailStep({ step, number }: TrailStepProps) {
         <Eyebrow variant="primary" className="text-sm">
           {step.when}
         </Eyebrow>
-        <H3 className="text-xl">{step.title}</H3>
+        <H3 size="sm">{step.title}</H3>
         <P className="text-muted-foreground">{step.body}</P>
         {step.details && <TextList items={step.details} className="text-muted-foreground pt-1" />}
       </div>

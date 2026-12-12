@@ -321,7 +321,7 @@ interface UpcomingEventsProps {
 function UpcomingEvents({ events }: UpcomingEventsProps) {
   return (
     <section className="bg-primary-50 space-y-4 rounded-lg border p-4 lg:sticky lg:top-4">
-      <H2 variant="plain" className="text-2xl">
+      <H2 variant="plain" size="sm">
         Upcoming events
       </H2>
       {events.length === 0 ? (

@@ -194,7 +194,7 @@ export default function VolunteeringPage() {
           {WAYS_TO_HELP.map((way) => (
             <li key={way.title}>
               <Card className="flex h-full flex-col gap-3 p-5">
-                <H3 className="text-xl">{way.title}</H3>
+                <H3 size="sm">{way.title}</H3>
                 <P className="flex-1">{way.text}</P>
                 <Link href={way.href} className="font-medium">
                   {way.linkLabel}

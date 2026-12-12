@@ -37,7 +37,7 @@ export default function AwardApplicationForm() {
         <legend className="sr-only">B-VISION Impact Award application</legend>
 
         <section className="space-y-5">
-          <H3 className="text-xl">About the applicant</H3>
+          <H3 size="sm">About the applicant</H3>
           <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
             <FormField
               label="Name of applicant (last, first)"
@@ -123,7 +123,7 @@ export default function AwardApplicationForm() {
         </section>
 
         <section className="space-y-5">
-          <H3 className="text-xl">Your service</H3>
+          <H3 size="sm">Your service</H3>
           <fieldset
             aria-describedby={errors.areas ? "areas-error" : undefined}
             className="min-w-0 space-y-3"
@@ -187,7 +187,7 @@ export default function AwardApplicationForm() {
         </section>
 
         <section className="space-y-5">
-          <H3 className="text-xl">Your files</H3>
+          <H3 size="sm">Your files</H3>
           <div className="grid grid-cols-1 gap-6">
             <Controller
               control={control}
@@ -242,7 +242,7 @@ export default function AwardApplicationForm() {
         </section>
 
         <section className="space-y-5">
-          <H3 className="text-xl">Before you submit</H3>
+          <H3 size="sm">Before you submit</H3>
           <Checkbox
             id="attended-touchpoints"
             label="I attended both touchpoint meetings."

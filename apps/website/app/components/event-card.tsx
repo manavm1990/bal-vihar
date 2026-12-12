@@ -148,7 +148,7 @@ export default function EventCard({ event }: EventCardProps) {
                     {typeLabel}
                   </span>
                 ) : null}
-                <H2 id={`event-detail-${event._id}`} variant="plain" className="text-2xl">
+                <H2 id={`event-detail-${event._id}`} variant="plain" size="sm">
                   {event.title}
                 </H2>
               </div>

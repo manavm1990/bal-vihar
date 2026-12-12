@@ -145,7 +145,7 @@ export default function SchedulePicker() {
 
   return (
     <section aria-labelledby="k7-schedule" className="space-y-4">
-      <H2 id="k7-schedule" variant="plain" className="text-2xl">
+      <H2 id="k7-schedule" variant="plain" size="sm">
         Groups K–7
       </H2>
       <fieldset className="min-w-0 space-y-2">
@@ -169,7 +169,7 @@ export default function SchedulePicker() {
         </MutedP>
       </fieldset>
       <motion.div key={group.key} className="space-y-4" {...fadeIn}>
-        <H3 className="text-xl">Group {group.label}</H3>
+        <H3 size="sm">Group {group.label}</H3>
         {group.note && <MutedP>{group.note}</MutedP>}
         <Ol variant="unstyled" className="max-w-3xl space-y-2">
           {group.slots.map((item) => (
@@ -183,7 +183,7 @@ export default function SchedulePicker() {
           ))}
         </Ol>
       </motion.div>
-      <H3 id="where-to-go" className="scroll-mt-6 pt-4 text-xl">
+      <H3 id="where-to-go" size="sm" className="scroll-mt-6 pt-4">
         Where to go
       </H3>
       <FloorPlan groupLabel={group.label} labels={getRoomLabels(group.slots)} />

@@ -51,14 +51,14 @@ function renderBlock(
   if (block.kind === "heading") {
     if (block.level <= 2)
       return (
-        <H2 key={blockKey} id={kebabCase(block.text)} variant="plain" className="text-2xl">
+        <H2 key={blockKey} id={kebabCase(block.text)} variant="plain" size="sm">
           {renderInline(block.text)}
         </H2>
       );
 
     if (block.level === 3)
       return (
-        <H3 key={blockKey} className="text-xl">
+        <H3 key={blockKey} size="sm">
           {renderInline(block.text)}
         </H3>
       );

@@ -38,11 +38,11 @@ const pageBodyComponents: ComponentProps<typeof PortableText>["components"] = {
   block: {
     normal: ({ children }) => <P>{children}</P>,
     h2: ({ children }) => (
-      <H2 variant="plain" className="text-2xl">
+      <H2 variant="plain" size="sm">
         {children}
       </H2>
     ),
-    h3: ({ children }) => <H3 className="text-xl">{children}</H3>,
+    h3: ({ children }) => <H3 size="sm">{children}</H3>,
   },
   list: {
     bullet: ({ children }) => <Ul>{children}</Ul>,

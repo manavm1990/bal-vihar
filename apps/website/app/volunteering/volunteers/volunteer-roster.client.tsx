@@ -39,7 +39,7 @@ function ActivityPicker({ activities }: ActivityPickerProps) {
     >
       {(activity) => (
         <>
-          <H3 className="text-xl">{activity.name}</H3>
+          <H3 size="sm">{activity.name}</H3>
           {activity.volunteers.length === 0 ? (
             <MutedP>No one is listed for this yet.</MutedP>
           ) : (
