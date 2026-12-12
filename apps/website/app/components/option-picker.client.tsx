@@ -1,11 +1,15 @@
 "use client";
 
+import useSelectedItem from "@lib/hooks/use-selected-item";
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
-import PageSection from "../page-section";
-import { Button } from "../ui/button";
+import PageSection from "./page-section";
+import { Button } from "./ui/button";
 
-import useSelectedOption, { type Option } from "./use-selected-option";
+interface Option {
+  key: string;
+  name: string;
+}
 
 interface OptionGroup<T extends Option> {
   legend: string;
@@ -25,7 +29,7 @@ export default function OptionPicker<T extends Option>({
   groups,
   children,
 }: OptionPickerProps<T>) {
-  const { selected, select, fadeIn } = useSelectedOption(groups.flatMap((group) => group.options));
+  const { selected, select, fadeIn } = useSelectedItem(groups.flatMap((group) => group.options));
 
   return (
     <PageSection id={id} title={title}>

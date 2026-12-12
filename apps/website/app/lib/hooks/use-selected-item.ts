@@ -2,12 +2,9 @@ import { FADE } from "@lib/animations";
 import { useReducedMotion } from "motion/react";
 import { useState } from "react";
 
-export default function useSelectedGroup<T extends { id: string }>(
-  groups: readonly T[],
-  defaultGroup: T,
-) {
-  const [selectedId, setSelectedId] = useState(defaultGroup.id);
-  const group = groups.find((item) => item.id === selectedId) ?? defaultGroup;
+export default function useSelectedItem<T extends { key: string }>(items: readonly T[]) {
+  const [selectedKey, setSelectedKey] = useState(items[0]?.key);
+  const selected = items.find((item) => item.key === selectedKey) ?? items[0];
   const [hasPicked, setHasPicked] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const fadeIn =
@@ -15,10 +12,10 @@ export default function useSelectedGroup<T extends { id: string }>(
       ? {}
       : { initial: FADE.initial, animate: FADE.animate, transition: FADE.transition };
 
-  const select = (id: string) => {
-    setSelectedId(id);
+  const select = (key: string) => {
+    setSelectedKey(key);
     setHasPicked(true);
   };
 
-  return { group, select, fadeIn };
+  return { selected, select, fadeIn };
 }

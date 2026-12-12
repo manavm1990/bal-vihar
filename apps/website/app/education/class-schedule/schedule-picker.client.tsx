@@ -2,11 +2,11 @@
 
 import { Button } from "@components/ui/button";
 import { H2, H3, MutedP, Ol } from "@components/ui/typography";
+import useSelectedItem from "@lib/hooks/use-selected-item";
 import { cn } from "@lib/utils";
 import { motion } from "motion/react";
 import Link from "next/link";
-import FloorPlan, { type RoomId, type RoomLabels, type RoomNumber } from "../floor-plan";
-import useSelectedGroup from "./use-selected-group";
+import FloorPlan, { type RoomId, type RoomLabels, type RoomNumber } from "./floor-plan";
 
 type SlotKind = "class" | "end" | "pause" | "practice";
 
@@ -23,7 +23,7 @@ interface Slot {
 }
 
 interface Group {
-  id: string;
+  key: string;
   label: string;
   note?: string;
   slots: readonly Slot[];
@@ -78,7 +78,7 @@ const STAGE: Spot = { room: "room-8", where: "Stage Area Center (Room #8)" };
 const STAGE_LEFT: Spot = { room: "room-9", where: "Stage Area Left (Room #9)" };
 
 const DEFAULT_GROUP: Group = {
-  id: "K",
+  key: "K",
   label: "K",
   note: PARENTS_LOUNGE_NOTE,
   slots: lowerDay(classroom(5), { room: "room-6", where: "Stage Right, Room #6" }, [
@@ -90,7 +90,7 @@ const DEFAULT_GROUP: Group = {
 const GROUPS: readonly Group[] = [
   DEFAULT_GROUP,
   {
-    id: "1",
+    key: "1",
     label: "1",
     note: PARENTS_LOUNGE_NOTE,
     slots: lowerDay(classroom(10), { room: "room-9", where: "Stage Left, Room #9" }, [
@@ -99,7 +99,7 @@ const GROUPS: readonly Group[] = [
     ]),
   },
   {
-    id: "2",
+    key: "2",
     label: "2",
     slots: lowerDay(classroom(11), { room: "room-8", where: "Stage Area Center, Room #8" }, [
       "Bhajan",
@@ -107,27 +107,27 @@ const GROUPS: readonly Group[] = [
     ]),
   },
   {
-    id: "3",
+    key: "3",
     label: "3",
     slots: lowerDay(classroom(4), HALL_1, ["Yoga", "Bhajan"]),
   },
   {
-    id: "4",
+    key: "4",
     label: "4",
     slots: upperDay(STAGE, ["Bhajan", STAGE], ["Yoga", STAGE], classroom(10)),
   },
   {
-    id: "5",
+    key: "5",
     label: "5",
     slots: upperDay(HALL_1, ["Yoga", HALL_1], ["Bhajan", classroom(3)], classroom(3)),
   },
   {
-    id: "6",
+    key: "6",
     label: "6",
     slots: upperDay(HALL_2, ["Yoga", HALL_2], ["Bhajan", classroom(2)], classroom(2)),
   },
   {
-    id: "7",
+    key: "7",
     label: "7",
     slots: upperDay(STAGE_LEFT, ["Bhajan", STAGE_LEFT], ["Yoga", STAGE_LEFT], classroom(11)),
   },
@@ -141,7 +141,7 @@ const SLOT_STYLES: Record<SlotKind, string> = {
 };
 
 export default function SchedulePicker() {
-  const { group, select, fadeIn } = useSelectedGroup(GROUPS, DEFAULT_GROUP);
+  const { selected: group = DEFAULT_GROUP, select, fadeIn } = useSelectedItem(GROUPS);
 
   return (
     <section aria-labelledby="k7-schedule" className="space-y-4">
@@ -153,12 +153,12 @@ export default function SchedulePicker() {
         <div className="flex flex-wrap gap-2">
           {GROUPS.map((item) => (
             <Button
-              key={item.id}
+              key={item.key}
               type="button"
-              variant={item.id === group.id ? "default" : "outline"}
-              aria-pressed={item.id === group.id}
+              variant={item.key === group.key ? "default" : "outline"}
+              aria-pressed={item.key === group.key}
               className="h-12 min-w-12"
-              onClick={() => select(item.id)}
+              onClick={() => select(item.key)}
             >
               {item.label}
             </Button>
@@ -168,7 +168,7 @@ export default function SchedulePicker() {
           Not sure which group your child is in? <Link href="/questions">Ask us</Link>.
         </MutedP>
       </fieldset>
-      <motion.div key={group.id} className="space-y-4" {...fadeIn}>
+      <motion.div key={group.key} className="space-y-4" {...fadeIn}>
         <H3 className="text-xl">Group {group.label}</H3>
         {group.note && <MutedP>{group.note}</MutedP>}
         <Ol variant="unstyled" className="max-w-3xl space-y-2">
