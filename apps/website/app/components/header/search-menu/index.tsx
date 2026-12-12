@@ -12,8 +12,8 @@ import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import useMeasuredHeight from "./hooks/use-measured-height";
-import useSearchMenu from "./hooks/use-search-menu";
+import useMeasuredHeight from "./use-measured-height";
+import useSearchMenu from "./use-search-menu";
 
 export default function SearchMenu() {
   const {

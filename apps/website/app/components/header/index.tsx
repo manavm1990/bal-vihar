@@ -16,7 +16,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { DesktopNav, MobileNav } from "./navs";
-import SearchMenu from "./search-menu.client";
+import SearchMenu from "./search-menu";
 
 const CALENDAR_LINK_LABEL = "View calendar";
 const FALLBACK_NOTICE_TEXT = "Classes meet on Sundays";
