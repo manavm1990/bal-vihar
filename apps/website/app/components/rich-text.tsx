@@ -10,6 +10,28 @@ interface PolicyTableValue {
   footer?: string;
 }
 
+interface RichTextProps {
+  value: PolicyBody;
+}
+
+export default function RichText({ value }: RichTextProps) {
+  return <PortableText value={value} components={richTextComponents} />;
+}
+
+interface PolicyTableProps {
+  table: PolicyTableValue;
+}
+
+function PolicyTable({ table }: PolicyTableProps) {
+  return (
+    <Table
+      headers={table.headers ?? []}
+      rows={(table.rows ?? []).map((row) => row.cells ?? [])}
+      footer={table.footer}
+    />
+  );
+}
+
 const richTextComponents: ComponentProps<typeof PortableText>["components"] = {
   block: {
     normal: ({ children }) => <P>{children}</P>,
@@ -35,25 +57,3 @@ const richTextComponents: ComponentProps<typeof PortableText>["components"] = {
     policyTable: ({ value }) => <PolicyTable table={value as PolicyTableValue} />,
   },
 } as const;
-
-interface RichTextProps {
-  value: PolicyBody;
-}
-
-export default function RichText({ value }: RichTextProps) {
-  return <PortableText value={value} components={richTextComponents} />;
-}
-
-interface PolicyTableProps {
-  table: PolicyTableValue;
-}
-
-function PolicyTable({ table }: PolicyTableProps) {
-  return (
-    <Table
-      headers={table.headers ?? []}
-      rows={(table.rows ?? []).map((row) => row.cells ?? [])}
-      footer={table.footer}
-    />
-  );
-}
