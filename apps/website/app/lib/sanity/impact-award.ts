@@ -1,3 +1,4 @@
+import { createPhoneHref } from "@lib/utils";
 import { stegaClean } from "@sanity/client/stega";
 import type { IMPACT_AWARD_QUERY_RESULT } from "sanity.types";
 import { fetchSanityOrNull } from "./fetch";
@@ -65,14 +66,13 @@ function getContact(coordinator: ImpactAwardData["coordinator"] | undefined): Aw
     clean(coordinator?.email),
     clean(coordinator?.phone),
   );
-  const digits = phone?.replace(/[ ()-]/g, "") ?? "";
 
   return {
     name,
     role: clean(coordinator?.role),
     email,
     phone,
-    phoneHref: digits ? `tel:${/^\d{10}$/.test(digits) ? `+1${digits}` : digits}` : null,
+    phoneHref: phone ? createPhoneHref(phone) : null,
   };
 }
 

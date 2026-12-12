@@ -61,3 +61,9 @@ export function createJsonLd(name: string, description = DESCRIPTION) {
     },
   } as const;
 }
+
+export function createPhoneHref(phone: string) {
+  const digits = phone.replace(/[ ()-]/g, "");
+
+  return `tel:${/^\d{10}$/.test(digits) ? `+1${digits}` : digits}`;
+}

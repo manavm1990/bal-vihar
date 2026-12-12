@@ -1,5 +1,6 @@
 import { P, TextLink } from "@components/ui/typography";
 import type { DirectoryPerson } from "@lib/sanity/directory";
+import { createPhoneHref } from "@lib/utils";
 
 interface PersonContactProps {
   person: Pick<DirectoryPerson, "email" | "name" | "phone"> & { isBackup?: boolean };
@@ -25,12 +26,10 @@ export default function PersonContact({ person }: PersonContactProps) {
         </TextLink>
       )}
       {person.phone && (
-        <TextLink className="block w-fit text-sm" href={`tel:${getDialableNumber(person.phone)}`}>
+        <TextLink className="block w-fit text-sm" href={createPhoneHref(person.phone)}>
           {person.phone}
         </TextLink>
       )}
     </div>
   );
 }
-
-const getDialableNumber = (phone: string) => phone.replace(/[ ()-]/g, "");
