@@ -16,7 +16,7 @@ import { staticSearchDocuments } from "@lib/search/static-documents";
 import { algoliasearch } from "algoliasearch";
 import { after } from "next/server";
 
-export const MAX_SECONDS = 60;
+export const maxDuration = 60;
 
 interface AlgoliaConfig {
   appId: string;
