@@ -5,7 +5,7 @@ import type { POLICIES_QUERY_RESULT } from "sanity.types";
 
 export type PolicyBody = ComponentProps<typeof PortableText>["value"];
 
-interface PolicyCallToAction {
+interface PolicyCTA {
   text: string | null;
   label: string;
   href: string;
@@ -22,7 +22,7 @@ export interface PolicySectionView {
   slug: string;
   title: string;
   intro: PolicyBody;
-  callToAction: PolicyCallToAction | null;
+  callToAction: PolicyCTA | null;
   items: PolicyItemView[];
 }
 
