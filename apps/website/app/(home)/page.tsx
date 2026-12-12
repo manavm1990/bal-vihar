@@ -3,7 +3,8 @@ import LinkCard from "@components/link-card";
 import { SanityImage } from "@components/sanity-image";
 import TypicalSunday from "@components/typical-sunday";
 import { Button } from "@components/ui/button";
-import { Bq, Eyebrow, H1, H2, LeadP, MutedP, P, Ul } from "@components/ui/typography";
+import { Card } from "@components/ui/card";
+import { Bq, Eyebrow, H1, H2, H3, LeadP, MutedP, P, Ul } from "@components/ui/typography";
 import { getCachedNow } from "@lib/clock";
 import { REGISTRATION_URL } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
@@ -174,10 +175,10 @@ function LearningPillars() {
       <H2 variant="plain">What children learn</H2>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {PILLARS.map((pillar) => (
-          <div key={pillar.title} className="bg-background rounded-lg border p-4 shadow-sm">
-            <h3 className="text-secondary text-lg font-semibold">{pillar.title}</h3>
+          <Card key={pillar.title} className="p-4">
+            <H3 className="text-secondary text-lg">{pillar.title}</H3>
             <P className="mt-2 text-sm leading-6">{pillar.body}</P>
-          </div>
+          </Card>
         ))}
       </div>
     </section>

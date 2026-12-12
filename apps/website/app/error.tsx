@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@components/ui/button";
-import { H1, LeadP, P } from "@components/ui/typography";
+import { H1, LeadP, MutedP } from "@components/ui/typography";
 import Link from "next/link";
 
 interface ErrorPageProps {
@@ -14,9 +14,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
     <div className="mx-auto max-w-prose space-y-6 py-8">
       <H1>Something went wrong</H1>
       <LeadP>The page could not be loaded. You can try again or head home.</LeadP>
-      {error.digest ? (
-        <P className="text-muted-foreground text-sm">Reference: {error.digest}</P>
-      ) : null}
+      {error.digest ? <MutedP>Reference: {error.digest}</MutedP> : null}
       <div className="flex flex-wrap gap-3">
         <Button type="button" onClick={reset}>
           Try again

@@ -2,7 +2,7 @@
 
 import { Checkbox, FormField, FormSubmit } from "@components/ui/form/fields";
 import { FormSuccess } from "@components/ui/form/success";
-import { P } from "@components/ui/typography";
+import { MutedP } from "@components/ui/typography";
 import useDisclaimer from "./use-disclaimer";
 
 export default function DisclaimerForm() {
@@ -63,10 +63,10 @@ export default function DisclaimerForm() {
           error={errors.childrenNames?.message}
         />
 
-        <P className="text-muted-foreground sm:col-span-2 text-sm">
+        <MutedP className="max-w-prose sm:col-span-2">
           Parents are held responsible for the safety of participants and will promote safety of
           others too.
-        </P>
+        </MutedP>
 
         <FormField
           label="Print parent/guardian name"

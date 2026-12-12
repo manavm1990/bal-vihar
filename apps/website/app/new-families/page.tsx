@@ -4,7 +4,7 @@ import InfoCard from "@components/info-card";
 import SectionNav from "@components/section-nav";
 import TypicalSunday from "@components/typical-sunday";
 import { Button } from "@components/ui/button";
-import { H1, H3, LeadP, P, Ul } from "@components/ui/typography";
+import { H1, H3, LeadP, MutedP, P, Ul } from "@components/ui/typography";
 import { BASE_TITLE, SUNDAY_BRING_ITEMS } from "@lib/constants";
 import { CheckIcon } from "@radix-ui/react-icons";
 import type { Metadata } from "next";
@@ -225,9 +225,7 @@ export default function NewFamiliesPage() {
       <Section id="yoga-bhajan">
         <div className="grid gap-4 lg:grid-cols-2">
           <InfoCard title="Yoga">
-            <P className="text-muted-foreground text-sm">
-              “Yoga is the practice of quieting the mind.” Patanjali
-            </P>
+            <MutedP>“Yoga is the practice of quieting the mind.” Patanjali</MutedP>
             <P>
               Our goal is a lifetime interest in health and a stress-free life. Over seven years
               children learn 45 to 50 asanas, three to five kinds of pranayama, meditation
