@@ -37,12 +37,12 @@ export default function DesktopNav({ extraItems = [] }: DesktopNavProps) {
                 <>
                   <NavigationMenu.Trigger className="group text-navy-700 hover:text-primary-ink data-[state=open]:text-primary-ink flex items-center gap-1.5 px-4 py-4 text-base font-medium whitespace-nowrap 2xl:text-lg">
                     {item.name}
-                    <ChevronDownIcon className="h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
+                    <ChevronDownIcon className="h-4 w-4 motion-safe:transition-transform group-data-[state=open]:rotate-180" />
                   </NavigationMenu.Trigger>
 
                   <NavigationMenu.Content
                     className={cn(
-                      "data-[motion=from-start]:animate-enter-from-left data-[motion=from-end]:animate-enter-from-right data-[motion=to-start]:animate-exit-to-left data-[motion=to-end]:animate-exit-to-right absolute top-full z-10 rounded-lg bg-white",
+                      "motion-safe:data-[motion=from-start]:animate-enter-from-left motion-safe:data-[motion=from-end]:animate-enter-from-right motion-safe:data-[motion=to-start]:animate-exit-to-left motion-safe:data-[motion=to-end]:animate-exit-to-right absolute top-full z-10 rounded-lg bg-white",
                       item.align === "right" ? "right-0" : "left-1/2 -translate-x-1/2",
                     )}
                   >

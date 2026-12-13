@@ -312,7 +312,7 @@ export function Select({
           <SelectPrimitive.Content
             position="popper"
             sideOffset={6}
-            className="bg-background text-foreground border-border data-[state=open]:animate-scale-in data-[state=closed]:animate-scale-out z-50 max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) origin-(--radix-select-content-transform-origin) overflow-hidden rounded-md border shadow-md motion-reduce:animate-none"
+            className="bg-background text-foreground border-border motion-safe:data-[state=open]:animate-scale-in motion-safe:data-[state=closed]:animate-scale-out z-50 max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) origin-(--radix-select-content-transform-origin) overflow-hidden rounded-md border shadow-md"
           >
             <SelectPrimitive.ScrollUpButton className="flex h-6 items-center justify-center">
               <ChevronDownIcon className="rotate-180" />
