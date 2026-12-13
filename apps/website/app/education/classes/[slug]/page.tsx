@@ -53,7 +53,7 @@ async function ClassPageContent({ params }: ClassPageProps) {
   const links = page.links ?? [];
 
   return (
-    <Article title={page.title} className="md:columns-1">
+    <Article title={page.title}>
       <Link href="/education/class-webpages" className="block w-fit">
         ← All class webpages
       </Link>

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function GrievancePage() {
   return (
-    <Article title={TITLE} className="md:columns-1">
+    <Article title={TITLE}>
       <P>
         If you have a grievance, please fill out the form below. The grievance will be reviewed by
         the Grievance Committee and appropriate action will be taken.

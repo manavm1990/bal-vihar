@@ -78,7 +78,7 @@ export const metadata: Metadata = {
 
 export default function DonatePage() {
   return (
-    <Article title="Donate" className="md:columns-1">
+    <Article title="Donate">
       <Bq className="max-w-prose text-sm font-medium tracking-wide not-italic">{SHLOKA}</Bq>
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12">
         <div className="space-y-4">

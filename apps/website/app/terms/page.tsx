@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <Article title="Terms and Conditions">
+    <Article title="Terms and Conditions" variant="columns">
       <LeadP className="max-w-prose pt-2">
         Center for Indian Cultural Education – Bal Vihar of St. Louis, an affiliate or related
         company, reserves the right to change, add, delete, or otherwise modify content on the Site

@@ -26,7 +26,7 @@ interface SearchPageProps {
 
 export default function SearchPage({ searchParams }: SearchPageProps) {
   return (
-    <Article title="Search" className="md:columns-1">
+    <Article title="Search">
       <Suspense fallback={<SearchForm query="" />}>
         <SearchResults searchParams={searchParams} />
       </Suspense>

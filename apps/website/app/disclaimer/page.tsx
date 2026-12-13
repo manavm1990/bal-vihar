@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function DisclaimerPage() {
   return (
-    <Article title={TITLE} className="md:columns-1">
+    <Article title={TITLE}>
       <div className="grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-12">
         <div className="space-y-3 text-sm sm:text-base">
           <P>

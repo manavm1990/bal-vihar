@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <Article title="Privacy Statement">
+    <Article title="Privacy Statement" variant="columns">
       <P>
         You don&apos;t want your personal information to fall into the wrong hands. Neither does
         Center for Indian Cultural Education – Bal Vihar of St. Louis. When you visit the Center for

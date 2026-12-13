@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function CalendarPage() {
   return (
-    <Article title="Calendar" className="md:columns-1">
+    <Article title="Calendar">
       <MutedP className="max-w-prose">
         Class Sundays and special events. Use the calendar icon on a card to add it to your own
         calendar. Special events may include extra notes from the school.

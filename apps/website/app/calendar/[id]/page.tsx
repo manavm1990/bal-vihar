@@ -63,7 +63,7 @@ async function CalendarEventContent({ params }: CalendarEventPageProps) {
   if (!event) notFound();
 
   return (
-    <Article title={event.title} className="md:columns-1">
+    <Article title={event.title}>
       <Link href="/calendar" className="block w-fit">
         ← All events
       </Link>

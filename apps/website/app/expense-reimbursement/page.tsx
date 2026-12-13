@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function ExpenseReimbursementPage() {
   return (
-    <Article title={TITLE} className="md:columns-1">
+    <Article title={TITLE}>
       <P>
         Parents and volunteers who buy goods or services for approved Bal Vihar activities can
         submit the expense here. Please read the{" "}

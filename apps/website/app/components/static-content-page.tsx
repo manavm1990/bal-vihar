@@ -1,4 +1,5 @@
 import type { StaticPageContent } from "@lib/static-page-content";
+import type { ComponentProps } from "react";
 import Article from "./article";
 import MarkdownContent from "./markdown-content";
 
@@ -8,6 +9,7 @@ interface StaticContentPageProps {
   intro?: React.ReactNode;
   outro?: React.ReactNode;
   children?: React.ReactNode;
+  variant?: ComponentProps<typeof Article>["variant"];
 }
 
 export default function StaticContentPage({
@@ -16,6 +18,7 @@ export default function StaticContentPage({
   intro,
   outro,
   children,
+  variant,
 }: StaticContentPageProps) {
   return (
     <Article
@@ -24,7 +27,7 @@ export default function StaticContentPage({
       photoPath={photoPath}
       intro={intro}
       outro={outro}
-      className={page.singleColumn ? "md:columns-1" : undefined}
+      variant={variant}
     >
       <MarkdownContent content={page.content} images={page.images} />
       {children}

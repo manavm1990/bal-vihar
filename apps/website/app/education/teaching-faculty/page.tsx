@@ -23,7 +23,7 @@ export default async function TeachingFacultyPage() {
   const isEmpty = view.groups.length === 0 && view.programs.length === 0;
 
   return (
-    <Article title={TITLE} subtitle={view.schoolYear ?? undefined} className="md:columns-1">
+    <Article title={TITLE} subtitle={view.schoolYear ?? undefined}>
       {isEmpty ? <MutedP>Coming soon.</MutedP> : <TeachingFaculty view={view} />}
     </Article>
   );

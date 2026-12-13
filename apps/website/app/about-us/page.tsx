@@ -5,5 +5,5 @@ const page = STATIC_PAGES.about;
 export const metadata = createStaticPageMetadata(page);
 
 export default function AboutUsPage() {
-  return <StaticContentPage page={page} />;
+  return <StaticContentPage page={page} variant="columns" />;
 }

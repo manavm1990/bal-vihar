@@ -23,7 +23,7 @@ export default async function AdministrativeTeamPage() {
   const teams = result?.data?.teams ?? [];
 
   return (
-    <Article title={TITLE} className="md:columns-1">
+    <Article title={TITLE}>
       <P>
         Bal Vihar of St. Louis has a well organized structure comprised of different teams working
         together for smooth delivery of education, execution of operations and various events. These

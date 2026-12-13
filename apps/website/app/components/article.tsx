@@ -1,15 +1,27 @@
-import { cn } from "@lib/utils";
+import { cva, type VariantProps } from "class-variance-authority";
 import PagePhoto from "./page-photo";
 import { H1, LeadP } from "./ui/typography";
 
-interface ArticleProps {
+const bodyVariants = cva(
+  "columns-1 space-y-6 py-4 [&_p]:text-pretty [&_section]:break-inside-avoid-column",
+  {
+    variants: {
+      variant: {
+        columns: "md:columns-2 md:gap-x-12",
+        single: "",
+      },
+    },
+    defaultVariants: { variant: "single" },
+  },
+);
+
+interface ArticleProps extends VariantProps<typeof bodyVariants> {
   title: string;
   subtitle?: string;
   photoPath?: string;
   intro?: React.ReactNode;
   outro?: React.ReactNode;
   children: React.ReactNode;
-  className?: string;
 }
 
 export default function Article({
@@ -19,7 +31,7 @@ export default function Article({
   intro,
   outro,
   children,
-  className,
+  variant,
 }: ArticleProps) {
   return (
     <article className="space-y-4">
@@ -27,14 +39,7 @@ export default function Article({
       {subtitle && <LeadP>{subtitle}</LeadP>}
       <PagePhoto path={photoPath} />
       {intro}
-      <div
-        className={cn(
-          "columns-1 space-y-6 py-4 md:columns-2 md:gap-x-12 [&_p]:text-pretty [&_section]:break-inside-avoid-column",
-          className,
-        )}
-      >
-        {children}
-      </div>
+      <div className={bodyVariants({ variant })}>{children}</div>
       {outro}
     </article>
   );

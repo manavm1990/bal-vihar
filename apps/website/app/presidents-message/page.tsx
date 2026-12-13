@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function PresidentsMessagePage() {
   return (
-    <Article title={TITLE}>
+    <Article title={TITLE} variant="columns">
       <Suspense fallback={<MutedP>Loading the message…</MutedP>}>
         <PresidentsMessage />
       </Suspense>

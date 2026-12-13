@@ -50,11 +50,7 @@ async function PhotoContent({ params }: PhotoPageProps) {
   const next = album.photos[index + 1];
 
   return (
-    <Article
-      title={album.title}
-      subtitle={`Photo ${index + 1} of ${album.photos.length}`}
-      className="md:columns-1"
-    >
+    <Article title={album.title} subtitle={`Photo ${index + 1} of ${album.photos.length}`}>
       <Link href={album.path} className="block w-fit">
         ← Back to {album.title}
       </Link>

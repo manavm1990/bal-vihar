@@ -20,7 +20,7 @@ export default async function VolunteersPage() {
   const roster = getVolunteerRosterData(result?.data);
 
   return (
-    <Article title={TITLE} subtitle={roster.schoolYear ?? undefined} className="md:columns-1">
+    <Article title={TITLE} subtitle={roster.schoolYear ?? undefined}>
       {roster.byActivity.length === 0 ? (
         <MutedP>Coming soon.</MutedP>
       ) : (

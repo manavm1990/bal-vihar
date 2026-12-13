@@ -16,7 +16,7 @@ export default async function PhotosPage() {
   const albums = await fetchPhotoAlbums();
 
   return (
-    <Article title="Photos" className="md:columns-1">
+    <Article title="Photos">
       {albums.length === 0 ? (
         <Card>
           <CardContent className="p-4">

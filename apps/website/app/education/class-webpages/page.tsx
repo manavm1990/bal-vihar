@@ -27,7 +27,7 @@ export default async function EducationClassWebpagesPage() {
   const classes = result?.data ?? [];
 
   return (
-    <Article title="Class Webpages" className="md:columns-1">
+    <Article title="Class Webpages">
       <P>
         Find your child’s class to see what was covered, homework and helpful links. Classes show
         Coming soon until their teacher posts the first update.

@@ -62,7 +62,7 @@ async function EditorPageContent({ params }: EditorPageProps) {
   if (!page) notFound();
 
   return (
-    <Article title={page.title} className="md:columns-1">
+    <Article title={page.title}>
       {isPageCurrent(page.endsOn, now) ? null : (
         <Callout title={page.event ? "This event has passed" : "This page is no longer current"}>
           <P>Thanks for visiting. Check the calendar for what is coming up next.</P>

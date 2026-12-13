@@ -13,7 +13,9 @@ export const metadata = createStaticPageMetadata(page);
 const path = "/about-us/community-outreach";
 
 export default function CommunityOutreachPage() {
-  return <StaticContentPage page={page} photoPath={path} outro={<CommunityPhotos />} />;
+  return (
+    <StaticContentPage page={page} variant="columns" photoPath={path} outro={<CommunityPhotos />} />
+  );
 }
 
 async function CommunityPhotos() {

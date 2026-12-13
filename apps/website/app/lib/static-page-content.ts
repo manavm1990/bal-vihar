@@ -8,7 +8,6 @@ export interface StaticPageContent {
   description: string;
   content: string;
   images?: Record<string, StaticImageData>;
-  singleColumn?: boolean;
 }
 
 export const STATIC_PAGES = {
@@ -30,7 +29,6 @@ export const STATIC_PAGES = {
     description: "Education philosophy and curriculum overview for Bal Vihar.",
     content:
       'Bal Vihar helps students to learn Indian culture and its application to global multicultural and multifaceted society. With value based teaching, the students learn respect, honesty and good citizenship. They are also taught discipline, tolerance and devotion in their daily routine.\n\nBal Vihar\'s main goal is to integrate Indian cultural values with the mainstream. This organization prepares the future achievers of the United States to be well rounded and apply the learned values for the best of the communities. The ultimate goal is "**to throw the light of cultural knowledge on every child, to make every child an outstanding citizen and to spread the song of peace and harmony around the world**".\n\nExplore the [K–7 curriculum](/education/curriculum#groups-k-7), the [youth group curriculum](/education/curriculum#youth-group), the [class schedule](/education/class-schedule), the [class webpages](/education/class-webpages), and the [teaching faculty](/education/teaching-faculty). You can also watch the [Daily Gita on YouTube](https://youtu.be/5wC1C89AQRA), a channel created by volunteers and Lal Prabhu Ji.',
-    singleColumn: true,
   },
   curriculumK7: {
     title: "Curriculum K–7",
@@ -87,7 +85,6 @@ Y4 assists in classrooms: **Team A** from 10:00 – 11:15 a.m., **Team B** from 
 | 10:15 – 11:05 a.m. | Community service | Room #14 |
 | 11:20 – 11:30 a.m. | Meet with classroom teachers | Meet with classroom teachers |
 | 11:30 a.m. – 12:30 p.m. | Room #14 | Community service |`,
-    singleColumn: true,
   },
 } satisfies Record<string, StaticPageContent>;
 

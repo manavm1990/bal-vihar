@@ -31,6 +31,7 @@ export default function EducationCurriculumPage() {
   return (
     <StaticContentPage
       page={page}
+      variant="columns"
       photoPath="/education/curriculum-k-7"
       intro={<SectionNav label="On this page" links={SECTION_LINKS} />}
     />

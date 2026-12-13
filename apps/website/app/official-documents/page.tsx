@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function OfficialDocumentsPage() {
   return (
-    <Article title={TITLE} className="md:columns-1">
+    <Article title={TITLE}>
       <section className="space-y-4">
         <P>
           Bal Vihar of St. Louis is a Missouri nonprofit corporation and a 501(c)(3) tax-exempt

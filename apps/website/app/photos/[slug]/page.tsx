@@ -45,7 +45,7 @@ async function GalleryContent({ params }: GalleryPageProps) {
   }));
 
   return (
-    <Article title={album.title} subtitle={album.description} className="md:columns-1">
+    <Article title={album.title} subtitle={album.description}>
       <Link href="/photos" className="block w-fit">
         ← All galleries
       </Link>
