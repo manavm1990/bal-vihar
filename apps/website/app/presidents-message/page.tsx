@@ -1,8 +1,7 @@
 import Article from "@components/article";
 import PageBody from "@components/page-body";
 import { H3, MutedP } from "@components/ui/typography";
-import { BASE_TITLE } from "@lib/constants";
-import { PAGE_DESCRIPTIONS } from "@lib/page-descriptions";
+import { BASE_TITLE, PAGE_DESCRIPTIONS } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { PRESIDENTS_MESSAGE_QUERY } from "@lib/sanity/queries";
 import { stegaClean } from "@sanity/client/stega";

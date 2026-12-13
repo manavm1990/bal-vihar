@@ -1,7 +1,6 @@
 import Article from "@components/article";
 import { P, Small } from "@components/ui/typography";
-import { BASE_TITLE } from "@lib/constants";
-import { PAGE_DESCRIPTIONS } from "@lib/page-descriptions";
+import { BASE_TITLE, PAGE_DESCRIPTIONS } from "@lib/constants";
 import type { Metadata } from "next";
 
 const pageTitle = "Privacy ℹ️";

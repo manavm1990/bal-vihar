@@ -1,7 +1,7 @@
 import PolicySection from "@components/policy-section";
 import SectionNav from "@components/section-nav";
 import { H1, H3, LeadP, MutedP } from "@components/ui/typography";
-import { PAGE_DESCRIPTIONS } from "@lib/page-descriptions";
+import { PAGE_DESCRIPTIONS } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { getPolicies } from "@lib/sanity/policies";
 import { POLICIES_QUERY } from "@lib/sanity/queries";
