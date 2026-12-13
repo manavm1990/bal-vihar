@@ -61,7 +61,7 @@ export default async function Footer() {
           <H2 variant="plain" className="text-xl font-normal text-white">
             Quick links
           </H2>
-          <Ul variant="unstyled" className="space-y-2 text-sm">
+          <Ul variant="unstyled" className="text-sm [&_a]:inline-block [&_a]:py-2">
             {QUICK_LINKS.map((link) => (
               <li key={link.href}>
                 <TextLink href={link.href} variant="inverse">

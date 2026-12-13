@@ -22,7 +22,7 @@ export default function Links() {
   return (
     <Ul
       variant="unstyled"
-      className="[&_a]:text-navy-200 hover:[&_a]:text-primary flex flex-wrap gap-x-4 gap-y-2 text-xs"
+      className="[&_a]:text-navy-200 hover:[&_a]:text-primary flex flex-wrap gap-x-5 text-sm [&_a]:inline-block [&_a]:py-2"
     >
       {filterLinks(pathname).map((link) => (
         <li key={link.href}>

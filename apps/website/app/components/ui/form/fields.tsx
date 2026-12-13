@@ -112,7 +112,7 @@ export function FieldError({ className, variant, ...props }: FieldErrorProps) {
 export function Checkbox({ error, id, label, registration, value }: CheckboxProps) {
   return (
     <div className="space-y-1">
-      <div className="flex items-start gap-3">
+      <div className="flex items-start">
         <input
           id={id}
           type="checkbox"
@@ -122,7 +122,7 @@ export function Checkbox({ error, id, label, registration, value }: CheckboxProp
           className="accent-secondary mt-1 size-5 shrink-0"
           {...registration}
         />
-        <label htmlFor={id} className="text-foreground text-base">
+        <label htmlFor={id} className="text-foreground pl-3 text-base">
           {label}
         </label>
       </div>
