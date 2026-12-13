@@ -8,16 +8,16 @@ import { stegaClean } from "@sanity/client/stega";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-const pageTitle = "President's Message";
+const TITLE = "President's Message";
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | ${pageTitle} 📜`,
+  title: `${BASE_TITLE} | ${TITLE} 📜`,
   description: PAGE_DESCRIPTIONS.presidentsMessage,
 };
 
 export default function PresidentsMessagePage() {
   return (
-    <Article title={pageTitle}>
+    <Article title={TITLE}>
       <Suspense fallback={<MutedP>Loading the message…</MutedP>}>
         <PresidentsMessage />
       </Suspense>

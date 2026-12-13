@@ -6,16 +6,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import GrievanceForm from "./form-client";
 
-const pageTitle = "File a Grievance";
+const TITLE = "File a Grievance";
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${TITLE}`,
   description: "File a grievance with the Bal Vihar of St. Louis Grievance Committee.",
 };
 
 export default function GrievancePage() {
   return (
-    <Article title={pageTitle} className="md:columns-1">
+    <Article title={TITLE} className="md:columns-1">
       <P>
         If you have a grievance, please fill out the form below. The grievance will be reviewed by
         the Grievance Committee and appropriate action will be taken.

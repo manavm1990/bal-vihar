@@ -49,7 +49,7 @@ import {
   VOLUNTEER_IDEAS,
 } from "./impact-award-content";
 
-const pageTitle = "B-VISION Impact Award";
+const TITLE = "B-VISION Impact Award";
 const SECTIONS = [
   { href: "#who-can-apply", title: "Who can apply" },
   { href: "#your-year", title: "Your award year" },
@@ -70,7 +70,7 @@ const tierVariants = cva("flex flex-col gap-4 rounded-lg border border-t-8 p-4 s
 });
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${TITLE}`,
   description:
     "Bal Vihar's award for youth volunteer hours: who can apply, how hours are counted, the Bronze, Silver and Gold levels, and how to apply.",
 };
@@ -82,7 +82,7 @@ export default async function ImpactAwardPage() {
     <article className="space-y-12">
       <header>
         <div className="space-y-2">
-          <H1>{pageTitle}</H1>
+          <H1>{TITLE}</H1>
           <LeadP>
             Bal Vihar's award for youth who give their time to the community.
             {award.year ? ` ${award.year} award year.` : ""}

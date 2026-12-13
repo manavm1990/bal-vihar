@@ -7,10 +7,10 @@ import { getVolunteerRosterData } from "@lib/sanity/volunteer-roster";
 import type { Metadata } from "next";
 import VolunteerRoster from "./volunteer-roster.client";
 
-const pageTitle = "Our Volunteers";
+const TITLE = "Our Volunteers";
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${TITLE}`,
   description:
     "Thank you to the volunteers who helped run Bal Vihar's events, classes and administration, listed by event and A to Z.",
 };
@@ -20,7 +20,7 @@ export default async function VolunteersPage() {
   const roster = getVolunteerRosterData(result?.data);
 
   return (
-    <Article title={pageTitle} subtitle={roster.schoolYear ?? undefined} className="md:columns-1">
+    <Article title={TITLE} subtitle={roster.schoolYear ?? undefined} className="md:columns-1">
       {roster.byActivity.length === 0 ? (
         <MutedP>Coming soon.</MutedP>
       ) : (

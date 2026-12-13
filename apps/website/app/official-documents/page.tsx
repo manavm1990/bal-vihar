@@ -3,17 +3,17 @@ import { MutedP, P, Ul } from "@components/ui/typography";
 import { BASE_TITLE, OFFICIAL_DOCUMENTS } from "@lib/constants";
 import type { Metadata } from "next";
 
-const pageTitle = "Official Documents";
+const TITLE = "Official Documents";
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${TITLE}`,
   description:
     "The incorporation, tax-exempt status and financial review documents of Bal Vihar of St. Louis.",
 };
 
 export default function OfficialDocumentsPage() {
   return (
-    <Article title={pageTitle} className="md:columns-1">
+    <Article title={TITLE} className="md:columns-1">
       <section className="space-y-4">
         <P>
           Bal Vihar of St. Louis is a Missouri nonprofit corporation and a 501(c)(3) tax-exempt

@@ -3,10 +3,10 @@ import { P, Small } from "@components/ui/typography";
 import { BASE_TITLE, PAGE_DESCRIPTIONS } from "@lib/constants";
 import type { Metadata } from "next";
 
-const pageTitle = "Privacy ℹ️";
+const TITLE = "Privacy ℹ️";
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${TITLE}`,
   description: PAGE_DESCRIPTIONS.privacy,
 };
 

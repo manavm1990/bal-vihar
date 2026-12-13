@@ -10,10 +10,10 @@ import { CheckIcon } from "@radix-ui/react-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const pageTitle = "New Families";
+const TITLE = "New Families";
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${TITLE}`,
   description:
     "Everything new Bal Vihar families need: what a Sunday looks like, drop-off and pick-up, what to bring, and who to ask.",
 };
@@ -82,7 +82,7 @@ export default function NewFamiliesPage() {
   return (
     <article className="space-y-10">
       <header className="space-y-4">
-        <H1>{pageTitle}</H1>
+        <H1>{TITLE}</H1>
         <LeadP className="max-w-prose">
           Everything you need before your first Sunday: what the day looks like, what to bring, how
           drop-off and pick-up work, and who to ask.

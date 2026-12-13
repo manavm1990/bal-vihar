@@ -17,10 +17,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import VolunteerApplicationForm from "./form-client";
 
-const pageTitle = "Volunteering";
+const TITLE = "Volunteering";
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${TITLE}`,
   description:
     "Why volunteering matters at Bal Vihar, and the education, event and administration roles where parents and youth can help, and how to apply.",
 };
@@ -168,7 +168,7 @@ export default function VolunteeringPage() {
   return (
     <article className="space-y-10">
       <header className="space-y-4">
-        <H1>{pageTitle}</H1>
+        <H1>{TITLE}</H1>
         <LeadP className="max-w-prose">
           Bal Vihar is a non-profit run entirely by community volunteers, and all parents are
           expected to share the workload. That is what lets us run effectively and efficiently.

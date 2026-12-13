@@ -3,10 +3,10 @@ import { H3, LeadP, P, Strong } from "@components/ui/typography";
 import { BASE_TITLE, PAGE_DESCRIPTIONS } from "@lib/constants";
 import type { Metadata } from "next";
 
-const pageTitle = "Terms of Use";
+const TITLE = "Terms of Use";
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${TITLE}`,
   description: PAGE_DESCRIPTIONS.terms,
 };
 

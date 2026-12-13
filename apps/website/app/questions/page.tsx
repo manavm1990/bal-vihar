@@ -20,10 +20,10 @@ import Link from "next/link";
 import type { FAQPage, WithContext } from "schema-dts";
 import ContactForm from "./form-client";
 
-const pageTitle = "Questions & Contact";
+const TITLE = "Questions & Contact";
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${TITLE}`,
   description:
     "Frequently asked questions about Bal Vihar of St. Louis, plus contact information and a message form.",
 };

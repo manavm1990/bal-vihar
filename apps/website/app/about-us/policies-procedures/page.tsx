@@ -7,10 +7,10 @@ import { getPolicies } from "@lib/sanity/policies";
 import { POLICIES_QUERY } from "@lib/sanity/queries";
 import { ABOUT_US_TITLE } from "../constants";
 
-const pageTitle = "Policies & Procedures 📜";
+const TITLE = "Policies & Procedures 📜";
 
 export const metadata = {
-  title: `${ABOUT_US_TITLE} | ${pageTitle}`,
+  title: `${ABOUT_US_TITLE} | ${TITLE}`,
   description: PAGE_DESCRIPTIONS.policies,
 } as const;
 
@@ -20,7 +20,7 @@ export default async function PoliciesProceduresPage() {
 
   return (
     <div className="space-y-8 [&_h5]:mt-2 [&_ul]:my-2">
-      <H1>{pageTitle}</H1>
+      <H1>{TITLE}</H1>
 
       {intro && <LeadP>{intro}</LeadP>}
 

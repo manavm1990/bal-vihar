@@ -4,10 +4,10 @@ import { PAGE_DESCRIPTIONS } from "@lib/constants";
 import type { Metadata } from "next";
 import { ABOUT_US_TITLE } from "../constants";
 
-const pageTitle = "History 📜";
+const TITLE = "History 📜";
 
 export const metadata: Metadata = {
-  title: `${ABOUT_US_TITLE} | ${pageTitle}`,
+  title: `${ABOUT_US_TITLE} | ${TITLE}`,
   description: PAGE_DESCRIPTIONS.history,
 };
 

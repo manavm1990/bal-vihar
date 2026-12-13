@@ -8,10 +8,10 @@ import { stegaClean } from "@sanity/client/stega";
 import type { Metadata } from "next";
 import TeachingFaculty from "./teaching-faculty.client";
 
-const pageTitle = "Teaching Faculty";
+const TITLE = "Teaching Faculty";
 
 export const metadata: Metadata = {
-  title: `${BASE_TITLE} | ${pageTitle}`,
+  title: `${BASE_TITLE} | ${TITLE}`,
   description:
     "Who teaches each Bal Vihar group: class, bhajan and yoga teachers, youth assistants and program coordinators.",
 };
@@ -23,7 +23,7 @@ export default async function TeachingFacultyPage() {
   const isEmpty = view.groups.length === 0 && view.programs.length === 0;
 
   return (
-    <Article title={pageTitle} subtitle={view.schoolYear ?? undefined} className="md:columns-1">
+    <Article title={TITLE} subtitle={view.schoolYear ?? undefined} className="md:columns-1">
       {isEmpty ? <MutedP>Coming soon.</MutedP> : <TeachingFaculty view={view} />}
     </Article>
   );
