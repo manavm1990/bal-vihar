@@ -1,6 +1,6 @@
 export const HEADER_MENUS = [
   "About",
-  "Programs",
+  "Education",
   "Parents",
   "Teachers",
   "Volunteer",

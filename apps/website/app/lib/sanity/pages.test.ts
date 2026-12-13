@@ -43,13 +43,13 @@ test("only current pages with a real menu reach the header, labelled by menuLabe
   const now = new Date("2026-11-17T18:00:00Z");
   const pages = [
     createPage({ menu: "About", menuLabel: "Diwali" }),
-    createPage({ _id: "page-2", slug: "camp", title: "Camp", menu: "Programs" }),
+    createPage({ _id: "page-2", slug: "camp", title: "Camp", menu: "Education" }),
     createPage({ _id: "page-3", menu: "none" }),
     createPage({ _id: "page-4", menu: "About", endsOn: "2026-11-01" }),
   ];
 
   deepStrictEqual(getMenuPages(pages, now), [
     { menu: "About", name: "Diwali", link: "/diwali-2026" },
-    { menu: "Programs", name: "Camp", link: "/camp" },
+    { menu: "Education", name: "Camp", link: "/camp" },
   ]);
 });

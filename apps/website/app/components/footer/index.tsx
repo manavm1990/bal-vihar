@@ -6,7 +6,7 @@ import Links from "./links.client";
 const QUICK_LINKS = [
   { href: "/new-families", label: "New families" },
   { href: "/about-us", label: "About us" },
-  { href: "/education", label: "Programs" },
+  { href: "/education", label: "Education" },
   { href: "/volunteering", label: "Volunteer" },
   { href: "/questions", label: "Contact" },
   { href: REGISTRATION_URL, label: "Enroll" },

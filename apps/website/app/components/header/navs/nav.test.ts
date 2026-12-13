@@ -7,7 +7,7 @@ const getItems = (name: string) => mergeNavigation(EXTRA).find((item) => item.na
 
 const EXTRA = [
   { menu: "About", name: "Diwali 2026", link: "/diwali-2026" },
-  { menu: "Programs", name: "Summer camp", link: "/summer-camp" },
+  { menu: "Education", name: "Summer camp", link: "/summer-camp" },
 ] as const;
 
 test("without editor pages the navigation is unchanged", () => {
@@ -27,7 +27,7 @@ test("menus with groups file the page under More, menus without groups stay flat
     link: "/diwali-2026",
     group: "More",
   });
-  equal(getItems("Programs")?.at(-1)?.group, undefined);
+  equal(getItems("Education")?.at(-1)?.group, undefined);
 });
 
 test("every header menu an editor can pick is a real navigation menu", () => {

@@ -29,10 +29,10 @@ export const NAVIGATION = [
     ],
   },
   {
-    name: "Programs",
+    name: "Education",
     link: "/education",
     items: [
-      { name: "Programs Overview", link: "/education" },
+      { name: "Education Overview", link: "/education" },
       { name: "Curriculum", link: "/education/curriculum" },
       { name: "Teaching Faculty", link: "/education/teaching-faculty" },
     ],
@@ -60,7 +60,7 @@ export const NAVIGATION = [
   },
   {
     name: "Teachers",
-    link: "/education/curriculum",
+    link: "/official-documents",
     items: [
       { name: "Official Documents", link: "/official-documents", group: "Admin" },
       { name: "Submit an Expense", link: "/expense-reimbursement", group: "Admin" },
