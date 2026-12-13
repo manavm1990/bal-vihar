@@ -1,4 +1,4 @@
-import { type AwardDates, TO_BE_ANNOUNCED } from "@lib/sanity/impact-award";
+import { type ImpactAwardView, TO_BE_ANNOUNCED } from "@lib/sanity/impact-award";
 
 export interface AwardStep {
   key: string;
@@ -53,7 +53,7 @@ export const VOLUNTEER_IDEAS = [
   "Volunteer at an animal shelter",
 ] as const;
 
-export const getAwardEligibility = ({ trackingStart, trackingEnd }: AwardDates) =>
+export const getAwardEligibility = ({ trackingStart, trackingEnd }: ImpactAwardView["dates"]) =>
   [
     "You are a registered Bal Vihar youth in Y1 through Y5.",
     "You attended at least 75% of your classes.",
@@ -64,7 +64,7 @@ export const getAwardEligibility = ({ trackingStart, trackingEnd }: AwardDates) 
     "You apply through one organization only. If you apply through Bal Vihar, you report all your volunteer hours, at Bal Vihar and elsewhere, to Bal Vihar.",
   ] as const;
 
-export function getAwardSteps(dates: AwardDates): AwardStep[] {
+export function getAwardSteps(dates: ImpactAwardView["dates"]): AwardStep[] {
   const by = (date: string | null) => (date ? `By ${date}` : TO_BE_ANNOUNCED);
 
   return [
@@ -117,7 +117,7 @@ export function getAwardSteps(dates: AwardDates): AwardStep[] {
   ] as const;
 }
 
-export const getWhatHappensNext = ({ awards }: AwardDates) =>
+export const getWhatHappensNext = ({ awards }: ImpactAwardView["dates"]) =>
   [
     "Bal Vihar hours go to the Classroom Teaching, Community Projects or Events/Education Coordinator to confirm. If you and a coordinator disagree on your hours, the coordinator and the Youth Coordinator settle it.",
     "Hours from other organizations are checked at random. The award team calls at least two supervisors.",

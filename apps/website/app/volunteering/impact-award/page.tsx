@@ -22,14 +22,7 @@ import {
   Ul,
 } from "@components/ui/typography";
 import { BASE_TITLE } from "@lib/constants";
-import {
-  type AwardDates,
-  type AwardDownload,
-  type AwardTier,
-  fetchImpactAward,
-  type ImpactAwardView,
-  TO_BE_ANNOUNCED,
-} from "@lib/sanity/impact-award";
+import { fetchImpactAward, type ImpactAwardView, TO_BE_ANNOUNCED } from "@lib/sanity/impact-award";
 import { cn } from "@lib/utils";
 import { cva } from "class-variance-authority";
 import type { Metadata } from "next";
@@ -165,7 +158,7 @@ function Apply({ award }: ApplyProps) {
 }
 
 interface DownloadsProps {
-  downloads: AwardDownload[];
+  downloads: ImpactAwardView["downloads"];
 }
 
 function Downloads({ downloads }: DownloadsProps) {
@@ -196,7 +189,7 @@ function Downloads({ downloads }: DownloadsProps) {
 }
 
 interface EligibilityProps {
-  dates: AwardDates;
+  dates: ImpactAwardView["dates"];
 }
 
 function Eligibility({ dates }: EligibilityProps) {
@@ -371,7 +364,7 @@ function TierHours({ label, hours }: TierHoursProps) {
 }
 
 interface TiersProps {
-  tiers: AwardTier[];
+  tiers: ImpactAwardView["tiers"];
 }
 
 function Tiers({ tiers }: TiersProps) {
@@ -393,7 +386,7 @@ function Tiers({ tiers }: TiersProps) {
 }
 
 interface TierStepProps {
-  tier: AwardTier;
+  tier: ImpactAwardView["tiers"][number];
 }
 
 function TierStep({ tier }: TierStepProps) {
@@ -409,7 +402,7 @@ function TierStep({ tier }: TierStepProps) {
 }
 
 interface TrailProps {
-  dates: AwardDates;
+  dates: ImpactAwardView["dates"];
 }
 
 function Trail({ dates }: TrailProps) {

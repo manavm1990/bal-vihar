@@ -12,53 +12,12 @@ const TIER_LEVELS = [
 ] as const;
 export const TO_BE_ANNOUNCED = "To be announced";
 
-interface AwardContact {
-  name: string;
-  role: string | null;
-  email: string | null;
-  phone: string | null;
-  phoneHref: string | null;
-}
-
-export interface AwardDates {
-  trackingStart: string | null;
-  trackingEnd: string | null;
-  intent: string | null;
-  touchpointOne: string | null;
-  touchpointTwo: string | null;
-  apply: string | null;
-  awards: string | null;
-}
-
-export interface AwardDownload {
-  label: string;
-  description: string | null;
-  href: string;
-}
-
-export interface AwardTier {
-  name: string;
-  tone: "bronze" | "silver" | "gold";
-  teens: string;
-  youngAdults: string;
-}
-
-export interface ImpactAwardView {
-  year: string | null;
-  dates: AwardDates;
-  contact: AwardContact | null;
-  tiers: AwardTier[];
-  teachingHours: string[][];
-  communityIntro: string | null;
-  communityProjects: string[][];
-  downloads: AwardDownload[];
-}
-
+export type ImpactAwardView = ReturnType<typeof getImpactAward>;
 type ImpactAwardData = NonNullable<IMPACT_AWARD_QUERY_RESULT>;
 
 const clean = (value: string | null | undefined) => stegaClean(value ?? "").trim() || null;
 
-function getContact(coordinator: ImpactAwardData["coordinator"] | undefined): AwardContact | null {
+function getContact(coordinator: ImpactAwardData["coordinator"] | undefined) {
   const name = clean(coordinator?.name);
   if (!name) return null;
 
@@ -73,7 +32,7 @@ function getContact(coordinator: ImpactAwardData["coordinator"] | undefined): Aw
   };
 }
 
-function getDownloads(downloads: ImpactAwardData["downloads"] | undefined): AwardDownload[] {
+function getDownloads(downloads: ImpactAwardData["downloads"] | undefined) {
   return (downloads ?? []).flatMap((item) => {
     const label = clean(item.label);
     const href = clean(item.url);
@@ -84,7 +43,7 @@ function getDownloads(downloads: ImpactAwardData["downloads"] | undefined): Awar
   });
 }
 
-function getTiers(tiers: ImpactAwardData["tiers"] | undefined): AwardTier[] {
+function getTiers(tiers: ImpactAwardData["tiers"] | undefined) {
   return TIER_LEVELS.flatMap(({ key, name }) => {
     const teens = clean(tiers?.[key]?.teens);
     const youngAdults = clean(tiers?.[key]?.youngAdults);
@@ -93,7 +52,7 @@ function getTiers(tiers: ImpactAwardData["tiers"] | undefined): AwardTier[] {
   });
 }
 
-const getImpactAward = (data: IMPACT_AWARD_QUERY_RESULT | undefined): ImpactAwardView => ({
+const getImpactAward = (data: IMPACT_AWARD_QUERY_RESULT | undefined) => ({
   year: clean(data?.awardYear),
   dates: {
     trackingStart: clean(data?.dates?.trackingStart),
@@ -123,7 +82,7 @@ const getImpactAward = (data: IMPACT_AWARD_QUERY_RESULT | undefined): ImpactAwar
   downloads: getDownloads(data?.downloads),
 });
 
-export async function fetchImpactAward(): Promise<ImpactAwardView> {
+export async function fetchImpactAward() {
   const result = await fetchSanityOrNull(IMPACT_AWARD_QUERY, "the Impact Award");
 
   return getImpactAward(result?.data);
