@@ -1,10 +1,13 @@
 import Article from "@components/article";
+import AssistantList from "@components/assistant-list";
+import TeacherList from "@components/teacher-list";
 import { Card, CardContent, CardHeader, CardTitle } from "@components/ui/card";
-import { H2, LeadP, MutedP, P, Small, Strong, Ul } from "@components/ui/typography";
+import { H2, MutedP, P, Small, Strong, Ul } from "@components/ui/typography";
 import { BASE_TITLE } from "@lib/constants";
 import { fetchSanityOrNull, sanityFetchStaticParams } from "@lib/sanity/fetch";
 import { formatCalendarDate } from "@lib/sanity/maps/calendar";
 import { CLASS_PAGE_QUERY, CLASS_PAGES_QUERY } from "@lib/sanity/queries";
+import { createAssistants, createTeachers } from "@lib/sanity/teaching-faculty";
 import { stegaClean } from "@sanity/client/stega";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -51,17 +54,18 @@ async function ClassPageContent({ params }: ClassPageProps) {
 
   const sessions = page.sessions ?? [];
   const links = page.links ?? [];
+  const teachers = createTeachers(page.teachers);
+  const assistants = createAssistants(stegaClean(page.assistants));
 
   return (
     <Article title={page.title}>
       <Link href="/education/class-webpages" className="block w-fit">
         ← All class webpages
       </Link>
-      {page.teachers ? <LeadP>Taught by {page.teachers}</LeadP> : null}
       {page.pinnedNote || sessions.length > 0 || links.length > 0 ? null : (
         <Card>
           <CardContent className="p-4">
-            <MutedP>This class page is coming soon. Updates appear here after each class.</MutedP>
+            <MutedP>No class updates yet. They appear here after each class.</MutedP>
           </CardContent>
         </Card>
       )}
@@ -71,6 +75,15 @@ async function ClassPageContent({ params }: ClassPageProps) {
           <P className="wrap-break-word whitespace-pre-line">{page.pinnedNote}</P>
         </aside>
       ) : null}
+      {teachers.length === 0 ? null : (
+        <section className="space-y-4">
+          <H2 variant="plain" size="sm">
+            Teachers
+          </H2>
+          <TeacherList teachers={teachers} />
+        </section>
+      )}
+      <AssistantList assistants={assistants} />
       {sessions.length === 0 ? null : (
         <section className="space-y-4">
           <H2 variant="plain" size="sm">

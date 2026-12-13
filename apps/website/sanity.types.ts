@@ -65,31 +65,6 @@ export type TeachingFaculty = {
   _updatedAt: string;
   _rev: string;
   schoolYear: "2027-28" | "2026-27" | "2025-26";
-  groups?: Array<{
-    name: string;
-    kind: "balVihar" | "youth";
-    teams?: Array<{
-      subject: "Class" | "Bhajan" | "Yoga" | "Teachers";
-      section?: string;
-      teachers?: Array<{
-        name: string;
-        email?: string;
-        phone?: string;
-        isBackup?: boolean;
-        _type: "teacher";
-        _key: string;
-      }>;
-      assistants?: Array<
-        {
-          _key: string;
-        } & YouthAssistant
-      >;
-      _type: "teachingTeam";
-      _key: string;
-    }>;
-    _type: "teachingGroup";
-    _key: string;
-  }>;
   programs?: Array<{
     name: string;
     coordinators?: Array<{
@@ -168,9 +143,9 @@ export type SpreadsheetImport = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  kind: "calendar" | "volunteerRoster";
+  kind: "calendar" | "classTeachers" | "volunteerRoster";
   schoolYear?: "2027-28" | "2026-27" | "2025-26";
-  file: {
+  file?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
     _type: "file";
@@ -442,7 +417,7 @@ export type Page = {
   showUntil?: string;
   menu?:
     | "About"
-    | "Programs"
+    | "Education"
     | "Parents"
     | "Teachers"
     | "Volunteer"
@@ -637,7 +612,26 @@ export type ClassPage = {
     _type: "classSession";
     _key: string;
   }>;
-  teachers?: string;
+  teachers?: Array<{
+    name: string;
+    email?: string;
+    phone?: string;
+    photo?: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+    bio?: string;
+    _type: "classTeacher";
+    _key: string;
+  }>;
+  assistants?: Array<
+    {
+      _key: string;
+    } & YouthAssistant
+  >;
   pinnedNote?: string;
   links?: Array<
     {
@@ -838,12 +832,40 @@ export type CALENDAR_EVENTS_QUERY_RESULT = Array<{
 
 // Source: ../website/app/lib/sanity/queries.ts
 // Variable: CLASS_PAGE_QUERY
-// Query: *[_type == "classPage" && slug.current == $slug][0]{  _id,  title,  "slug": slug.current,  teachers,  pinnedNote,  links[]{    _key,    label,    url  },  "sessions": sessions[] | order(date desc){    _key,    date,    covered,    homework,    links[]{      _key,      label,      url    }  }}
+// Query: *[_type == "classPage" && slug.current == $slug][0]{  _id,  title,  "slug": slug.current,  teachers[]{ _key, name, email, phone, bio, photo{ asset->{    _id,    url,    metadata {      lqip,      dimensions { width, height }    }  },  alt,  caption,  hotspot,  crop } },  assistants[]{ _key, name, level },  pinnedNote,  links[]{    _key,    label,    url  },  "sessions": sessions[] | order(date desc){    _key,    date,    covered,    homework,    links[]{      _key,      label,      url    }  }}
 export type CLASS_PAGE_QUERY_RESULT = {
   _id: string;
   title: string;
   slug: string;
-  teachers: string | null;
+  teachers: Array<{
+    _key: string;
+    name: string;
+    email: string | null;
+    phone: string | null;
+    bio: string | null;
+    photo: {
+      asset: {
+        _id: string;
+        url: string;
+        metadata: {
+          lqip: string | null;
+          dimensions: {
+            width: number;
+            height: number;
+          } | null;
+        } | null;
+      } | null;
+      alt: null;
+      caption: null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+    } | null;
+  }> | null;
+  assistants: Array<{
+    _key: string;
+    name: string;
+    level: "Y4" | "Y5";
+  }> | null;
   pinnedNote: string | null;
   links: Array<{
     _key: string;
@@ -865,7 +887,7 @@ export type CLASS_PAGE_QUERY_RESULT = {
 
 // Source: ../website/app/lib/sanity/queries.ts
 // Variable: CLASS_PAGES_QUERY
-// Query: *[_type == "classPage"] | order(sortOrder asc){  _id,  title,  "slug": slug.current,  group,  teachers,  "hasContent": count(sessions) > 0 || count(links) > 0 || defined(pinnedNote)}
+// Query: *[_type == "classPage"] | order(sortOrder asc){  _id,  title,  "slug": slug.current,  group,  "teachers": array::join(teachers[defined(name)].name, ", "),  "hasContent": count(teachers) > 0 || count(sessions) > 0 || count(links) > 0 || defined(pinnedNote)}
 export type CLASS_PAGES_QUERY_RESULT = Array<{
   _id: string;
   title: string;
@@ -1185,9 +1207,9 @@ export type PAGES_QUERY_RESULT = Array<{
   menu:
     | "About"
     | "Contact"
+    | "Education"
     | "none"
     | "Parents"
-    | "Programs"
     | "Teachers"
     | "Volunteer"
     | null;
@@ -1532,40 +1554,69 @@ export type PRESIDENTS_MESSAGE_QUERY_RESULT =
 
 // Source: ../website/app/lib/sanity/queries.ts
 // Variable: TEACHING_FACULTY_QUERY
-// Query: *[_id == "teachingFaculty"][0]{  _id,  schoolYear,  groups[]{    _key,    name,    kind,    teams[]{      _key,      subject,      section,      teachers[]{ _key, isBackup, name, email, phone },      assistants[]{ _key, name, level }    }  },  programs[]{    _key,    name,    coordinators[]{ _key, name, email, phone },    team[]{ _key, name, email, phone },    assistants[]{ _key, name, level }  }}
-export type TEACHING_FACULTY_QUERY_RESULT =
-  | {
-      _id: "teachingFaculty";
-      schoolYear: null;
-      groups: null;
-      programs: null;
-    }
-  | {
-      _id: "teachingFaculty";
-      schoolYear: "2025-26" | "2026-27" | "2027-28" | null;
-      groups: null;
-      programs: null;
-    }
-  | {
-      _id: "teachingFaculty";
-      schoolYear: "2025-26" | "2026-27" | "2027-28";
-      groups: null;
-      programs: null;
-    }
-  | {
-      _id: "teachingFaculty";
-      schoolYear: "2025-26" | "2026-27" | "2027-28";
-      groups: Array<{
-        _key: string;
-        name: string;
-        kind: "balVihar" | "youth";
-        teams: Array<{
+// Query: {  "classes": *[_type == "classPage" && (count(teachers) > 0 || count(assistants) > 0)] | order(sortOrder asc){    _id,    title,    "slug": slug.current,    group,    teachers[]{ _key, name, email, phone, bio, photo{ asset->{    _id,    url,    metadata {      lqip,      dimensions { width, height }    }  },  alt,  caption,  hotspot,  crop } },    assistants[]{ _key, name, level }  },  "faculty": *[_id == "teachingFaculty"][0]{    schoolYear,    programs[]{      _key,      name,      coordinators[]{ _key, name, email, phone },      team[]{ _key, name, email, phone },      assistants[]{ _key, name, level }    }  }}
+export type TEACHING_FACULTY_QUERY_RESULT = {
+  classes: Array<{
+    _id: string;
+    title: string;
+    slug: string;
+    group: "enrichment" | "grade" | "other" | "youth";
+    teachers: Array<{
+      _key: string;
+      name: string;
+      email: string | null;
+      phone: string | null;
+      bio: string | null;
+      photo: {
+        asset: {
+          _id: string;
+          url: string;
+          metadata: {
+            lqip: string | null;
+            dimensions: {
+              width: number;
+              height: number;
+            } | null;
+          } | null;
+        } | null;
+        alt: null;
+        caption: null;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+      } | null;
+    }> | null;
+    assistants: Array<{
+      _key: string;
+      name: string;
+      level: "Y4" | "Y5";
+    }> | null;
+  }>;
+  faculty:
+    | {
+        schoolYear: null;
+        programs: null;
+      }
+    | {
+        schoolYear: "2025-26" | "2026-27" | "2027-28" | null;
+        programs: null;
+      }
+    | {
+        schoolYear: "2025-26" | "2026-27" | "2027-28";
+        programs: null;
+      }
+    | {
+        schoolYear: "2025-26" | "2026-27" | "2027-28";
+        programs: Array<{
           _key: string;
-          subject: "Bhajan" | "Class" | "Teachers" | "Yoga";
-          section: string | null;
-          teachers: Array<{
+          name: string;
+          coordinators: Array<{
             _key: string;
-            isBackup: boolean | null;
+            name: string;
+            email: string | null;
+            phone: string | null;
+          }> | null;
+          team: Array<{
+            _key: string;
             name: string;
             email: string | null;
             phone: string | null;
@@ -1576,30 +1627,9 @@ export type TEACHING_FACULTY_QUERY_RESULT =
             level: "Y4" | "Y5";
           }> | null;
         }> | null;
-      }> | null;
-      programs: Array<{
-        _key: string;
-        name: string;
-        coordinators: Array<{
-          _key: string;
-          name: string;
-          email: string | null;
-          phone: string | null;
-        }> | null;
-        team: Array<{
-          _key: string;
-          name: string;
-          email: string | null;
-          phone: string | null;
-        }> | null;
-        assistants: Array<{
-          _key: string;
-          name: string;
-          level: "Y4" | "Y5";
-        }> | null;
-      }> | null;
-    }
-  | null;
+      }
+    | null;
+};
 
 // Source: ../website/app/lib/sanity/queries.ts
 // Variable: VOLUNTEER_ROSTER_QUERY
@@ -1659,8 +1689,8 @@ export type VOLUNTEERS_LIST_QUERY_RESULT =
 declare global {
   interface SanityQueries {
     '*[_type == "calendarEvent"] | order(date asc) {\n  _id,\n  title,\n  date,\n  location,\n  eventType,\n  time,\n  description,\n  isHighlighted,\n  "detailsSlug": *[_type == "page" && event._ref == ^._id][0].slug.current\n}': CALENDAR_EVENTS_QUERY_RESULT;
-    '*[_type == "classPage" && slug.current == $slug][0]{\n  _id,\n  title,\n  "slug": slug.current,\n  teachers,\n  pinnedNote,\n  links[]{\n    _key,\n    label,\n    url\n  },\n  "sessions": sessions[] | order(date desc){\n    _key,\n    date,\n    covered,\n    homework,\n    links[]{\n      _key,\n      label,\n      url\n    }\n  }\n}': CLASS_PAGE_QUERY_RESULT;
-    '*[_type == "classPage"] | order(sortOrder asc){\n  _id,\n  title,\n  "slug": slug.current,\n  group,\n  teachers,\n  "hasContent": count(sessions) > 0 || count(links) > 0 || defined(pinnedNote)\n}': CLASS_PAGES_QUERY_RESULT;
+    '*[_type == "classPage" && slug.current == $slug][0]{\n  _id,\n  title,\n  "slug": slug.current,\n  teachers[]{ _key, name, email, phone, bio, photo{ asset->{\n    _id,\n    url,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  alt,\n  caption,\n  hotspot,\n  crop } },\n  assistants[]{ _key, name, level },\n  pinnedNote,\n  links[]{\n    _key,\n    label,\n    url\n  },\n  "sessions": sessions[] | order(date desc){\n    _key,\n    date,\n    covered,\n    homework,\n    links[]{\n      _key,\n      label,\n      url\n    }\n  }\n}': CLASS_PAGE_QUERY_RESULT;
+    '*[_type == "classPage"] | order(sortOrder asc){\n  _id,\n  title,\n  "slug": slug.current,\n  group,\n  "teachers": array::join(teachers[defined(name)].name, ", "),\n  "hasContent": count(teachers) > 0 || count(sessions) > 0 || count(links) > 0 || defined(pinnedNote)\n}': CLASS_PAGES_QUERY_RESULT;
     '*[_id == "faqs"][0]{\n  _id,\n  items[]{\n    _key,\n    question,\n    answer\n  },\n  contactReasons[]{ _key, label }\n}': FAQS_QUERY_RESULT;
     '*[_id == "homePage"][0]{\n  _id,\n  _updatedAt,\n  title,\n  noticeText,\n  noticeHref,\n  noticeLabel,\n  noticeUntil,\n  bannerImage{ asset->{\n    _id,\n    url,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  alt,\n  caption,\n  hotspot,\n  crop }\n}': HOME_PAGE_QUERY_RESULT;
     '*[_id == "quickLinks"][0]{\n  cards[]{ _key, title, href, text }\n}': QUICK_LINKS_QUERY_RESULT;
@@ -1673,7 +1703,7 @@ declare global {
     '*[_id == "photoGallery"][0]{\n  _id,\n  title,\n  photos[]{\n    _key,\n    title,\n    schoolYear,\n    note,\n    featured,\n    pages,\n    image{ asset->{\n    _id,\n    url,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  alt,\n  caption,\n  hotspot,\n  crop }\n  }\n}': PHOTO_GALLERY_QUERY_RESULT;
     '*[_id == "policies"][0]{\n  _id,\n  intro,\n  sections[]{\n    _key,\n    title,\n    "slug": slug.current,\n    intro,\n    callToAction{\n      text,\n      label,\n      href\n    },\n    items[]{\n      _key,\n      title,\n      body\n    }\n  }\n}': POLICIES_QUERY_RESULT;
     '*[_id == "presidentsMessage"][0]{\n  date,\n  body,\n  signedBy\n}': PRESIDENTS_MESSAGE_QUERY_RESULT;
-    '*[_id == "teachingFaculty"][0]{\n  _id,\n  schoolYear,\n  groups[]{\n    _key,\n    name,\n    kind,\n    teams[]{\n      _key,\n      subject,\n      section,\n      teachers[]{ _key, isBackup, name, email, phone },\n      assistants[]{ _key, name, level }\n    }\n  },\n  programs[]{\n    _key,\n    name,\n    coordinators[]{ _key, name, email, phone },\n    team[]{ _key, name, email, phone },\n    assistants[]{ _key, name, level }\n  }\n}': TEACHING_FACULTY_QUERY_RESULT;
+    '{\n  "classes": *[_type == "classPage" && (count(teachers) > 0 || count(assistants) > 0)] | order(sortOrder asc){\n    _id,\n    title,\n    "slug": slug.current,\n    group,\n    teachers[]{ _key, name, email, phone, bio, photo{ asset->{\n    _id,\n    url,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  alt,\n  caption,\n  hotspot,\n  crop } },\n    assistants[]{ _key, name, level }\n  },\n  "faculty": *[_id == "teachingFaculty"][0]{\n    schoolYear,\n    programs[]{\n      _key,\n      name,\n      coordinators[]{ _key, name, email, phone },\n      team[]{ _key, name, email, phone },\n      assistants[]{ _key, name, level }\n    }\n  }\n}': TEACHING_FACULTY_QUERY_RESULT;
     '*[_id == "volunteerRoster"][0]{\n  _id,\n  schoolYear,\n  activities[]{\n    _key,\n    name,\n    volunteers\n  }\n}': VOLUNTEER_ROSTER_QUERY_RESULT;
     '*[_id == "volunteersList"][0]{\n  _id,\n  teams[]{\n    _key,\n    name,\n    description,\n    members[]{\n      _key,\n      name,\n      email,\n      phone\n    }\n  }\n}': VOLUNTEERS_LIST_QUERY_RESULT;
   }

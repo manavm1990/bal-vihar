@@ -8,6 +8,12 @@ export const ADMIN_OFFICE = {
   phoneHref: "+16364589634",
 } as const;
 export const BASE_TITLE = "Bal Vihar of St. Louis";
+export const CLASS_GROUPS = [
+  { value: "grade", heading: "Grade levels (K–7)" },
+  { value: "youth", heading: "Youth" },
+  { value: "enrichment", heading: "Enrichment" },
+  { value: "other", heading: "Other" },
+];
 export const DESCRIPTION =
   "Center for Indian Cultural Education – Bal Vihar of St. Louis is a nonprofit organization that has served the Metro St. Louis Indian community since 1992 by teaching Indian cultural education, values, discipline, tolerance, and devotion to children ages 5–18.";
 export const FEDERAL_TAX_ID = "20-2542002";

@@ -13,14 +13,14 @@ const TITLE = "Teaching Faculty";
 export const metadata: Metadata = {
   title: `${BASE_TITLE} | ${TITLE}`,
   description:
-    "Who teaches each Bal Vihar group: class, bhajan and yoga teachers, youth assistants and program coordinators.",
+    "Who teaches each Bal Vihar class, with bhajan, yoga and art teachers, youth assistants and program coordinators.",
 };
 
 export default async function TeachingFacultyPage() {
   const result = await fetchSanityOrNull(TEACHING_FACULTY_QUERY, "the teaching faculty");
   // defineLive brands string literals as StegaString; strip before TypeGen unions / kind checks.
   const view = getTeachingFacultyView(result?.data == null ? null : stegaClean(result.data));
-  const isEmpty = view.groups.length === 0 && view.programs.length === 0;
+  const isEmpty = view.classes.length === 0 && view.programs.length === 0;
 
   return (
     <Article title={TITLE} subtitle={view.schoolYear ?? undefined}>

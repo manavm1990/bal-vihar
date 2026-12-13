@@ -29,7 +29,8 @@ export const CLASS_PAGE_QUERY = defineQuery(`*[_type == "classPage" && slug.curr
   _id,
   title,
   "slug": slug.current,
-  teachers,
+  teachers[]{ _key, name, email, phone, bio, photo{ ${imageFields} } },
+  assistants[]{ _key, name, level },
   pinnedNote,
   links[]{
     _key,
@@ -54,8 +55,8 @@ export const CLASS_PAGES_QUERY = defineQuery(`*[_type == "classPage"] | order(so
   title,
   "slug": slug.current,
   group,
-  teachers,
-  "hasContent": count(sessions) > 0 || count(links) > 0 || defined(pinnedNote)
+  "teachers": array::join(teachers[defined(name)].name, ", "),
+  "hasContent": count(teachers) > 0 || count(sessions) > 0 || count(links) > 0 || defined(pinnedNote)
 }`);
 
 export const FAQS_QUERY = defineQuery(`*[_id == "faqs"][0]{
@@ -200,27 +201,24 @@ export const PRESIDENTS_MESSAGE_QUERY = defineQuery(`*[_id == "presidentsMessage
   signedBy
 }`);
 
-export const TEACHING_FACULTY_QUERY = defineQuery(`*[_id == "teachingFaculty"][0]{
-  _id,
-  schoolYear,
-  groups[]{
-    _key,
-    name,
-    kind,
-    teams[]{
+export const TEACHING_FACULTY_QUERY = defineQuery(`{
+  "classes": *[_type == "classPage" && (count(teachers) > 0 || count(assistants) > 0)] | order(sortOrder asc){
+    _id,
+    title,
+    "slug": slug.current,
+    group,
+    teachers[]{ _key, name, email, phone, bio, photo{ ${imageFields} } },
+    assistants[]{ _key, name, level }
+  },
+  "faculty": *[_id == "teachingFaculty"][0]{
+    schoolYear,
+    programs[]{
       _key,
-      subject,
-      section,
-      teachers[]{ _key, isBackup, name, email, phone },
+      name,
+      coordinators[]{ _key, name, email, phone },
+      team[]{ _key, name, email, phone },
       assistants[]{ _key, name, level }
     }
-  },
-  programs[]{
-    _key,
-    name,
-    coordinators[]{ _key, name, email, phone },
-    team[]{ _key, name, email, phone },
-    assistants[]{ _key, name, level }
   }
 }`);
 

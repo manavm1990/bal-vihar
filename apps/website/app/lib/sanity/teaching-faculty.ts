@@ -3,21 +3,21 @@ import { cleanText, type DirectoryPerson, getContactLinks, sortDirectory } from 
 
 type Credit =
   | { kind: "assistant"; person: DirectoryPerson; label: string; level: string }
-  | { kind: "coordinator" | "team"; person: DirectoryPerson; label: string }
-  | { kind: "subject"; person: DirectoryPerson; label: string; subject: string };
+  | { kind: "coordinator" | "teacher" | "team"; person: DirectoryPerson; label: string };
 
 export type FacultyAssistant = ReturnType<typeof createAssistants>[number];
-export type FacultyGroup = ReturnType<typeof createGroups>[number];
+export type FacultyClass = ReturnType<typeof createClasses>[number];
 export type FacultyProgram = ReturnType<typeof createPrograms>[number];
-export type FacultyTeam = FacultyGroup["teams"][number];
 type SanityAssistant = NonNullable<SanityProgram["assistants"]>[number];
-type SanityFaculty = NonNullable<TEACHING_FACULTY_QUERY_RESULT>;
+type SanityClass = TEACHING_FACULTY_QUERY_RESULT["classes"][number];
+type SanityFaculty = NonNullable<TEACHING_FACULTY_QUERY_RESULT["faculty"]>;
 type SanityPerson = NonNullable<SanityProgram["team"]>[number];
 type SanityProgram = NonNullable<SanityFaculty["programs"]>[number];
+type SanityTeacher = NonNullable<SanityClass["teachers"]>[number];
 export type TeachingFacultyView = ReturnType<typeof getTeachingFacultyView>;
 
-function buildDirectory(groups: FacultyGroup[], programs: FacultyProgram[]) {
-  const credits = getCredits(groups, programs);
+function buildDirectory(classes: FacultyClass[], programs: FacultyProgram[]) {
+  const credits = getCredits(classes, programs);
   const creditsById = Map.groupBy(credits, ({ person }) => person.id);
   // Reversed so the first credit's contact details win, as Map keeps the last duplicate.
   const people = new Map(credits.toReversed().map(({ person }) => [person.id, person]));
@@ -33,7 +33,7 @@ function buildDirectory(groups: FacultyGroup[], programs: FacultyProgram[]) {
   );
 }
 
-function createAssistants(list: SanityAssistant[] | null | undefined) {
+export function createAssistants(list: SanityAssistant[] | null | undefined) {
   return (list ?? []).flatMap((assistant) => {
     const name = cleanText(assistant.name);
 
@@ -43,31 +43,22 @@ function createAssistants(list: SanityAssistant[] | null | undefined) {
   });
 }
 
-function createGroups(list: SanityFaculty["groups"] | undefined) {
-  return (list ?? []).flatMap((group) => {
-    const name = cleanText(group.name);
-    if (!name) return [];
+function createClasses(list: SanityClass[] | undefined) {
+  return (list ?? []).flatMap((item) => {
+    const name = cleanText(item.title);
 
-    const teams = (group.teams ?? []).flatMap((team) => {
-      const subject = cleanText(team.subject);
-      if (!subject) return [];
-
-      return [
-        {
-          key: team._key,
-          subject,
-          section: cleanText(team.section) || null,
-          teachers: (team.teachers ?? []).flatMap(
-            (slot) => createPerson(slot, slot.isBackup === true) ?? [],
-          ),
-          assistants: createAssistants(team.assistants),
-        },
-      ] as const;
-    });
-
-    return [
-      { key: group._key, name, kind: group.kind === "youth" ? "youth" : "balVihar", teams },
-    ] as const;
+    return name
+      ? ([
+          {
+            key: item._id,
+            name,
+            group: cleanText(item.group),
+            href: `/education/classes/${cleanText(item.slug)}`,
+            teachers: createTeachers(item.teachers),
+            assistants: createAssistants(item.assistants),
+          },
+        ] as const)
+      : [];
   });
 }
 
@@ -75,7 +66,7 @@ function createPeople(list: SanityPerson[] | null | undefined) {
   return (list ?? []).flatMap((person) => createPerson(person) ?? []);
 }
 
-function createPerson(person: SanityPerson | null, isBackup = false) {
+function createPerson(person: SanityPerson | null) {
   const name = cleanText(person?.name);
 
   return !person || !name
@@ -83,7 +74,6 @@ function createPerson(person: SanityPerson | null, isBackup = false) {
     : ({
         id: name.toLowerCase(),
         name,
-        isBackup,
         ...getContactLinks(person.email, person.phone),
       } as const);
 }
@@ -106,7 +96,20 @@ function createPrograms(list: SanityFaculty["programs"] | undefined) {
   });
 }
 
-const formatSubject = (subject: string) => (subject === "Teachers" ? "Youth" : subject);
+export const createTeachers = (list: SanityTeacher[] | null | undefined) =>
+  (list ?? []).flatMap((teacher) => {
+    const person = createPerson(teacher);
+
+    return person
+      ? ([
+          {
+            ...person,
+            bio: cleanText(teacher.bio),
+            photo: teacher.photo?.asset ? teacher.photo : null,
+          },
+        ] as const)
+      : [];
+  });
 
 const getAssistantCredits = (assistants: FacultyAssistant[], label: string): Credit[] =>
   assistants.map(({ name, level }) => ({
@@ -116,7 +119,7 @@ const getAssistantCredits = (assistants: FacultyAssistant[], label: string): Cre
     level,
   }));
 
-const getCredits = (groups: FacultyGroup[], programs: FacultyProgram[]): Credit[] => [
+const getCredits = (classes: FacultyClass[], programs: FacultyProgram[]): Credit[] => [
   ...programs.flatMap((program): Credit[] => [
     ...program.coordinators.map((person) => ({
       kind: "coordinator" as const,
@@ -126,35 +129,22 @@ const getCredits = (groups: FacultyGroup[], programs: FacultyProgram[]): Credit[
     ...program.team.map((person) => ({ kind: "team" as const, person, label: program.name })),
     ...getAssistantCredits(program.assistants, program.name),
   ]),
-  ...groups.flatMap((group) =>
-    group.teams.flatMap((team): Credit[] => {
-      const subject = formatSubject(team.subject);
-
-      return [
-        ...team.teachers.map((person) => ({
-          kind: "subject" as const,
-          person,
-          subject,
-          label: person.isBackup ? `${group.name} (backup)` : group.name,
-        })),
-        ...getAssistantCredits(team.assistants, `${subject} ${group.name}`),
-      ];
-    }),
-  ),
+  ...classes.flatMap((item): Credit[] => [
+    ...item.teachers.map((person) => ({ kind: "teacher" as const, person, label: item.name })),
+    ...getAssistantCredits(item.assistants, item.name),
+  ]),
 ];
 
 function getRoles(credits: Credit[]) {
   const ofKind = <K extends Credit["kind"]>(kind: K) =>
-    credits.filter((credit): credit is Extract<Credit, { kind: K }> => credit.kind === kind);
-  const subjects = Map.groupBy(ofKind("subject"), ({ subject }) => subject);
+    credits.filter((credit): credit is Credit & { kind: K } => credit.kind === kind);
+  const classes = ofKind("teacher").map(({ label }) => label);
   const assistants = ofKind("assistant");
   const assistantLabels = [...new Set(assistants.map(({ label }) => label))];
 
   return [
     ...ofKind("coordinator").map(({ label }) => `Coordinator · ${label}`),
-    ...[...subjects].map(
-      ([subject, list]) => `${subject} ${list.map(({ label }) => label).join(", ")}`,
-    ),
+    ...(classes.length > 0 ? [`Teacher · ${classes.join(", ")}`] : []),
     ...ofKind("team").map(({ label }) => `${label} team`),
     ...(assistants.length > 0
       ? [`${assistants.at(-1)?.level} assistant · ${assistantLabels.join(", ")}`]
@@ -163,13 +153,13 @@ function getRoles(credits: Credit[]) {
 }
 
 export function getTeachingFacultyView(data: TEACHING_FACULTY_QUERY_RESULT | null | undefined) {
-  const groups = createGroups(data?.groups);
-  const programs = createPrograms(data?.programs);
+  const classes = createClasses(data?.classes);
+  const programs = createPrograms(data?.faculty?.programs);
 
   return {
-    schoolYear: cleanText(data?.schoolYear) || null,
-    groups,
+    schoolYear: cleanText(data?.faculty?.schoolYear) || null,
+    classes,
     programs,
-    directory: buildDirectory(groups, programs),
+    directory: buildDirectory(classes, programs),
   } as const;
 }

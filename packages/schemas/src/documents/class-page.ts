@@ -1,5 +1,6 @@
 import { BookIcon } from "@sanity/icons/Book";
 import { CalendarIcon } from "@sanity/icons/Calendar";
+import { UserIcon } from "@sanity/icons/User";
 import {
   type ConditionalPropertyCallbackContext,
   defineArrayMember,
@@ -7,6 +8,7 @@ import {
   defineType,
 } from "sanity";
 import { describeRepeatedDates, isAdminView } from "../field-rules";
+import { personFields } from "../objects/person-fields";
 import { getToday } from "../school-years";
 
 const GROUP_OPTIONS = [
@@ -116,8 +118,27 @@ export const classPage = defineType({
     defineField({
       name: "teachers",
       title: "Teachers",
-      type: "string",
-      description: 'Names separated by commas, e.g. "Asha Rao, Vikram Shah".',
+      type: "array",
+      description:
+        "One entry per teacher, shown on this class page. Everything here is public, so only add details approved for the website. Drag to reorder.",
+      of: [
+        defineArrayMember({
+          name: "classTeacher",
+          title: "Teacher",
+          type: "object",
+          icon: UserIcon,
+          fields: personFields(),
+          preview: { select: { title: "name", subtitle: "email", media: "photo" } },
+        }),
+      ],
+    }),
+    defineField({
+      name: "assistants",
+      title: "Youth assistants (optional)",
+      type: "array",
+      description:
+        "Y4 and Y5 students who help in this class. A teacher upload does not change them.",
+      of: [defineArrayMember({ type: "youthAssistant" })],
     }),
     defineField({
       name: "pinnedNote",

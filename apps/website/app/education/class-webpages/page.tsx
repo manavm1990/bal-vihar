@@ -1,7 +1,7 @@
 import Article from "@components/article";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@components/ui/card";
 import { H2, MutedP, P, Ul } from "@components/ui/typography";
-import { BASE_TITLE } from "@lib/constants";
+import { BASE_TITLE, CLASS_GROUPS } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { CLASS_PAGES_QUERY } from "@lib/sanity/queries";
 import { cn } from "@lib/utils";
@@ -9,17 +9,10 @@ import { stegaClean } from "@sanity/client/stega";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const GROUPS = [
-  { value: "grade", heading: "Grade levels (K–7)" },
-  { value: "youth", heading: "Youth" },
-  { value: "enrichment", heading: "Enrichment" },
-  { value: "other", heading: "Other" },
-];
-
 export const metadata: Metadata = {
   title: `${BASE_TITLE} | Class Webpages`,
   description:
-    "Find your child's class to see what was covered, homework and helpful links for every Bal Vihar class.",
+    "Find your child's class to see who teaches it, what was covered, homework and helpful links for every Bal Vihar class.",
 };
 
 export default async function EducationClassWebpagesPage() {
@@ -29,8 +22,8 @@ export default async function EducationClassWebpagesPage() {
   return (
     <Article title="Class Webpages">
       <P>
-        Find your child’s class to see what was covered, homework and helpful links. Classes show
-        Coming soon until their teacher posts the first update.
+        Find your child’s class to see who teaches it, what was covered, homework and helpful links.
+        Classes show Coming soon until there is something to see.
       </P>
       {classes.length === 0 ? (
         <Card>
@@ -40,7 +33,7 @@ export default async function EducationClassWebpagesPage() {
         </Card>
       ) : (
         <div className="space-y-8">
-          {GROUPS.map(({ value, heading }) => {
+          {CLASS_GROUPS.map(({ value, heading }) => {
             const inGroup = classes.filter((item) => stegaClean(item.group) === value);
 
             return inGroup.length === 0 ? null : (

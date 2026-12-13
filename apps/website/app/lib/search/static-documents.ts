@@ -87,7 +87,7 @@ const PAGE_ENTRIES = [
     href: "/education/teaching-faculty",
     title: "Teaching faculty",
     section: "Education",
-    text: "Who teaches each Bal Vihar group: class, bhajan and yoga teachers, youth assistants and program coordinators.",
+    text: "Who teaches each Bal Vihar class, with bhajan, yoga and art teachers, youth assistants and program coordinators.",
   },
   {
     href: "/expense-reimbursement",

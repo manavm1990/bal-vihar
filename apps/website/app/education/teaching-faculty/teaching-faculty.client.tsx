@@ -1,17 +1,18 @@
 "use client";
 
+import AssistantList from "@components/assistant-list";
 import Directory from "@components/directory";
 import OptionPicker from "@components/option-picker.client";
 import PageSection from "@components/page-section";
 import PersonContact from "@components/person-contact";
 import SectionNav from "@components/section-nav";
+import TeacherList from "@components/teacher-list";
 import { Card, CardContent, CardHeader } from "@components/ui/card";
-import { Eyebrow, H3, H4, MutedP, Ul } from "@components/ui/typography";
+import { Eyebrow, H3, MutedP, TextLink } from "@components/ui/typography";
+import { CLASS_GROUPS } from "@lib/constants";
 import type {
-  FacultyAssistant,
-  FacultyGroup,
+  FacultyClass,
   FacultyProgram,
-  FacultyTeam,
   TeachingFacultyView,
 } from "@lib/sanity/teaching-faculty";
 
@@ -20,9 +21,9 @@ interface TeachingFacultyProps {
 }
 
 export default function TeachingFaculty({ view }: TeachingFacultyProps) {
-  const { groups, programs, directory } = view;
+  const { classes, programs, directory } = view;
   const links = [
-    ...(groups.length > 0 ? [{ href: "#find-your-group", title: "Find your group" }] : []),
+    ...(classes.length > 0 ? [{ href: "#find-your-class", title: "Find your class" }] : []),
     ...(programs.length > 0 ? [{ href: "#programs", title: "Programs" }] : []),
     ...(directory.length > 0 ? [{ href: "#everyone", title: "Everyone, A to Z" }] : []),
   ];
@@ -30,62 +31,40 @@ export default function TeachingFaculty({ view }: TeachingFacultyProps) {
   return (
     <div className="space-y-10">
       <SectionNav label="On this page" links={links} />
-      {groups.length > 0 && <GroupPicker groups={groups} />}
+      {classes.length > 0 && <ClassPicker classes={classes} />}
       {programs.length > 0 && <Programs programs={programs} />}
       {directory.length > 0 && <Directory entries={directory} />}
     </div>
   );
 }
 
-interface AssistantListProps {
-  assistants: FacultyAssistant[];
+interface ClassPickerProps {
+  classes: FacultyClass[];
 }
 
-function AssistantList({ assistants }: AssistantListProps) {
-  return assistants.length === 0 ? null : (
-    <div className="bg-gray-50 space-y-1 rounded-md p-3">
-      <Eyebrow variant="primary">Youth assistants</Eyebrow>
-      <Ul variant="unstyled" className="space-y-0.5 text-sm">
-        {assistants.map((assistant) => (
-          <li key={assistant.key} className="flex items-center gap-2">
-            <span>{assistant.name}</span>
-            <span className="bg-navy-100 text-navy-900 rounded px-1.5 text-xs">
-              {assistant.level}
-            </span>
-          </li>
-        ))}
-      </Ul>
-    </div>
-  );
-}
-
-interface GroupPickerProps {
-  groups: FacultyGroup[];
-}
-
-function GroupPicker({ groups }: GroupPickerProps) {
+function ClassPicker({ classes }: ClassPickerProps) {
   return (
     <OptionPicker
-      id="find-your-group"
-      title="Find your group"
-      groups={[
-        { legend: "Bal Vihar group", options: groups.filter((group) => group.kind === "balVihar") },
-        { legend: "Youth Group", options: groups.filter((group) => group.kind === "youth") },
-      ]}
+      id="find-your-class"
+      title="Find your class"
+      groups={CLASS_GROUPS.map(({ value, heading }) => ({
+        legend: heading,
+        options: classes.filter(({ group }) => group === value),
+      }))}
     >
-      {(group) => (
+      {({ assistants, href, name, teachers }) => (
         <>
-          <H3 size="sm">
-            {group.kind === "youth" ? `Youth Group ${group.name}` : `Group ${group.name}`}
-          </H3>
-          {group.teams.length === 0 ? (
-            <MutedP>No one is listed for this group yet.</MutedP>
+          <H3 size="sm">{name}</H3>
+          {teachers.length === 0 ? (
+            <MutedP>No teachers are listed for this class yet.</MutedP>
           ) : (
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {group.teams.map((team) => (
-                <TeamColumn key={team.key} team={team} />
-              ))}
-            </div>
+            <TeacherList teachers={teachers} />
+          )}
+          <AssistantList assistants={assistants} />
+          {teachers.length === 0 ? null : (
+            <TextLink href={href} className="block w-fit">
+              Go to the {name} class page
+            </TextLink>
           )}
         </>
       )}
@@ -140,32 +119,5 @@ function Programs({ programs }: ProgramsProps) {
         ))}
       </div>
     </PageSection>
-  );
-}
-
-interface TeamColumnProps {
-  team: FacultyTeam;
-}
-
-function TeamColumn({ team }: TeamColumnProps) {
-  return (
-    <div className="min-w-0 space-y-3">
-      <div className="border-primary flex flex-wrap items-baseline gap-x-2 border-b-2 pb-1">
-        <H4 className="text-secondary text-lg">{team.subject}</H4>
-        {team.section && <MutedP>{team.section}</MutedP>}
-      </div>
-      {team.teachers.length === 0 ? (
-        <MutedP>No one listed.</MutedP>
-      ) : (
-        <Ul variant="unstyled" className="space-y-3">
-          {team.teachers.map((teacher) => (
-            <li key={teacher.id}>
-              <PersonContact person={teacher} />
-            </li>
-          ))}
-        </Ul>
-      )}
-      <AssistantList assistants={team.assistants} />
-    </div>
   );
 }
