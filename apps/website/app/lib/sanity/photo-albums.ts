@@ -7,8 +7,6 @@ import { fetchSanityOrNull } from "./fetch";
 import { urlFor } from "./image";
 import { PHOTO_ALBUM_QUERY, PHOTO_ALBUMS_QUERY } from "./queries";
 
-const LINK_PREVIEW_SIZE = { width: 1200, height: 630 };
-
 type AlbumPhoto = Omit<RawPhoto, "alt"> & { alt: string; path: string; shareHref: string };
 type AlbumResult = WithSchoolYear<NonNullable<PHOTO_ALBUM_QUERY_RESULT>>;
 
@@ -30,6 +28,8 @@ type RawPhoto = NonNullable<AlbumResult["photos"]>[number];
 type SummaryResult = WithSchoolYear<PHOTO_ALBUMS_QUERY_RESULT[number]>;
 type WithSchoolYear<T> = Omit<T, "schoolYear"> & { schoolYear: string };
 
+const LINK_PREVIEW_SIZE = { width: 1200, height: 630 };
+
 function createAlbum(album: AlbumResult): PhotoAlbum {
   const photos = (album.photos ?? [])
     .filter((photo) => photo.asset)
@@ -41,6 +41,20 @@ function createAlbum(album: AlbumResult): PhotoAlbum {
     path: getAlbumPath(album.slug),
     photos,
   };
+}
+
+export function createAlbumMetadata(album: PhotoAlbum | null): Metadata {
+  const cover = album?.photos[0];
+  if (!album || !cover) return {};
+
+  const year = album.schoolYear ? ` (school year ${album.schoolYear})` : "";
+
+  return createMetadata(
+    `${album.title} | ${BASE_TITLE}`,
+    `Photos from ${album.title} at ${BASE_TITLE}${year}.`,
+    album.path,
+    cover,
+  );
 }
 
 function createAlbumPhoto(album: AlbumResult, photo: RawPhoto, index: number): AlbumPhoto {
@@ -75,6 +89,18 @@ const createMetadata = (title: string, description: string, path: string, photo:
     },
   }) satisfies Metadata;
 
+export function createPhotoMetadata(album: PhotoAlbum | null, index: number): Metadata {
+  const photo = album?.photos[index];
+  if (!album || !photo) return {};
+
+  return createMetadata(
+    `${album.title}, photo ${index + 1} | ${BASE_TITLE}`,
+    photo.caption?.trim() || `Photo ${index + 1} of ${album.photos.length} from ${album.title}.`,
+    photo.path,
+    photo,
+  );
+}
+
 const createPhotoWhatsAppShareUrl = ({ schoolYear, title }: AlbumResult, path: string) =>
   createWhatsAppShareUrl([
     stegaClean(title),
@@ -96,45 +122,6 @@ const describeAlbum = ({
     .filter(Boolean)
     .join(" · ");
 
-const getAlbumPath = (slug: string) => `/photos/${stegaClean(slug)}`;
-
-const getLinkPreviewImageUrl = (photo: AlbumPhoto) =>
-  urlFor(photo)
-    .width(LINK_PREVIEW_SIZE.width)
-    .height(LINK_PREVIEW_SIZE.height)
-    .fit("crop")
-    .format("jpg")
-    .quality(75)
-    .url();
-
-const getPhotoPath = (slug: string, key: string) => `${getAlbumPath(slug)}/${stegaClean(key)}`;
-
-export function createAlbumMetadata(album: PhotoAlbum | null): Metadata {
-  const cover = album?.photos[0];
-  if (!album || !cover) return {};
-
-  const year = album.schoolYear ? ` (school year ${album.schoolYear})` : "";
-
-  return createMetadata(
-    `${album.title} | ${BASE_TITLE}`,
-    `Photos from ${album.title} at ${BASE_TITLE}${year}.`,
-    album.path,
-    cover,
-  );
-}
-
-export function createPhotoMetadata(album: PhotoAlbum | null, index: number): Metadata {
-  const photo = album?.photos[index];
-  if (!album || !photo) return {};
-
-  return createMetadata(
-    `${album.title}, photo ${index + 1} | ${BASE_TITLE}`,
-    photo.caption?.trim() || `Photo ${index + 1} of ${album.photos.length} from ${album.title}.`,
-    photo.path,
-    photo,
-  );
-}
-
 export async function fetchPhotoAlbum(slug: string, options?: FetchPhotoAlbumOptions) {
   const result = await fetchSanityOrNull(PHOTO_ALBUM_QUERY, "the photo gallery", { slug }, options);
   const album = result?.data ? createAlbum(result.data) : null;
@@ -153,3 +140,16 @@ export function findAlbumPhoto(album: PhotoAlbum | null, key: string) {
 
   return { index, photo: album?.photos[index] };
 }
+
+const getAlbumPath = (slug: string) => `/photos/${stegaClean(slug)}`;
+
+const getLinkPreviewImageUrl = (photo: AlbumPhoto) =>
+  urlFor(photo)
+    .width(LINK_PREVIEW_SIZE.width)
+    .height(LINK_PREVIEW_SIZE.height)
+    .fit("crop")
+    .format("jpg")
+    .quality(75)
+    .url();
+
+const getPhotoPath = (slug: string, key: string) => `${getAlbumPath(slug)}/${stegaClean(key)}`;
