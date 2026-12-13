@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function useMobile() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
-  const containerRef = useRef(null);
 
   const close = () => {
     setIsOpen(false);
@@ -25,5 +24,5 @@ export default function useMobile() {
     };
   }, [isOpen]);
 
-  return { isOpen, setIsOpen, activeSection, setActiveSection, close, containerRef } as const;
+  return { isOpen, setIsOpen, activeSection, setActiveSection, close } as const;
 }
