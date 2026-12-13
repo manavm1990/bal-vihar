@@ -5,7 +5,7 @@ import { isReducedMotionPreferred } from "@lib/utils";
 import { ChevronLeftIcon, ChevronRightIcon, Cross2Icon, Share1Icon } from "@radix-ui/react-icons";
 import useEmblaCarousel from "embla-carousel-react";
 import Image, { type StaticImageData } from "next/image";
-import { type KeyboardEvent, useCallback, useSyncExternalStore } from "react";
+import { type KeyboardEvent, useCallback, useSyncExternalStore, ViewTransition } from "react";
 import Button from "../button";
 import { Ul } from "../typography";
 import useImageGallery from "./use-image-gallery";
@@ -15,6 +15,7 @@ interface GalleryImageBase {
   caption?: string;
   id?: string;
   shareHref?: string;
+  transitionName?: string;
 }
 
 interface GalleryImage extends GalleryImageBase {
@@ -60,15 +61,17 @@ export default function ImageGallery({ images, label }: ImageGalleryProps) {
               onClick={() => open(position)}
               className="group focus-visible:ring-ring block w-full space-y-1.5 text-left focus-visible:ring-2 focus-visible:outline-none"
             >
-              <span className="relative block aspect-4/3 overflow-hidden rounded-lg border">
-                <GalleryPicture
-                  image={image}
-                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                  width={800}
-                  isThumbnail
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                />
-              </span>
+              <ViewTransition name={image.transitionName} share="photo-morph" default="none">
+                <span className="relative block aspect-4/3 overflow-hidden rounded-lg border">
+                  <GalleryPicture
+                    image={image}
+                    sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                    width={800}
+                    isThumbnail
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
+                </span>
+              </ViewTransition>
               {image.caption ? (
                 <span className="text-muted-foreground block text-sm">{image.caption}</span>
               ) : null}

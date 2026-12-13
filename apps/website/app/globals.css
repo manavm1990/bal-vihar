@@ -235,6 +235,61 @@
   }
 }
 
+/* Photo transitions: only the photo moves, and the rest of the page changes at once. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root) {
+  display: none;
+}
+
+::view-transition-new(root) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(.photo-morph) {
+    animation-duration: 350ms;
+    animation-timing-function: ease-in-out;
+  }
+
+  ::view-transition-old(.photo-next),
+  ::view-transition-new(.photo-previous) {
+    --photo-offset: -60px;
+  }
+
+  ::view-transition-new(.photo-next),
+  ::view-transition-old(.photo-previous) {
+    --photo-offset: 60px;
+  }
+
+  ::view-transition-old(.photo-next),
+  ::view-transition-old(.photo-previous) {
+    animation: photoSlide 150ms ease-in both reverse;
+  }
+
+  ::view-transition-new(.photo-next),
+  ::view-transition-new(.photo-previous) {
+    animation: photoSlide 250ms ease-out 100ms both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+@keyframes photoSlide {
+  from {
+    opacity: 0;
+    translate: var(--photo-offset);
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-poppins);
 }

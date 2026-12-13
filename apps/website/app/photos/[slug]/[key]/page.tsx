@@ -10,9 +10,10 @@ import { Share1Icon } from "@radix-ui/react-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 
 const IMAGE_WIDTH = 1536;
+const PHOTO_SLIDES = { next: "photo-next", previous: "photo-previous", default: "none" } as const;
 
 export async function generateMetadata({ params }: PhotoPageProps): Promise<Metadata> {
   const { slug, key } = await params;
@@ -51,22 +52,26 @@ async function PhotoContent({ params }: PhotoPageProps) {
 
   return (
     <Article title={album.title} subtitle={`Photo ${index + 1} of ${album.photos.length}`}>
-      <Link href={album.path} className="block w-fit">
+      <Link href={album.path} prefetch={true} className="block w-fit">
         ← Back to {album.title}
       </Link>
-      <figure className="max-w-3xl space-y-3">
-        <SanityImage
-          value={photo}
-          width={IMAGE_WIDTH}
-          height={getImageHeight(photo)}
-          sizes="(min-width: 768px) 48rem, 100vw"
-          className="h-auto w-full rounded-lg border"
-          priority
-        />
-        {caption ? (
-          <figcaption className="text-muted-foreground text-sm">{caption}</figcaption>
-        ) : null}
-      </figure>
+      <ViewTransition name="album-photo" share={PHOTO_SLIDES} default="none">
+        <figure className="max-w-3xl space-y-3">
+          <ViewTransition name={photo.transitionName} share="photo-morph" default="none">
+            <SanityImage
+              value={photo}
+              width={IMAGE_WIDTH}
+              height={getImageHeight(photo)}
+              sizes="(min-width: 768px) 48rem, 100vw"
+              className="h-auto w-full rounded-lg border"
+              priority
+            />
+          </ViewTransition>
+          {caption ? (
+            <figcaption className="text-muted-foreground text-sm">{caption}</figcaption>
+          ) : null}
+        </figure>
+      </ViewTransition>
       <Button asChild variant="outline" className="w-fit">
         <a href={photo.shareHref} target="_blank" rel="noopener noreferrer">
           <Share1Icon aria-hidden="true" className="mr-2 size-4" />
@@ -76,14 +81,18 @@ async function PhotoContent({ params }: PhotoPageProps) {
       <nav aria-label="More photos" className="flex max-w-3xl justify-between gap-3">
         {previous ? (
           <Button asChild variant="outline">
-            <Link href={previous.path}>← Previous photo</Link>
+            <Link href={previous.path} prefetch={true} transitionTypes={["previous"]}>
+              ← Previous photo
+            </Link>
           </Button>
         ) : (
           <span />
         )}
         {next ? (
           <Button asChild variant="outline">
-            <Link href={next.path}>Next photo →</Link>
+            <Link href={next.path} prefetch={true} transitionTypes={["next"]}>
+              Next photo →
+            </Link>
           </Button>
         ) : null}
       </nav>

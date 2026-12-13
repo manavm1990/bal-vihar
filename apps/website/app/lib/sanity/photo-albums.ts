@@ -7,7 +7,12 @@ import { fetchSanityOrNull } from "./fetch";
 import { urlFor } from "./image";
 import { PHOTO_ALBUM_QUERY, PHOTO_ALBUMS_QUERY } from "./queries";
 
-type AlbumPhoto = Omit<RawPhoto, "alt"> & { alt: string; path: string; shareHref: string };
+type AlbumPhoto = Omit<RawPhoto, "alt"> & {
+  alt: string;
+  path: string;
+  shareHref: string;
+  transitionName: string;
+};
 type AlbumResult = WithSchoolYear<NonNullable<PHOTO_ALBUM_QUERY_RESULT>>;
 
 interface FetchPhotoAlbumOptions {
@@ -20,6 +25,7 @@ interface PhotoAlbum extends Omit<AlbumResult, "photos"> {
   photos: AlbumPhoto[];
 }
 export interface PhotoAlbumSummary extends SummaryResult {
+  coverTransitionName: string | undefined;
   description: string;
   path: string;
 }
@@ -65,11 +71,13 @@ function createAlbumPhoto(album: AlbumResult, photo: RawPhoto, index: number): A
     alt: photo.alt?.trim() || `${album.title}, photo ${index + 1}`,
     path,
     shareHref: createPhotoWhatsAppShareUrl(album, path),
+    transitionName: createTransitionName(album._id, photo._key),
   };
 }
 
 const createAlbumSummary = (album: SummaryResult): PhotoAlbumSummary => ({
   ...album,
+  coverTransitionName: album.cover ? createTransitionName(album._id, album.cover._key) : undefined,
   description: describeAlbum(album),
   path: getAlbumPath(album.slug),
 });
@@ -107,6 +115,8 @@ const createPhotoWhatsAppShareUrl = ({ schoolYear, title }: AlbumResult, path: s
     schoolYear ? `School year ${stegaClean(schoolYear)}` : null,
     `${SITE_URL}${path}`,
   ]);
+
+const createTransitionName = (albumId: string, photoKey: string) => `photo-${albumId}-${photoKey}`;
 
 const describeAlbum = ({
   schoolYear,

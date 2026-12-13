@@ -42,11 +42,12 @@ async function GalleryContent({ params }: GalleryPageProps) {
     id: photo._key,
     image: photo,
     shareHref: photo.shareHref,
+    transitionName: photo.transitionName,
   }));
 
   return (
     <Article title={album.title} subtitle={album.description}>
-      <Link href="/photos" className="block w-fit">
+      <Link href="/photos" prefetch={true} className="block w-fit">
         ← All galleries
       </Link>
       <ImageGallery images={images} label={`${album.title} photos`} />
