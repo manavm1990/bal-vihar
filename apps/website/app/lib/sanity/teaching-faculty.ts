@@ -1,6 +1,11 @@
 import type { TEACHING_FACULTY_QUERY_RESULT } from "sanity.types";
-import { cleanText, type DirectoryEntry, type DirectoryPerson, sortDirectory } from "./directory";
-import { getVolunteerContactLinks } from "./volunteers-list";
+import {
+  cleanText,
+  type DirectoryEntry,
+  type DirectoryPerson,
+  getContactLinks,
+  sortDirectory,
+} from "./directory";
 
 type Credit =
   | { kind: "assistant"; person: DirectoryPerson; label: string; level: string }
@@ -89,7 +94,7 @@ function createPerson(person: SanityPerson | null, isBackup = false): FacultyPer
         id: name.toLowerCase(),
         name,
         isBackup,
-        ...getVolunteerContactLinks(person.email, person.phone),
+        ...getContactLinks(person.email, person.phone),
       };
 }
 

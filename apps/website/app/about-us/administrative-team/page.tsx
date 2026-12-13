@@ -1,12 +1,15 @@
 import Article from "@components/article";
 import PersonContact from "@components/person-contact";
 import { H2, MutedP, P, Ul } from "@components/ui/typography";
+import { getContactLinks } from "@lib/sanity/directory";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { VOLUNTEERS_LIST_QUERY } from "@lib/sanity/queries";
-import { getVolunteerContactLinks, type VolunteerTeam } from "@lib/sanity/volunteers-list";
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { VOLUNTEERS_LIST_QUERY_RESULT } from "sanity.types";
 import { ABOUT_US_TITLE } from "../constants";
+
+type VolunteerTeam = NonNullable<NonNullable<VOLUNTEERS_LIST_QUERY_RESULT>["teams"]>[number];
 
 const TITLE = "Administrative Team 👨‍🏫";
 
@@ -45,7 +48,7 @@ interface VolunteerContactProps {
 }
 
 function VolunteerContact({ member }: VolunteerContactProps) {
-  const { email, phone } = getVolunteerContactLinks(member.email, member.phone);
+  const { email, phone } = getContactLinks(member.email, member.phone);
 
   return !member.name ? null : (
     <li className="min-w-0">

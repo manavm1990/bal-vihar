@@ -1,9 +1,9 @@
 import { createPhoneHref } from "@lib/utils";
 import { stegaClean } from "@sanity/client/stega";
 import type { IMPACT_AWARD_QUERY_RESULT } from "sanity.types";
+import { getContactLinks } from "./directory";
 import { fetchSanityOrNull } from "./fetch";
 import { IMPACT_AWARD_QUERY } from "./queries";
-import { getVolunteerContactLinks } from "./volunteers-list";
 
 const TIER_LEVELS = [
   { key: "bronze", name: "Bronze" },
@@ -62,10 +62,7 @@ function getContact(coordinator: ImpactAwardData["coordinator"] | undefined): Aw
   const name = clean(coordinator?.name);
   if (!name) return null;
 
-  const { email, phone } = getVolunteerContactLinks(
-    clean(coordinator?.email),
-    clean(coordinator?.phone),
-  );
+  const { email, phone } = getContactLinks(coordinator?.email, coordinator?.phone);
 
   return {
     name,
