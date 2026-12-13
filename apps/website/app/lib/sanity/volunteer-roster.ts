@@ -50,5 +50,5 @@ export function getVolunteerRosterData(
     schoolYear: cleanText(data?.schoolYear) || null,
     byActivity: activities,
     byPerson: buildDirectory(activities),
-  };
+  } as const;
 }
