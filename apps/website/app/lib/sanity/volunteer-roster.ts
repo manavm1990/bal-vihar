@@ -2,17 +2,9 @@ import type { StegaBranded } from "@sanity/client/stega";
 import type { VOLUNTEER_ROSTER_QUERY_RESULT } from "sanity.types";
 import { cleanText, compareNames, type DirectoryEntry, sortDirectory } from "./directory";
 
-export interface ActivityVolunteers {
-  key: string;
-  name: string;
-  volunteers: string[];
-}
-
-export interface VolunteerRosterData {
-  schoolYear: string | null;
-  byActivity: ActivityVolunteers[];
-  byPerson: DirectoryEntry[];
-}
+export type ActivityVolunteers = ReturnType<typeof createActivities>[number];
+type SanityRoster = StegaBranded<VOLUNTEER_ROSTER_QUERY_RESULT>;
+export type VolunteerRosterData = ReturnType<typeof getVolunteerRosterData>;
 
 function buildDirectory(activities: ActivityVolunteers[]) {
   const people = new Map<string, DirectoryEntry>();
@@ -34,17 +26,19 @@ function buildDirectory(activities: ActivityVolunteers[]) {
   return sortDirectory([...people.values()]);
 }
 
-export function getVolunteerRosterData(
-  data: StegaBranded<VOLUNTEER_ROSTER_QUERY_RESULT> | undefined,
-) {
-  const activities = (data?.activities ?? []).flatMap((activity): ActivityVolunteers[] => {
+function createActivities(list: NonNullable<SanityRoster>["activities"] | undefined) {
+  return (list ?? []).flatMap((activity) => {
     const name = cleanText(activity.name);
     if (!name) return [];
 
     const volunteers = new Set((activity.volunteers ?? []).map(cleanText).filter(Boolean));
 
-    return [{ key: activity._key, name, volunteers: [...volunteers].sort(compareNames) }];
+    return [{ key: activity._key, name, volunteers: [...volunteers].sort(compareNames) }] as const;
   });
+}
+
+export function getVolunteerRosterData(data: SanityRoster | undefined) {
+  const activities = createActivities(data?.activities);
 
   return {
     schoolYear: cleanText(data?.schoolYear) || null,
