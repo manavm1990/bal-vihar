@@ -15,12 +15,6 @@ import type { CLASS_PAGE_QUERY_RESULT } from "sanity.types";
 type ClassLink = NonNullable<NonNullable<CLASS_PAGE_QUERY_RESULT>["links"]>[number];
 type ClassSession = NonNullable<NonNullable<CLASS_PAGE_QUERY_RESULT>["sessions"]>[number];
 
-export async function generateStaticParams() {
-  const { data } = await sanityFetchStaticParams({ query: CLASS_PAGES_QUERY });
-
-  return data.flatMap(({ slug }) => (slug ? [{ slug }] : []));
-}
-
 export async function generateMetadata({ params }: ClassPageProps): Promise<Metadata> {
   const page = await fetchClassPage((await params).slug, { stega: false });
 
@@ -30,6 +24,12 @@ export async function generateMetadata({ params }: ClassPageProps): Promise<Meta
         title: `${BASE_TITLE} | ${page.title} Class Webpage`,
         description: `Class updates, homework and links for ${page.title} at ${BASE_TITLE}.`,
       } as const);
+}
+
+export async function generateStaticParams() {
+  const { data } = await sanityFetchStaticParams({ query: CLASS_PAGES_QUERY });
+
+  return data.flatMap(({ slug }) => (slug ? [{ slug }] : []));
 }
 
 interface ClassPageProps {

@@ -9,14 +9,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+export async function generateMetadata({ params }: GalleryPageProps): Promise<Metadata> {
+  return createAlbumMetadata(await fetchPhotoAlbum((await params).slug, { stega: false }));
+}
+
 export async function generateStaticParams() {
   const { data } = await sanityFetchStaticParams({ query: PHOTO_ALBUMS_QUERY });
 
   return data.map(({ slug }) => ({ slug }));
-}
-
-export async function generateMetadata({ params }: GalleryPageProps): Promise<Metadata> {
-  return createAlbumMetadata(await fetchPhotoAlbum((await params).slug, { stega: false }));
 }
 
 interface GalleryPageProps {
