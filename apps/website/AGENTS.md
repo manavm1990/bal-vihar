@@ -4,7 +4,7 @@ The root [`../../AGENTS.md`](../../AGENTS.md) is canonical: read and follow it f
 
 ## Commands
 
-From the repo root: `npx turbo run typecheck lint --filter=@bv/website`. Tests are `node:test` files with no `test` script; run `bun test app` from this directory. The developer often has `:3000` open; if you are asked to start a dev server, use a spare port (`next dev --turbopack -p 3100`) and stop it afterwards.
+From the repo root: `npx turbo run typecheck lint --filter=@bv/website`. Tests are `node:test` files with no `test` script; run `bun test app` from this directory. If you need a dev server, run `next dev --turbopack -p 3100`.
 
 ## Where things live
 
@@ -32,7 +32,7 @@ Tokens live in `app/globals.css` (`@theme`); that file is the source of truth. U
 
 ## Before you finish
 
-The developer runs typecheck, tests, builds and dev servers. Agents run Biome only on the files they touched (`bunx biome check --write <files>`) and never start those unasked. Finish by listing the changed pages and what to check on each (content, not only the status code).
+Run Biome on the files you touched (`bunx biome check --write <files>`), then whatever typecheck, tests or build the risk of the change calls for. The developer runs their own dev servers: leave `:3000` and `:3333` alone, use a spare port, stop it afterwards, and keep generated files out of the commit. Finish by listing the changed pages and what to check on each (content, not only the status code).
 
 <!-- BEGIN:nextjs-agent-rules -->
 
