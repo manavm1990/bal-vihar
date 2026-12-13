@@ -1,5 +1,5 @@
 import type { FAQS_QUERY_RESULT } from "sanity.types";
-import { parseBody } from "./policies";
+import { parseBody } from "./portable-text";
 
 export type FaqItemView = ReturnType<typeof getFaqs>[number];
 

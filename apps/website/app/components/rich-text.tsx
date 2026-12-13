@@ -1,5 +1,5 @@
 import { Em, H5, P, Strong, Table, Ul } from "@components/ui/typography";
-import type { PolicyBody } from "@lib/sanity/policies";
+import type { RichTextValue } from "@lib/sanity/portable-text";
 import { PortableText } from "next-sanity";
 import type { ComponentProps } from "react";
 import SmartLink from "./smart-link";
@@ -11,7 +11,7 @@ interface PolicyTableValue {
 }
 
 interface RichTextProps {
-  value: PolicyBody;
+  value: RichTextValue;
 }
 
 export default function RichText({ value }: RichTextProps) {

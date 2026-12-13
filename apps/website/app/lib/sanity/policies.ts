@@ -1,9 +1,6 @@
 import { stegaClean } from "@sanity/client/stega";
-import type { PortableText } from "next-sanity";
-import type { ComponentProps } from "react";
 import type { POLICIES_QUERY_RESULT } from "sanity.types";
-
-export type PolicyBody = ComponentProps<typeof PortableText>["value"];
+import { parseBody, type RichTextValue } from "./portable-text";
 
 interface PolicyCTA {
   text: string | null;
@@ -14,14 +11,14 @@ interface PolicyCTA {
 interface PolicyItemView {
   key: string;
   title: string;
-  body: PolicyBody;
+  body: RichTextValue;
 }
 
 export interface PolicySectionView {
   key: string;
   slug: string;
   title: string;
-  intro: PolicyBody;
+  intro: RichTextValue;
   callToAction: PolicyCTA | null;
   items: PolicyItemView[];
 }
@@ -68,5 +65,3 @@ export function getPolicySection(data: POLICIES_QUERY_RESULT, slug: string) {
 
   return section ? ({ number: index + 1, section } as const) : null;
 }
-
-export const parseBody = (value: PolicyBody | null) => value ?? [];

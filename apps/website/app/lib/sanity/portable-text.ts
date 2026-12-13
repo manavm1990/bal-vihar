@@ -1,5 +1,7 @@
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
+import type { PortableText } from "next-sanity";
+import type { ComponentProps } from "react";
+
+export type RichTextValue = ComponentProps<typeof PortableText>["value"];
 
 export function extractText(value: unknown): string {
   if (Array.isArray(value)) return value.map(extractText).join(" ");
@@ -11,3 +13,8 @@ export function extractText(value: unknown): string {
     .filter(Boolean)
     .join(" ");
 }
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+export const parseBody = (value: RichTextValue | null) => value ?? [];
