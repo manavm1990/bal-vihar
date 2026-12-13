@@ -58,10 +58,7 @@ function Contact({ reasons }: { reasons: ContactReasonView[] }) {
               <address className="flex flex-col gap-x-4 not-italic">
                 <dt className="flex gap-x-2">
                   <H3>Administrative Address</H3>
-                  <BuildingOfficeIcon
-                    aria-hidden="true"
-                    className="text-muted-foreground h-7 w-6"
-                  />
+                  <BuildingOfficeIcon className="text-muted-foreground h-7 w-6" />
                 </dt>
                 <dd className="flex flex-col">
                   <span>{ADMIN_OFFICE.streetAddress}</span>
@@ -75,7 +72,7 @@ function Contact({ reasons }: { reasons: ContactReasonView[] }) {
               <address className="flex flex-col gap-x-4 not-italic">
                 <dt className="flex gap-x-2">
                   <H3>School Address</H3>
-                  <SchoolIcon aria-hidden="true" className="text-muted-foreground h-7 w-6" />
+                  <SchoolIcon className="text-muted-foreground h-7 w-6" />
                 </dt>
                 <dd className="flex flex-col">
                   <span>{SCHOOL_LOCATION.name}</span>
@@ -90,7 +87,7 @@ function Contact({ reasons }: { reasons: ContactReasonView[] }) {
               <address className="flex gap-x-2 not-italic">
                 <dt className="flex-none">
                   <span className="sr-only">Telephone</span>
-                  <PhoneIcon aria-hidden="true" className="text-muted-foreground h-7 w-6" />
+                  <PhoneIcon className="text-muted-foreground h-7 w-6" />
                 </dt>
                 <dd>
                   <a href={`tel:${ADMIN_OFFICE.phoneHref}`} className="hover:text-foreground">

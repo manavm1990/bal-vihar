@@ -4,8 +4,7 @@ import type { IconProps } from "./icons.types";
 
 export default function Phone({ className }: IconProps) {
   return (
-    <svg {...svgProps} className={cn("inline-block size-6", className)}>
-      <title>Phone</title>
+    <svg {...svgProps} aria-hidden="true" className={cn("inline-block size-6", className)}>
       <path
         strokeLinecap="round"
         strokeLinejoin="round"

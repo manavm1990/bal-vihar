@@ -178,6 +178,7 @@ function Downloads({ downloads }: DownloadsProps) {
                 {item.description ? (
                   <span className="text-muted-foreground block text-sm">{item.description}</span>
                 ) : null}
+                <span className="sr-only"> (opens in a new tab)</span>
               </span>
               <ExternalIcon className="text-primary-700 mt-1 shrink-0" />
             </a>
@@ -322,6 +323,7 @@ function QuickFacts({ award }: QuickFactsProps) {
           <Button asChild size="lg" variant="outline">
             <a href={trackingSheet.href} target="_blank" rel="noopener noreferrer">
               Tracking sheet
+              <span className="sr-only"> (opens in a new tab)</span>
               <ExternalIcon className="ml-2 size-4" />
             </a>
           </Button>
