@@ -48,8 +48,6 @@ export const handler = documentEventHandler<SpreadsheetImportEvent>(async ({ con
   console.info(report);
   if (isDryRun) return;
 
-  // No revision lock: a retry would import again and record the wrong undo. If a newer file was
-  // attached meanwhile, its own run reports and records the undo, so this one leaves them alone.
   const currentFile = await client.fetch<string | null>("*[_id == $id][0].file.asset._ref", {
     id: _id,
   });
