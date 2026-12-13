@@ -42,7 +42,6 @@ import {
   VOLUNTEER_IDEAS,
 } from "./impact-award-content";
 
-const TITLE = "B-VISION Impact Award";
 const SECTIONS = [
   { href: "#who-can-apply", title: "Who can apply" },
   { href: "#your-year", title: "Your award year" },
@@ -51,6 +50,7 @@ const SECTIONS = [
   { href: "#tools", title: "Tracking sheet" },
   { href: "#apply", title: "Apply" },
 ] as const;
+const TITLE = "B-VISION Impact Award";
 
 const tierVariants = cva("flex flex-col gap-4 rounded-lg border border-t-8 p-4 shadow-sm", {
   variants: {
