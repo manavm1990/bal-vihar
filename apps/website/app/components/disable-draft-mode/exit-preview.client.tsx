@@ -8,7 +8,7 @@ import { useVisualEditingEnvironment } from "next-sanity/hooks";
  * Lets editors leave draft preview and see the published site again.
  * Hidden inside the Presentation iframe (Studio already owns that chrome).
  */
-export default function DisableDraftMode() {
+export default function ExitPreview() {
   const environment = useVisualEditingEnvironment();
   const pathname = usePathname();
 
