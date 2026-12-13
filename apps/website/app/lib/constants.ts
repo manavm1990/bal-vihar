@@ -12,6 +12,29 @@ export const DESCRIPTION =
   "Center for Indian Cultural Education – Bal Vihar of St. Louis is a nonprofit organization that has served the Metro St. Louis Indian community since 1992 by teaching Indian cultural education, values, discipline, tolerance, and devotion to children ages 5–18.";
 export const FEDERAL_TAX_ID = "20-2542002";
 export const FOUNDING_YEAR = "1992";
+export const OFFICIAL_DOCUMENTS = [
+  {
+    title: "Certificate of Incorporation",
+    description:
+      "Missouri Secretary of State certificate that the Center for Indian Cultural Education, Bal Vihar of St. Louis (charter N00647451) is a Missouri nonprofit corporation.",
+    issued: "March 21, 2005",
+    href: "/documents/certificate-of-incorporation.pdf",
+  },
+  {
+    title: "IRS Determination Letter",
+    description:
+      "Internal Revenue Service letter recognizing the organization as exempt from federal income tax under section 501(c)(3), effective March 31, 2005 (EIN 20-2542002).",
+    issued: "September 30, 2005",
+    href: "/documents/irs-determination-letter.pdf",
+  },
+  {
+    title: "CPA Review Letter",
+    description:
+      "Karuso LLC, Certified Public Accountants, review of the organization's tax returns and financial statements for 2005, 2006 and 2007.",
+    issued: "Covers 2005–2007",
+    href: "/documents/cpa-review-letter-2005-2007.pdf",
+  },
+] as const;
 export const ORGANIZATION_LEGAL_NAME = "Center for Indian Cultural Education";
 export const REGISTRATION_URL = "https://registration.balviharstlouis.org/";
 export const SCHOOL_LOCATION = {

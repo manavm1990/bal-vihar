@@ -1,5 +1,5 @@
 import kebabCase from "lodash.kebabcase";
-import { OFFICIAL_DOCUMENTS } from "../official-documents-content";
+import { OFFICIAL_DOCUMENTS } from "../constants";
 import { PAGE_DESCRIPTIONS } from "../page-descriptions";
 import { STATIC_PAGES, type StaticPageContent } from "../static-page-content";
 import type { SearchDocument } from "./search";

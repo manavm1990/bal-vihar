@@ -1,7 +1,6 @@
 import Article from "@components/article";
 import { MutedP, P, Ul } from "@components/ui/typography";
-import { BASE_TITLE } from "@lib/constants";
-import { OFFICIAL_DOCUMENTS } from "@lib/official-documents-content";
+import { BASE_TITLE, OFFICIAL_DOCUMENTS } from "@lib/constants";
 import type { Metadata } from "next";
 
 const pageTitle = "Official Documents";
