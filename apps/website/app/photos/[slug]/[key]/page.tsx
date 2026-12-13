@@ -12,19 +12,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-const IMAGE_WIDTH = 960;
-
-export async function generateStaticParams() {
-  const { data } = await sanityFetchStaticParams({ query: PHOTO_ALBUMS_QUERY });
-
-  return data.flatMap(({ slug, photoKeys }) => (photoKeys ?? []).map((key) => ({ slug, key })));
-}
+const IMAGE_WIDTH = 1536;
 
 export async function generateMetadata({ params }: PhotoPageProps): Promise<Metadata> {
   const { slug, key } = await params;
   const album = await fetchPhotoAlbum(slug, { stega: false });
 
   return createPhotoMetadata(album, findAlbumPhoto(album, key).index);
+}
+
+export async function generateStaticParams() {
+  const { data } = await sanityFetchStaticParams({ query: PHOTO_ALBUMS_QUERY });
+
+  return data.flatMap(({ slug, photoKeys }) => (photoKeys ?? []).map((key) => ({ slug, key })));
 }
 
 interface PhotoPageProps {
