@@ -7,8 +7,7 @@ import PageSection from "@components/page-section";
 import PersonContact from "@components/person-contact";
 import SectionNav from "@components/section-nav";
 import TeacherList from "@components/teacher-list";
-import { Card, CardContent, CardHeader } from "@components/ui/card";
-import { Eyebrow, H3, MutedP, TextLink } from "@components/ui/typography";
+import { H3, MutedP, TextLink, Ul } from "@components/ui/typography";
 import { CLASS_GROUPS } from "@lib/constants";
 import type {
   FacultyClass,
@@ -72,52 +71,62 @@ function ClassPicker({ classes }: ClassPickerProps) {
   );
 }
 
+interface ProgramRowProps {
+  program: FacultyProgram;
+}
+
+function ProgramRow({ program: { assistants, coordinators, name, team } }: ProgramRowProps) {
+  const people = [
+    ...coordinators.map((person) => ({
+      key: `coordinator:${person.id}`,
+      person,
+      role: "Coordinator",
+    })),
+    ...team.map((person) => ({ key: `team:${person.id}`, person, role: null })),
+    ...assistants.map(({ key, level, name }) => ({
+      key,
+      person: { email: null, name, phone: null },
+      role: `${level} assistant`,
+    })),
+  ];
+
+  return (
+    <li className="grid gap-3 py-5 md:grid-cols-4 md:gap-8">
+      <H3 size="sm">{name}</H3>
+      <Ul
+        variant="unstyled"
+        className="grid gap-x-8 gap-y-4 sm:grid-cols-2 md:col-span-3 lg:grid-cols-3"
+      >
+        {people.map(({ key, person, role }) => (
+          <li key={key} className="min-w-0 space-y-1">
+            <PersonContact person={person} />
+            {role && (
+              <span className="bg-muted inline-block rounded px-2 py-0.5 text-xs">{role}</span>
+            )}
+          </li>
+        ))}
+      </Ul>
+    </li>
+  );
+}
+
 interface ProgramsProps {
   programs: FacultyProgram[];
 }
 
 function Programs({ programs }: ProgramsProps) {
-  const coordinated = programs.filter((program) => program.coordinators.length > 0);
-  const teams = programs.filter(
-    (program) => program.team.length > 0 || program.assistants.length > 0,
+  const staffed = programs.filter(
+    ({ assistants, coordinators, team }) =>
+      coordinators.length + team.length + assistants.length > 0,
   );
 
   return (
     <PageSection id="programs" title="Programs and coordinators">
-      <div className="gap-4 sm:columns-2 lg:columns-3">
-        {coordinated.length > 0 && (
-          <Card className="mb-4 break-inside-avoid">
-            <CardHeader>
-              <H3 size="sm">Coordinators</H3>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {coordinated.map((program) => (
-                <div key={program.key} className="space-y-1">
-                  <Eyebrow variant="primary">{program.name}</Eyebrow>
-                  {program.coordinators.map((person) => (
-                    <PersonContact key={person.id} person={person} />
-                  ))}
-                </div>
-              ))}
-            </CardContent>
-          </Card>
-        )}
-        {teams.map((program) => (
-          <Card key={program.key} className="mb-4 break-inside-avoid">
-            <CardHeader>
-              <H3 size="sm">
-                {program.coordinators.length > 0 ? `${program.name} team` : program.name}
-              </H3>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {program.team.map((person) => (
-                <PersonContact key={person.id} person={person} />
-              ))}
-              <AssistantList assistants={program.assistants} />
-            </CardContent>
-          </Card>
+      <Ul variant="unstyled" className="divide-y border-y">
+        {staffed.map((program) => (
+          <ProgramRow key={program.key} program={program} />
         ))}
-      </div>
+      </Ul>
     </PageSection>
   );
 }
