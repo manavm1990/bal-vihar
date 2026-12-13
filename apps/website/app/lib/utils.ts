@@ -67,3 +67,6 @@ export function createPhoneHref(phone: string) {
 
   return `tel:${/^\d{10}$/.test(digits) ? `+1${digits}` : digits}`;
 }
+
+export const createWhatsAppShareUrl = (lines: readonly (string | null | undefined)[]) =>
+  `https://wa.me/?text=${encodeURIComponent(lines.filter(Boolean).join("\n"))}`;

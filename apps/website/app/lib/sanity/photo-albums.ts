@@ -2,7 +2,7 @@ import { stegaClean } from "@sanity/client/stega";
 import type { Metadata } from "next";
 import type { PHOTO_ALBUM_QUERY_RESULT, PHOTO_ALBUMS_QUERY_RESULT } from "sanity.types";
 import { BASE_TITLE, SITE_URL } from "../constants";
-import { createWhatsAppShareUrl } from "../share";
+import { createWhatsAppShareUrl } from "../utils";
 import { fetchSanityOrNull } from "./fetch";
 import { urlFor } from "./image";
 import { PHOTO_ALBUM_QUERY, PHOTO_ALBUMS_QUERY } from "./queries";
