@@ -98,5 +98,5 @@ async function PhotoContent({ params }: PhotoPageProps) {
 const getImageHeight = (image: SanityImageValue) => {
   const { width, height } = image.asset?.metadata?.dimensions ?? {};
 
-  return width && height ? Math.round((IMAGE_WIDTH * height) / width) : IMAGE_WIDTH * 0.75;
+  return width && height ? Math.round((IMAGE_WIDTH * height) / width) : undefined;
 };
