@@ -42,7 +42,9 @@ Scope a task with `npx turbo run <task> --filter=@bv/<name>`. Pre-push runs type
 ## Code Standards
 
 - Strict TypeScript (`noUncheckedIndexedAccess`, `noImplicitOverride`, `verbatimModuleSyntax`); no `any`.
-- **No comments, except where they carry weight.** Deliberate names carry intent. Comments are required to justify every `useEffect`, lint/type ignore (`biome-ignore`, `@ts-expect-error`) and type assertion (`as`, `!`); remove the construct instead when it can't be justified. Framework boilerplate comments (Sanity, Next.js config) and the required TSDoc on UI primitives stay. Otherwise, add a comment only when asked.
+- **Prefer implicit function return types.** Let TypeScript infer them; do not annotate `: ReturnType` on functions unless a public contract truly needs a wider or nominal type that inference cannot express.
+- **Prefer `as const` (const assertion)** to tighten object and array types — literal keys, readonly tuples, narrow unions — over writing the widened type by hand or adding an explicit return annotation. `as const` is not a type assertion: it asks the compiler to infer more narrowly from a value it already checked, and needs no justifying comment.
+- **No comments, except where they carry weight.** Deliberate names carry intent. Comments are required to justify every `useEffect`, lint/type ignore (`biome-ignore`, `@ts-expect-error`) and type assertion (`as T`, `!`) — constructs that override or force a type the checker did not infer; remove the construct instead when it can't be justified. Framework boilerplate comments (Sanity, Next.js config) and the required TSDoc on UI primitives stay. Otherwise, add a comment only when asked.
 - Accessibility rules are enforced; use semantic HTML, labelled form controls and proper heading order.
 - Imports are ordered and cycle-checked by Biome.
 - Prefer custom hooks over direct hook use in components.
