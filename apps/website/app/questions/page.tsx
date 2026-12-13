@@ -6,9 +6,9 @@ import {
   AccordionTrigger,
 } from "@components/ui/accordion";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@components/ui/card";
-import { BuildingOfficeIcon, PhoneIcon, SchoolIcon } from "@components/ui/icons";
+import { BuildingOfficeIcon, PhoneIcon } from "@components/ui/icons";
 import { H3, MutedP, P } from "@components/ui/typography";
-import { ADMIN_OFFICE, BASE_TITLE, SCHOOL_LOCATION } from "@lib/constants";
+import { ADMIN_OFFICE, BASE_TITLE } from "@lib/constants";
 import { type FaqItemView, getFaqs } from "@lib/sanity/faqs";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { extractText } from "@lib/sanity/portable-text";
@@ -45,63 +45,42 @@ function Contact({ reasons }: { reasons: ContactReasonView[] }) {
       <CardHeader>
         <CardTitle id="contact">Contact Us</CardTitle>
       </CardHeader>
-      <CardContent>
-        <div className="flex flex-col gap-8 lg:flex-row">
-          <div className="flex-1">
-            <P>
-              If you still have questions, please give us a call or reach out using the form. Being
-              a volunteer organization, we may not respond to every inquiry immediately, and we
-              appreciate your understanding. Thank you for your interest in Bal Vihar.
-            </P>
+      <CardContent className="space-y-8">
+        <P>
+          If you still have questions, please give us a call or reach out using the form. Being a
+          volunteer organization, we may not respond to every inquiry immediately, and we appreciate
+          your understanding. Thank you for your interest in Bal Vihar.
+        </P>
 
-            <dl className="text-muted-foreground mt-10 space-y-4 text-base/7">
-              <address className="flex flex-col gap-x-4 not-italic">
-                <dt className="flex gap-x-2">
-                  <H3>Administrative Address</H3>
-                  <BuildingOfficeIcon className="text-muted-foreground h-7 w-6" />
-                </dt>
-                <dd className="flex flex-col">
-                  <span>{ADMIN_OFFICE.streetAddress}</span>
-                  <span>
-                    {ADMIN_OFFICE.addressLocality}, {ADMIN_OFFICE.addressRegion}{" "}
-                    {ADMIN_OFFICE.postalCode}
-                  </span>
-                </dd>
-              </address>
+        <dl className="text-muted-foreground space-y-4 text-base/7">
+          <address className="flex flex-col gap-x-4 not-italic">
+            <dt className="flex gap-x-2">
+              <H3>Administrative Address</H3>
+              <BuildingOfficeIcon className="text-muted-foreground h-7 w-6" />
+            </dt>
+            <dd className="flex flex-col">
+              <span>{ADMIN_OFFICE.streetAddress}</span>
+              <span>
+                {ADMIN_OFFICE.addressLocality}, {ADMIN_OFFICE.addressRegion}{" "}
+                {ADMIN_OFFICE.postalCode}
+              </span>
+            </dd>
+          </address>
 
-              <address className="flex flex-col gap-x-4 not-italic">
-                <dt className="flex gap-x-2">
-                  <H3>School Address</H3>
-                  <SchoolIcon className="text-muted-foreground h-7 w-6" />
-                </dt>
-                <dd className="flex flex-col">
-                  <span>{SCHOOL_LOCATION.name}</span>
-                  <span>{SCHOOL_LOCATION.streetAddress}</span>
-                  <span>
-                    {SCHOOL_LOCATION.addressLocality}, {SCHOOL_LOCATION.addressRegion}{" "}
-                    {SCHOOL_LOCATION.postalCode}
-                  </span>
-                </dd>
-              </address>
+          <address className="flex gap-x-2 not-italic">
+            <dt className="flex-none">
+              <span className="sr-only">Telephone</span>
+              <PhoneIcon className="text-muted-foreground h-7 w-6" />
+            </dt>
+            <dd>
+              <a href={`tel:${ADMIN_OFFICE.phoneHref}`} className="hover:text-foreground">
+                {ADMIN_OFFICE.phoneDisplay}
+              </a>
+            </dd>
+          </address>
+        </dl>
 
-              <address className="flex gap-x-2 not-italic">
-                <dt className="flex-none">
-                  <span className="sr-only">Telephone</span>
-                  <PhoneIcon className="text-muted-foreground h-7 w-6" />
-                </dt>
-                <dd>
-                  <a href={`tel:${ADMIN_OFFICE.phoneHref}`} className="hover:text-foreground">
-                    {ADMIN_OFFICE.phoneDisplay}
-                  </a>
-                </dd>
-              </address>
-            </dl>
-          </div>
-
-          <div className="flex-1">
-            <ContactForm reasons={reasons} />
-          </div>
-        </div>
+        <ContactForm reasons={reasons} />
       </CardContent>
     </Card>
   );
