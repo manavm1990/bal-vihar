@@ -225,12 +225,26 @@ const SECTIONS = [
     id: "faculty",
     group: "Once a year",
     create: (S) =>
-      createSingletonItem({
-        S,
-        title: "Teaching Faculty",
-        type: "teachingFaculty",
-        icon: UsersIcon,
-      }),
+      S.listItem()
+        .title("Teaching Faculty")
+        .icon(UsersIcon)
+        .child(
+          S.list()
+            .title("Teaching Faculty")
+            .items([
+              createUploadItem({
+                S,
+                title: "Add class teachers from a spreadsheet",
+                upload: UPLOADS.classTeachers,
+              }),
+              createSingletonItem({
+                S,
+                title: "Edit programs and coordinators",
+                type: "teachingFaculty",
+                icon: EditIcon,
+              }),
+            ]),
+        ),
   },
 ] as const satisfies readonly Section[];
 

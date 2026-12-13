@@ -8,6 +8,7 @@ import {
   type Problem,
   parseCalendarEvents,
 } from "./calendar";
+import { type ClassTeachersUndo, importClassTeachers } from "./class-teachers";
 import { type Row, SheetError } from "./sheet";
 import { parseVolunteerRoster, type VolunteerActivity } from "./volunteers";
 
@@ -30,6 +31,7 @@ interface SpreadsheetImportEvent {
 }
 
 type UndoRecord =
+  | ClassTeachersUndo
   | { kind: "calendar"; createdIds: string[] }
   | { kind: "volunteerRoster"; draft: SanityDocument | null; published: SanityDocument | null };
 
@@ -39,7 +41,7 @@ const MAX_LISTED_PROBLEMS = 20;
 const rosterId = "volunteerRoster";
 
 export const handler = documentEventHandler<SpreadsheetImportEvent>(async ({ context, event }) => {
-  const { _id, fileRef } = event.data;
+  const { _id, fileRef, kind } = event.data;
   const client = createClient({ ...context.clientOptions, apiVersion, useCdn: false });
   const isDryRun = context.local === true;
 
@@ -56,7 +58,21 @@ export const handler = documentEventHandler<SpreadsheetImportEvent>(async ({ con
   const patch = client.patch(_id).set({ importReport: report, processedFile: fileRef });
 
   await (undo ? patch.set({ undoData: JSON.stringify(undo) }) : patch.unset(["undoData"])).commit();
+
+  if (kind === "classTeachers" && fileRef)
+    await deleteUpload(client, _id, fileRef).catch((error: unknown) =>
+      console.error(`Could not delete the uploaded file ${fileRef}`, error),
+    );
 });
+
+/**
+ * Anyone who has its address can open an uploaded file,
+ * so a sheet of contact details goes once it has been read.
+ */
+async function deleteUpload(client: SanityClient, id: string, fileRef: string) {
+  await client.patch(id).unset(["file", "processedFile"]).commit();
+  await client.delete(fileRef);
+}
 
 const createReport = (summary: string, details: string[] = []) =>
   [`${formatNow()}: ${summary}`, ...details].join("\n");
@@ -208,6 +224,19 @@ async function runImport(
   const rows = await readRows(fileUrl);
 
   if (kind === "calendar") return importCalendar(client, rows, isDryRun);
+  if (kind === "classTeachers") {
+    const { summary, details, problems, undo } = await importClassTeachers(
+      client,
+      rows,
+      schoolYear,
+      isDryRun,
+    );
+
+    return {
+      report: createReport(summary, [...details, ...listProblems(problems)]),
+      ...(undo ? { undo } : {}),
+    } as const;
+  }
   if (kind === "volunteerRoster") return importVolunteerRoster(client, rows, schoolYear, isDryRun);
 
   throw new SheetError("pick what the file contains, then publish again.");

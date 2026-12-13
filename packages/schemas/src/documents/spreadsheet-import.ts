@@ -5,17 +5,48 @@ import { getCurrentSchoolYear, SCHOOL_YEARS } from "../school-years";
 
 const IMPORT_KINDS = [
   { title: "Calendar", value: "calendar" },
+  { title: "Class teachers", value: "classTeachers" },
   { title: "Event volunteers", value: "volunteerRoster" },
-];
+] as const;
 
-const getKindTitle = (kind: unknown) => IMPORT_KINDS.find(({ value }) => value === kind)?.title;
+const INSTRUCTIONS = {
+  calendar: {
+    effect: [
+      "This upload only adds events.",
+      "Fixing a name or date in the sheet adds a second event, so the Result lists those to check and delete.",
+    ],
+    headings:
+      "The first row must be headings. “Date” and “Name” are needed; “Time”, “Where”, “Kind”, “Notes” and “Highlight” are optional.",
+  },
+  classTeachers: {
+    effect: [
+      "This upload replaces the teachers of every class in the sheet.",
+      "Classes that are not in the sheet stay as they are. Everything in the sheet becomes public, so leave out any email or phone that is not approved for the website.",
+    ],
+    headings:
+      "The first row must be headings. “Class” and “Teacher” are needed; “Email”, “Phone”, “Headshot URL” and “Bio” are optional. Use one row per teacher, and write the class as the website does, such as 3-A or Bhajan. For two classes, put a comma between them.",
+  },
+  volunteerRoster: {
+    effect: ["This upload replaces the whole list,", "including changes typed in by hand."],
+    headings:
+      "The first row must be headings: “Volunteer name” and “Events” (several events separated by commas).",
+  },
+} as const satisfies Record<
+  (typeof IMPORT_KINDS)[number]["value"],
+  { effect: readonly [string, string]; headings: string }
+>;
+
+const getKind = (value: unknown) => IMPORT_KINDS.find((kind) => kind.value === value);
 
 const isCalendar = (document?: Record<string, unknown>) => document?.["kind"] === "calendar";
 
 const createInstructionLine = (label: string, text: string) =>
   createElement("div", null, createElement("strong", null, `${label} `), text);
 
-const createUploadInstructions = (isCalendarUpload: boolean) =>
+const createUploadInstructions = ({
+  effect,
+  headings,
+}: (typeof INSTRUCTIONS)[keyof typeof INSTRUCTIONS]) =>
   createElement(
     "div",
     null,
@@ -26,7 +57,7 @@ const createUploadInstructions = (isCalendarUpload: boolean) =>
     createInstructionLine("Step 2.", "Click Publish at the bottom right."),
     createInstructionLine(
       "Step 3.",
-      "Wait about a minute. The Result appears below, starting with the time it ran.",
+      "Wait a minute or two. The Result appears below, starting with the time it ran.",
     ),
     createElement("br"),
     createInstructionLine("Another file?", "Add it in the box below and click Publish again."),
@@ -35,21 +66,8 @@ const createUploadInstructions = (isCalendarUpload: boolean) =>
       "Click “Undo last upload” in the menu next to Publish. It puts things back as they were.",
     ),
     createElement("br"),
-    isCalendarUpload
-      ? createInstructionLine(
-          "This upload only adds events.",
-          "Fixing a name or date in the sheet adds a second event, so the Result lists those to check and delete.",
-        )
-      : createInstructionLine(
-          "This upload replaces the whole list,",
-          "including changes typed in by hand.",
-        ),
-    createInstructionLine(
-      "Column headings.",
-      isCalendarUpload
-        ? "The first row must be headings. “Date” and “Name” are needed; “Time”, “Where”, “Kind”, “Notes” and “Highlight” are optional."
-        : "The first row must be headings: “Volunteer name” and “Events” (several events separated by commas).",
-    ),
+    createInstructionLine(effect[0], effect[1]),
+    createInstructionLine("Column headings.", headings),
     createElement("br"),
   );
 
@@ -63,7 +81,7 @@ export const spreadsheetImport = defineType({
       name: "kind",
       title: "What is in the file?",
       type: "string",
-      options: { list: IMPORT_KINDS },
+      options: { list: [...IMPORT_KINDS] },
       hidden: true,
       validation: (rule) => rule.required(),
     }),
@@ -71,7 +89,7 @@ export const spreadsheetImport = defineType({
       name: "schoolYear",
       title: "School year",
       type: "string",
-      description: "Pick the school year this list is for. The list on the website is replaced.",
+      description: "Pick the school year this list is for. It is shown at the top of the page.",
       options: { list: SCHOOL_YEARS, layout: "dropdown" },
       initialValue: getCurrentSchoolYear,
       hidden: ({ document }) => isCalendar(document),
@@ -87,7 +105,10 @@ export const spreadsheetImport = defineType({
       description: "An .xlsx file. The steps are below.",
       components: { input: UploadInput },
       options: { accept: ".xlsx" },
-      validation: (rule) => rule.required().error("Choose the spreadsheet file."),
+      validation: (rule) =>
+        rule.custom((value, { document }) =>
+          value || document?.["importReport"] ? true : "Choose the spreadsheet file.",
+        ),
     }),
     defineField({
       name: "importReport",
@@ -115,7 +136,7 @@ export const spreadsheetImport = defineType({
   preview: {
     select: { kind: "kind", schoolYear: "schoolYear", importReport: "importReport" },
     prepare: ({ kind, schoolYear, importReport }) => ({
-      title: getKindTitle(kind) ?? "Spreadsheet upload",
+      title: getKind(kind)?.title ?? "Spreadsheet upload",
       subtitle:
         typeof importReport === "string"
           ? importReport.split("\n")[0]
@@ -125,12 +146,12 @@ export const spreadsheetImport = defineType({
 });
 
 function UploadInput(props: FileInputProps) {
-  const isCalendarUpload = useFormValue(["kind"]) === "calendar";
+  const kind = getKind(useFormValue(["kind"]));
 
   return createElement(
     Fragment,
     null,
-    createUploadInstructions(isCalendarUpload),
+    kind ? createUploadInstructions(INSTRUCTIONS[kind.value]) : null,
     props.renderDefault(props),
   );
 }

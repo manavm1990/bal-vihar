@@ -59,7 +59,7 @@ const SECTION_TYPES = {
   calendar: ["calendarEvent", "spreadsheetImport"],
   classes: ["classPage"],
   eventVolunteers: ["volunteerRoster", "spreadsheetImport"],
-  faculty: ["teachingFaculty"],
+  faculty: ["teachingFaculty", "spreadsheetImport"],
   faqs: ["faqs"],
   impactAward: ["impactAward"],
   notice: ["homePage"],

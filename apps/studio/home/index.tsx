@@ -120,7 +120,7 @@ const TASK_GROUPS = [
       {
         section: "faculty",
         title: "Teaching Faculty",
-        description: "Who teaches each group, bhajan and yoga.",
+        description: "Who teaches each class, from a spreadsheet, and the program coordinators.",
         icon: UsersIcon,
         target: { pane: "faculty" },
       },
