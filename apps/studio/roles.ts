@@ -54,7 +54,7 @@ export const SECTION_IDS = [
 ] as const;
 
 const SECTION_TYPES = {
-  adminTeam: ["volunteersList"],
+  adminTeam: ["volunteersList", "spreadsheetImport"],
   banners: ["photoGallery"],
   calendar: ["calendarEvent", "spreadsheetImport"],
   classes: ["classPage"],

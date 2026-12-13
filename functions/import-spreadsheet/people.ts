@@ -69,7 +69,10 @@ export function matchPlaces(rows: PersonRow[], places: Place[], placeLabel: stri
 
 export function parsePeople(
   rows: Row[],
-  { name: nameHeading, place: placeHeading }: { name: SheetColumn; place: SheetColumn },
+  {
+    name: nameHeading,
+    place: placeHeading,
+  }: { name: SheetColumn; place: SheetColumn & { noun: string } },
 ) {
   const located = locateColumns(rows, [
     { pattern: placeHeading.pattern, required: true },

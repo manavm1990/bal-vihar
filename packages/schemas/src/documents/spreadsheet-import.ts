@@ -4,12 +4,21 @@ import { defineField, defineType, type FileInputProps, useFormValue } from "sani
 import { getCurrentSchoolYear, SCHOOL_YEARS } from "../school-years";
 
 const IMPORT_KINDS = [
+  { title: "Administrative Team", value: "adminTeam" },
   { title: "Calendar", value: "calendar" },
   { title: "Class teachers", value: "classTeachers" },
   { title: "Event volunteers", value: "volunteerRoster" },
 ] as const;
 
 const INSTRUCTIONS = {
+  adminTeam: {
+    effect: [
+      "This upload replaces the members of every team in the sheet.",
+      "Teams that are not in the sheet stay as they are. Everything in the sheet becomes public, so leave out any email or phone that is not approved for the website.",
+    ],
+    headings:
+      "The first row must be headings. “Name” and “Role” are needed; “Email”, “Phone”, “Headshot URL” and “Bio” are optional. Use one row per person. Role is the team, written as the website does, such as Finance or Executive Committee. For two teams, put a comma between them.",
+  },
   calendar: {
     effect: [
       "This upload only adds events.",
@@ -38,7 +47,8 @@ const INSTRUCTIONS = {
 
 const getKind = (value: unknown) => IMPORT_KINDS.find((kind) => kind.value === value);
 
-const isCalendar = (document?: Record<string, unknown>) => document?.["kind"] === "calendar";
+const hasSchoolYear = (document?: Record<string, unknown>) =>
+  document?.["kind"] === "classTeachers" || document?.["kind"] === "volunteerRoster";
 
 const createInstructionLine = (label: string, text: string) =>
   createElement("div", null, createElement("strong", null, `${label} `), text);
@@ -92,10 +102,10 @@ export const spreadsheetImport = defineType({
       description: "Pick the school year this list is for. It is shown at the top of the page.",
       options: { list: SCHOOL_YEARS, layout: "dropdown" },
       initialValue: getCurrentSchoolYear,
-      hidden: ({ document }) => isCalendar(document),
+      hidden: ({ document }) => !hasSchoolYear(document),
       validation: (rule) =>
         rule.custom((value, { document }) =>
-          isCalendar(document) || value ? true : "Pick the school year.",
+          !hasSchoolYear(document) || value ? true : "Pick the school year.",
         ),
     }),
     defineField({

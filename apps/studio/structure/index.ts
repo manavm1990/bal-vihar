@@ -155,12 +155,26 @@ const SECTIONS = [
     id: "adminTeam",
     group: "Once a year",
     create: (S) =>
-      createSingletonItem({
-        S,
-        title: "Administrative Team",
-        type: "volunteersList",
-        icon: UsersIcon,
-      }),
+      S.listItem()
+        .title("Administrative Team")
+        .icon(UsersIcon)
+        .child(
+          S.list()
+            .title("Administrative Team")
+            .items([
+              createUploadItem({
+                S,
+                title: "Add team members from a spreadsheet",
+                upload: UPLOADS.adminTeam,
+              }),
+              createSingletonItem({
+                S,
+                title: "Edit the teams",
+                type: "volunteersList",
+                icon: EditIcon,
+              }),
+            ]),
+        ),
   },
   {
     id: "eventVolunteers",

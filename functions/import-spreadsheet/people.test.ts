@@ -5,7 +5,7 @@ import { SheetError } from "./sheet";
 
 const COLUMNS = {
   name: { label: "Teacher", pattern: /^teacher$/i },
-  place: { label: "Class", pattern: /^class$/i },
+  place: { label: "Class", noun: "class", pattern: /^class$/i },
 };
 const HEADINGS = ["Class", "Teacher", "Email", "Phone", "Headshot URL", "Bio"];
 const CLASSES = [

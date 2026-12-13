@@ -18,8 +18,8 @@ export default defineBlueprint({
     }),
     defineDocumentFunction({
       name: "import-spreadsheet",
-      displayName: "Import calendar, teachers and volunteers from Excel",
-      // A teacher sheet can link to dozens of headshots, fetched four at a time.
+      displayName: "Import calendar, teachers, admins and volunteers from Excel",
+      // A sheet of people can link to dozens of headshots, fetched four at a time.
       timeout: 600,
       event: {
         on: ["create", "update"],

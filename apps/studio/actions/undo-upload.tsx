@@ -12,7 +12,7 @@ interface PreviousValue {
 }
 
 type UndoRecord =
-  | { kind: "classTeachers"; previous: PreviousValue[] }
+  | { kind: "adminTeam" | "classTeachers"; previous: PreviousValue[] }
   | { kind: "calendar"; createdIds: string[] }
   | { kind: "volunteerRoster"; draft: SanityDocument | null; published: SanityDocument | null };
 
@@ -79,6 +79,8 @@ const createRestorePatch = (field: string, value: unknown) =>
 function describeUndo(undo: UndoRecord) {
   if (undo.kind === "calendar")
     return `Delete the ${undo.createdIds.length} events the last upload added? Any changes made to them since are lost too.`;
+  if (undo.kind === "adminTeam")
+    return "Put back the Administrative Team as it was before the last upload? Changes made to the teams since then are lost, including team names and descriptions.";
   if (undo.kind === "classTeachers")
     return "Put back the class teachers as they were before the last upload? Changes made to those teachers since then are lost. Class updates and homework are not touched.";
 
@@ -89,7 +91,10 @@ const isUndoRecord = (value: unknown): value is UndoRecord =>
   typeof value === "object" &&
   value !== null &&
   "kind" in value &&
-  (value.kind === "calendar" || value.kind === "classTeachers" || value.kind === "volunteerRoster");
+  (value.kind === "adminTeam" ||
+    value.kind === "calendar" ||
+    value.kind === "classTeachers" ||
+    value.kind === "volunteerRoster");
 
 function parseUndo(value: unknown) {
   if (typeof value !== "string") return null;
@@ -124,7 +129,7 @@ async function runUndo({
 
   if (undo.kind === "calendar")
     for (const eventId of undo.createdIds) transaction.delete(eventId).delete(`drafts.${eventId}`);
-  else if (undo.kind === "classTeachers") {
+  else if ("previous" in undo) {
     const ids = undo.previous.flatMap(({ id }) => [id, `drafts.${id}`]);
     const existing = new Set(
       await client.fetch<string[]>("*[_id in $ids]._id", { ids }, { perspective: "raw" }),

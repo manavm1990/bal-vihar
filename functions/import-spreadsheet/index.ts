@@ -1,6 +1,7 @@
 import { createClient, isHttpError, type SanityClient, type SanityDocument } from "@sanity/client";
 import { documentEventHandler } from "@sanity/functions";
 import { readSheet } from "read-excel-file/universal";
+import { importAdminTeam } from "./admin-team";
 import {
   type CalendarEvent,
   createEventKey,
@@ -8,7 +9,8 @@ import {
   type Problem,
   parseCalendarEvents,
 } from "./calendar";
-import { type ClassTeachersUndo, importClassTeachers } from "./class-teachers";
+import { importClassTeachers } from "./class-teachers";
+import type { PeopleUndo } from "./people-import";
 import { type Row, SheetError } from "./sheet";
 import { parseVolunteerRoster, type VolunteerActivity } from "./volunteers";
 
@@ -31,7 +33,7 @@ interface SpreadsheetImportEvent {
 }
 
 type UndoRecord =
-  | ClassTeachersUndo
+  | PeopleUndo
   | { kind: "calendar"; createdIds: string[] }
   | { kind: "volunteerRoster"; draft: SanityDocument | null; published: SanityDocument | null };
 
@@ -59,7 +61,7 @@ export const handler = documentEventHandler<SpreadsheetImportEvent>(async ({ con
 
   await (undo ? patch.set({ undoData: JSON.stringify(undo) }) : patch.unset(["undoData"])).commit();
 
-  if (kind === "classTeachers" && fileRef)
+  if ((kind === "adminTeam" || kind === "classTeachers") && fileRef)
     await deleteUpload(client, _id, fileRef).catch((error: unknown) =>
       console.error(`Could not delete the uploaded file ${fileRef}`, error),
     );
@@ -224,13 +226,11 @@ async function runImport(
   const rows = await readRows(fileUrl);
 
   if (kind === "calendar") return importCalendar(client, rows, isDryRun);
-  if (kind === "classTeachers") {
-    const { summary, details, problems, undo } = await importClassTeachers(
-      client,
-      rows,
-      schoolYear,
-      isDryRun,
-    );
+  if (kind === "adminTeam" || kind === "classTeachers") {
+    const { summary, details, problems, undo } =
+      kind === "adminTeam"
+        ? await importAdminTeam(client, rows, isDryRun)
+        : await importClassTeachers(client, rows, schoolYear, isDryRun);
 
     return {
       report: createReport(summary, [...details, ...listProblems(problems)]),

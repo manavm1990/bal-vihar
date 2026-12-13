@@ -134,7 +134,8 @@ const TASK_GROUPS = [
       {
         section: "adminTeam",
         title: "Administrative Team",
-        description: "The teams that run Bal Vihar and who is on them.",
+        description:
+          "The teams that run Bal Vihar and who is on them, typed in or from a spreadsheet.",
         icon: UsersIcon,
         target: { pane: "adminTeam" },
       },
