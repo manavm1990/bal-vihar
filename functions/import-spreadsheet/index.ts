@@ -71,7 +71,7 @@ function describeFailure(error: unknown): ImportResult {
     ? `Sanity would not save it (${error.message})`
     : "something went wrong, so please try again";
 
-  return { report: createReport(`Nothing was imported: ${reason}.`) };
+  return { report: createReport(`Nothing was imported: ${reason}.`) } as const;
 }
 
 const formatNow = () =>
@@ -128,7 +128,7 @@ async function importCalendar(
       ...listProblems(problems),
     ]),
     ...(undo ? { undo } : {}),
-  };
+  } as const;
 }
 
 async function importVolunteerRoster(
@@ -156,7 +156,7 @@ async function importVolunteerRoster(
         : [],
     ),
     undo: { kind: "volunteerRoster", published: published ?? null, draft: draft ?? null },
-  };
+  } as const;
 }
 
 const listProblems = (problems: Problem[]) => [
