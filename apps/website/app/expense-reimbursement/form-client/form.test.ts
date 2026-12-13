@@ -1,5 +1,6 @@
 import { equal } from "node:assert/strict";
 import { test } from "node:test";
+import { FIELDS_KEY } from "@lib/form";
 import * as v from "valibot";
 import { createExpenseFormData, parseExpenseFormData } from "./data";
 import { type ExpenseFormInputs, ExpenseFormSchema } from "./form.client.types";
@@ -64,7 +65,7 @@ test("tampered payloads fail instead of throwing", () => {
   const empty = new FormData();
   equal(v.safeParse(ExpenseFormSchema, parseExpenseFormData(empty)).success, false);
   const garbage = new FormData();
-  garbage.set("fields", "{not json");
+  garbage.set(FIELDS_KEY, "{not json");
   equal(v.safeParse(ExpenseFormSchema, parseExpenseFormData(garbage)).success, false);
   const stringReceipt = createExpenseFormData(valid());
   stringReceipt.set("receipt-0", "not a file");

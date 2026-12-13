@@ -1,7 +1,7 @@
 import * as v from "valibot";
 import isMobilePhone from "validator/lib/isMobilePhone";
 
-const FIELDS_KEY = "fields";
+export const FIELDS_KEY = "fields";
 
 export const BaseFormSchema = v.object({
   email: v.pipe(
