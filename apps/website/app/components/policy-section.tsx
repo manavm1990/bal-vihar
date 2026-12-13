@@ -30,7 +30,7 @@ export default function PolicySection({ number, section }: PolicySectionProps) {
         {section.items.map((item, index) => (
           <AccordionItem key={item.key} value={item.key}>
             <AccordionTrigger>{`${number}.${index + 1} ${item.title}`}</AccordionTrigger>
-            <AccordionContent className="space-y-3 pr-4 sm:pr-12">
+            <AccordionContent className="space-y-3">
               <RichText value={item.body} />
             </AccordionContent>
           </AccordionItem>

@@ -16,7 +16,7 @@ export default async function PagePhoto({ path }: PagePhotoProps) {
   );
 
   return !photo?.image ? null : (
-    <figure className="relative aspect-16/6 overflow-hidden rounded-lg border">
+    <figure className="relative aspect-16/6 w-full overflow-hidden rounded-lg border">
       <SanityImage
         value={photo.image}
         fallbackAlt={photo.title}

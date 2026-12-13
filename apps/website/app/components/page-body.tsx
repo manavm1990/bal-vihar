@@ -101,7 +101,7 @@ function PageAccordion({ accordion }: PageAccordionProps) {
       {items.map((item) => (
         <AccordionItem key={item._key} value={item._key}>
           <AccordionTrigger>{item.title}</AccordionTrigger>
-          <AccordionContent className="space-y-3 pr-4 sm:pr-12">
+          <AccordionContent className="space-y-3">
             <PortableText value={item.body ?? []} components={pageBodyComponents} />
           </AccordionContent>
         </AccordionItem>

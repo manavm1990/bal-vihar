@@ -33,7 +33,7 @@ function AccordionContent({ className, children, ...props }: AccordionContentPro
   return (
     <AccordionPrimitive.Content
       className={cn(
-        "text-muted-foreground motion-safe:data-[state=closed]:animate-slide-up motion-safe:data-[state=open]:animate-slide-down mt-2 overflow-hidden pr-12",
+        "text-muted-foreground motion-safe:data-[state=closed]:animate-slide-up motion-safe:data-[state=open]:animate-slide-down mt-2 overflow-hidden pr-12 [&_p]:max-w-none",
         className,
       )}
       {...props}
