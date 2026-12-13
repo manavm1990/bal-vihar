@@ -3,7 +3,7 @@
 import ActionForm from "@components/ui/form";
 import { SelectController } from "@components/ui/form/controllers";
 import { FormField } from "@components/ui/form/fields";
-import type { ContactReasonView } from "@lib/sanity/contact-reasons";
+import type { ContactReasonView } from "../contact-reasons";
 import useContact from "./use-contact";
 
 export default function ContactForm({ reasons }: { reasons: ContactReasonView[] }) {

@@ -1,5 +1,5 @@
 import useActionForm from "@lib/hooks/use-action-form";
-import { OTHER_CONTACT_REASON } from "@lib/sanity/contact-reasons";
+import { OTHER_CONTACT_REASON } from "../contact-reasons";
 import { sendEmail } from "./actions";
 import { ContactFormSchema } from "./form.client.types";
 

@@ -9,7 +9,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@comp
 import { BuildingOfficeIcon, PhoneIcon, SchoolIcon } from "@components/ui/icons";
 import { H3, MutedP, P } from "@components/ui/typography";
 import { ADMIN_OFFICE, BASE_TITLE, SCHOOL_LOCATION } from "@lib/constants";
-import { type ContactReasonView, getContactReasons } from "@lib/sanity/contact-reasons";
 import { type FaqItemView, getFaqs } from "@lib/sanity/faqs";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { extractText } from "@lib/sanity/portable-text";
@@ -18,6 +17,7 @@ import { stegaClean } from "@sanity/client/stega";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { FAQPage, WithContext } from "schema-dts";
+import { type ContactReasonView, getContactReasons } from "./contact-reasons";
 import ContactForm from "./form-client";
 
 const TITLE = "Questions & Contact";
@@ -33,7 +33,7 @@ export default async function QuestionsPage() {
 
   return (
     <div className="space-y-8">
-      <Faq faqs={getFaqs(result?.data)} />
+      <FAQSection faqs={getFaqs(result?.data)} />
       <Contact reasons={getContactReasons(result?.data)} />
     </div>
   );
@@ -110,7 +110,7 @@ function Contact({ reasons }: { reasons: ContactReasonView[] }) {
   );
 }
 
-function Faq({ faqs }: { faqs: FaqItemView[] }) {
+function FAQSection({ faqs }: { faqs: FaqItemView[] }) {
   const structuredData: WithContext<FAQPage> = {
     "@context": "https://schema.org",
     "@type": "FAQPage",

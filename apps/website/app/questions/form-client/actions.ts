@@ -1,9 +1,9 @@
 "use server";
 
 import { createFormAction } from "@lib/form";
-import { getContactReasons } from "@lib/sanity/contact-reasons";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { FAQS_QUERY } from "@lib/sanity/queries";
+import { getContactReasons } from "../contact-reasons";
 import { type ContactFormInputs, ContactFormSchema } from "./form.client.types";
 
 const submitMessage = createFormAction({
