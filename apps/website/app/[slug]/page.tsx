@@ -41,7 +41,7 @@ export async function generateStaticParams() {
   const params = data.flatMap(({ slug }) => (slug ? [{ slug }] : []));
 
   // Cache Components rejects an empty list; this placeholder 404s.
-  return params.length ? params : ([{ slug: "no-page-yet" }] as const);
+  return params.length ? params : [{ slug: "no-page-yet" }];
 }
 
 interface EditorPageProps {
