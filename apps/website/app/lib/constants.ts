@@ -13,7 +13,6 @@ export const DESCRIPTION =
 export const FEDERAL_TAX_ID = "20-2542002";
 export const FOUNDING_YEAR = "1992";
 export const ORGANIZATION_LEGAL_NAME = "Center for Indian Cultural Education";
-export const organizationName = `${ORGANIZATION_LEGAL_NAME} – ${BASE_TITLE}`;
 export const REGISTRATION_URL = "https://registration.balviharstlouis.org/";
 export const SCHOOL_LOCATION = {
   name: "Hindu Temple Community Center",
@@ -61,3 +60,5 @@ export const SUNDAY_BRING_ITEMS = [
   "Scissors and glue",
   "The Bal Vihar Bhajan Book. New families buy one.",
 ] as const;
+
+export const organizationName = `${ORGANIZATION_LEGAL_NAME} – ${BASE_TITLE}`;
