@@ -32,9 +32,9 @@ export default function SearchMenu() {
 
   return (
     <Popover.Root open={isOpen} onOpenChange={setIsOpen}>
-      <Popover.Trigger className="text-navy-600 hover:text-primary-ink hover:bg-accent data-[state=open]:bg-accent data-[state=open]:text-primary-ink absolute top-2 right-14 flex cursor-pointer items-center gap-1.5 rounded-lg p-2 text-base transition-colors xl:static xl:px-3">
-        <MagnifyingGlassIcon aria-hidden="true" className="h-6 w-6 xl:h-5 xl:w-5" />
-        <span className="sr-only xl:not-sr-only">Search</span>
+      <Popover.Trigger className="text-navy-600 border-border hover:text-primary-ink hover:bg-accent data-[state=open]:bg-accent data-[state=open]:text-primary-ink absolute top-2 right-14 flex h-9 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 text-sm transition-colors sm:px-3 xl:static">
+        <MagnifyingGlassIcon aria-hidden="true" className="size-5 shrink-0" />
+        Search
       </Popover.Trigger>
 
       <AnimatePresence>

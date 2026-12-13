@@ -1,7 +1,6 @@
-import Button from "@components/ui/button";
 import { TextLink } from "@components/ui/typography";
 import { getCachedNow } from "@lib/clock";
-import { BASE_TITLE, ORGANIZATION_LEGAL_NAME, REGISTRATION_URL } from "@lib/constants";
+import { BASE_TITLE, ORGANIZATION_LEGAL_NAME } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import {
   chicagoToday,
@@ -47,7 +46,7 @@ export default function Header() {
       </div>
 
       <div className="container relative flex items-center gap-x-3 px-4 py-3">
-        <Link href="/" className="flex min-w-0 items-center gap-3 pr-24 sm:gap-4 xl:pr-0">
+        <Link href="/" className="flex min-w-0 items-center gap-3 pr-40 sm:gap-4 xl:pr-0">
           <Image
             src="/logo.svg"
             alt=""
@@ -73,10 +72,7 @@ export default function Header() {
           <Navs />
         </Suspense>
 
-        <div className="ml-auto flex items-center gap-3 xl:ml-0">
-          <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link href={REGISTRATION_URL}>Enroll</Link>
-          </Button>
+        <div className="ml-auto xl:ml-0">
           <SearchMenu />
         </div>
       </div>
