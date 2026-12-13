@@ -4,30 +4,30 @@ import Directory from "@components/directory";
 import OptionPicker from "@components/option-picker.client";
 import SectionNav from "@components/section-nav";
 import { H3, MutedP, Ul } from "@components/ui/typography";
-import type { VolunteerActivity, VolunteerRosterView } from "@lib/sanity/volunteer-roster";
+import type { ActivityVolunteers, VolunteerRosterData } from "@lib/sanity/volunteer-roster";
 
 interface VolunteerRosterProps {
-  view: VolunteerRosterView;
+  roster: VolunteerRosterData;
 }
 
-export default function VolunteerRoster({ view }: VolunteerRosterProps) {
-  const { activities, directory } = view;
+export default function VolunteerRoster({ roster }: VolunteerRosterProps) {
+  const { byActivity, byPerson } = roster;
   const links = [
-    ...(activities.length > 0 ? [{ href: "#by-event", title: "By event" }] : []),
-    ...(directory.length > 0 ? [{ href: "#everyone", title: "Everyone, A to Z" }] : []),
+    ...(byActivity.length > 0 ? [{ href: "#by-event", title: "By event" }] : []),
+    ...(byPerson.length > 0 ? [{ href: "#everyone", title: "Everyone, A to Z" }] : []),
   ] as const;
 
   return (
     <div className="space-y-10">
       <SectionNav label="On this page" links={links} />
-      {activities.length > 0 && <ActivityPicker activities={activities} />}
-      {directory.length > 0 && <Directory entries={directory} />}
+      {byActivity.length > 0 && <ActivityPicker activities={byActivity} />}
+      {byPerson.length > 0 && <Directory entries={byPerson} />}
     </div>
   );
 }
 
 interface ActivityPickerProps {
-  activities: VolunteerActivity[];
+  activities: ActivityVolunteers[];
 }
 
 function ActivityPicker({ activities }: ActivityPickerProps) {

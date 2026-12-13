@@ -3,7 +3,7 @@ import { MutedP } from "@components/ui/typography";
 import { BASE_TITLE } from "@lib/constants";
 import { fetchSanityOrNull } from "@lib/sanity/fetch";
 import { VOLUNTEER_ROSTER_QUERY } from "@lib/sanity/queries";
-import { getVolunteerRosterView } from "@lib/sanity/volunteer-roster";
+import { getVolunteerRosterData } from "@lib/sanity/volunteer-roster";
 import type { Metadata } from "next";
 import VolunteerRoster from "./volunteer-roster.client";
 
@@ -17,14 +17,14 @@ export const metadata: Metadata = {
 
 export default async function VolunteersPage() {
   const result = await fetchSanityOrNull(VOLUNTEER_ROSTER_QUERY, "the event volunteers");
-  const view = getVolunteerRosterView(result?.data);
+  const roster = getVolunteerRosterData(result?.data);
 
   return (
-    <Article title={pageTitle} subtitle={view.schoolYear ?? undefined} className="md:columns-1">
-      {view.activities.length === 0 ? (
+    <Article title={pageTitle} subtitle={roster.schoolYear ?? undefined} className="md:columns-1">
+      {roster.byActivity.length === 0 ? (
         <MutedP>Coming soon.</MutedP>
       ) : (
-        <VolunteerRoster view={view} />
+        <VolunteerRoster roster={roster} />
       )}
     </Article>
   );

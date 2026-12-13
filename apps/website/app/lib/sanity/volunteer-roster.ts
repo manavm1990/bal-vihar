@@ -2,19 +2,19 @@ import type { StegaBranded } from "@sanity/client/stega";
 import type { VOLUNTEER_ROSTER_QUERY_RESULT } from "sanity.types";
 import { cleanText, compareNames, type DirectoryEntry, sortDirectory } from "./directory";
 
-export interface VolunteerActivity {
+export interface ActivityVolunteers {
   key: string;
   name: string;
   volunteers: string[];
 }
 
-export interface VolunteerRosterView {
+export interface VolunteerRosterData {
   schoolYear: string | null;
-  activities: VolunteerActivity[];
-  directory: DirectoryEntry[];
+  byActivity: ActivityVolunteers[];
+  byPerson: DirectoryEntry[];
 }
 
-function buildDirectory(activities: VolunteerActivity[]) {
+function buildDirectory(activities: ActivityVolunteers[]) {
   const people = new Map<string, DirectoryEntry>();
 
   /**
@@ -34,10 +34,10 @@ function buildDirectory(activities: VolunteerActivity[]) {
   return sortDirectory([...people.values()]);
 }
 
-export function getVolunteerRosterView(
+export function getVolunteerRosterData(
   data: StegaBranded<VOLUNTEER_ROSTER_QUERY_RESULT> | undefined,
 ) {
-  const activities = (data?.activities ?? []).flatMap((activity): VolunteerActivity[] => {
+  const activities = (data?.activities ?? []).flatMap((activity): ActivityVolunteers[] => {
     const name = cleanText(activity.name);
     if (!name) return [];
 
@@ -48,7 +48,7 @@ export function getVolunteerRosterView(
 
   return {
     schoolYear: cleanText(data?.schoolYear) || null,
-    activities,
-    directory: buildDirectory(activities),
+    byActivity: activities,
+    byPerson: buildDirectory(activities),
   };
 }
