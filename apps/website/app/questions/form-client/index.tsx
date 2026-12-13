@@ -2,7 +2,7 @@
 
 import ActionForm from "@components/ui/form";
 import { SelectController } from "@components/ui/form/controllers";
-import { FormField } from "@components/ui/form/fields";
+import { FormField, TextAreaField } from "@components/ui/form/fields";
 import type { ContactReasonView } from "../contact-reasons";
 import useContact from "./use-contact";
 
@@ -55,9 +55,8 @@ export default function ContactForm({ reasons }: { reasons: ContactReasonView[] 
         <SelectController control={control} name="reason" label="I want to" options={reasons} />
       </div>
 
-      <FormField
+      <TextAreaField
         label="Message"
-        isTextArea
         rows={4}
         required
         className="sm:col-span-2"

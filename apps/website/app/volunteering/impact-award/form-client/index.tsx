@@ -2,7 +2,7 @@
 
 import ActionForm from "@components/ui/form";
 import { FileController, SelectController } from "@components/ui/form/controllers";
-import { Checkbox, FieldError, FormField } from "@components/ui/form/fields";
+import { Checkbox, FieldError, FormField, TextAreaField } from "@components/ui/form/fields";
 import { H3 } from "@components/ui/typography";
 import useAwardApplication from "./use-award-application";
 
@@ -126,9 +126,8 @@ export default function AwardApplicationForm() {
           </div>
           {errors.areas && <FieldError id="areas-error">{errors.areas.message}</FieldError>}
         </fieldset>
-        <FormField
+        <TextAreaField
           label="Bal Vihar events you supported (optional)"
-          isTextArea
           rows={3}
           {...register("events")}
           error={errors.events?.message}
@@ -137,21 +136,20 @@ export default function AwardApplicationForm() {
           <FormField
             label="Total hours at Bal Vihar"
             required
-            inputProps={{ inputMode: "decimal" }}
+            inputMode="decimal"
             {...register("bvHours")}
             error={errors.bvHours?.message}
           />
           <FormField
             label="Total hours outside Bal Vihar"
             required
-            inputProps={{ inputMode: "decimal" }}
+            inputMode="decimal"
             {...register("outsideHours")}
             error={errors.outsideHours?.message}
           />
         </div>
-        <FormField
+        <TextAreaField
           label="Organizations where you volunteered outside Bal Vihar (enter N/A if none)"
-          isTextArea
           rows={3}
           required
           {...register("outsideOrganizations")}

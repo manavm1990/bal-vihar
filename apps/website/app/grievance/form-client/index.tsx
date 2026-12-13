@@ -2,7 +2,7 @@
 
 import ActionForm from "@components/ui/form";
 import { SelectController } from "@components/ui/form/controllers";
-import { FormField } from "@components/ui/form/fields";
+import { FormField, TextAreaField } from "@components/ui/form/fields";
 import { GRIEVANCE_ASSOCIATIONS } from "./form.client.types";
 import useGrievance from "./use-grievance";
 
@@ -51,9 +51,8 @@ export default function GrievanceForm() {
         {...register("grievanceAgainst")}
         error={errors.grievanceAgainst?.message}
       />
-      <FormField
+      <TextAreaField
         label="Nature of grievance"
-        isTextArea
         rows={5}
         required
         className="sm:col-span-2"

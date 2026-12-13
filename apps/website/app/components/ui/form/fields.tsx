@@ -2,19 +2,13 @@ import { cn } from "@lib/utils";
 import * as SelectPrimitive from "@radix-ui/react-select";
 import { cva, type VariantProps } from "class-variance-authority";
 import kebabCase from "lodash.kebabcase";
-import type {
-  ComponentProps,
-  InputHTMLAttributes,
-  LabelHTMLAttributes,
-  TextareaHTMLAttributes,
-} from "react";
+import type { ComponentProps, LabelHTMLAttributes, ReactNode } from "react";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import Button from "../button";
 import { CheckIcon, ChevronDownIcon } from "../icons";
 import { MutedP } from "../typography";
 
 type FieldErrorVariant = NonNullable<VariantProps<typeof fieldErrorVariants>["variant"]>;
-type FormFieldProps = InputFieldProps | TextareaFieldProps;
 
 export const CONTROL_CLASS =
   "bg-background text-foreground outline-border placeholder:text-muted-foreground focus:outline-ring aria-invalid:outline-destructive aria-invalid:focus:outline-destructive block w-full rounded-md px-3.5 py-2 text-base outline-1 -outline-offset-1 focus:outline-2 focus:-outline-offset-2";
@@ -44,16 +38,10 @@ interface FileFieldProps {
   onChange?: (file: File | undefined) => void;
 }
 
-interface FormFieldBase {
+interface FormFieldProps extends Omit<ComponentProps<"input">, "id" | "type"> {
   label: string;
   name: string;
-  className?: string;
   error?: string;
-  placeholder?: string;
-  required?: boolean;
-}
-
-interface FormInputProps extends ComponentProps<"input"> {
   type?: "text" | "email" | "tel" | "date";
 }
 
@@ -62,20 +50,6 @@ interface FormSubmitProps {
   pendingLabel: string;
   isPending: boolean;
   error?: string;
-}
-
-interface InputFieldProps extends FormFieldBase {
-  isTextArea?: false;
-  type?: "text" | "email" | "tel" | "date";
-  autoComplete?: string;
-  value?: string;
-  ref?: React.Ref<HTMLInputElement>;
-  onBlur?: (e: React.FocusEvent<HTMLInputElement>) => void;
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  inputProps?: Omit<
-    InputHTMLAttributes<HTMLInputElement>,
-    "type" | "name" | "id" | "autoComplete" | "value" | "onChange" | "onBlur"
-  >;
 }
 
 interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
@@ -102,17 +76,10 @@ interface SelectProps {
   className?: string;
 }
 
-interface TextareaFieldProps extends FormFieldBase {
-  isTextArea: true;
-  rows?: number;
-  value?: string;
-  ref?: React.Ref<HTMLTextAreaElement>;
-  onBlur?: (e: React.FocusEvent<HTMLTextAreaElement>) => void;
-  onChange?: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
-  textareaProps?: Omit<
-    TextareaHTMLAttributes<HTMLTextAreaElement>,
-    "name" | "id" | "rows" | "value" | "onChange" | "onBlur"
-  >;
+interface TextAreaFieldProps extends Omit<ComponentProps<"textarea">, "id"> {
+  label: string;
+  name: string;
+  error?: string;
 }
 
 /**
@@ -218,57 +185,34 @@ export function FileField({
 }
 
 /**
- * Labelled text input or textarea. Forwards `ref`, `onChange` and `onBlur`, so it can be
- * spread directly from React Hook Form's `register`.
+ * Labelled text input. Takes native input props and forwards `ref`, so it can be spread directly
+ * from React Hook Form's `register`. For longer text, use `TextAreaField`.
  *
  * @example
  * <FormField label="Email" type="email" required {...register("email")} error={errors.email?.message} />
  */
-export function FormField(props: FormFieldProps) {
-  const { label, name, className, error, required } = props;
+export function FormField({
+  label,
+  name,
+  error,
+  required,
+  className,
+  type = "text",
+  ...props
+}: FormFieldProps) {
   const id = kebabCase(name);
-  const errorId = `${id}-error`;
-  const a11yProps = {
-    "aria-invalid": error ? true : undefined,
-    "aria-required": required ? true : undefined,
-    "aria-describedby": error ? errorId : undefined,
-  } as const;
 
   return (
-    <div className={cn("space-y-1", className)}>
-      <Label htmlFor={id} required={required}>
-        {label}
-      </Label>
-      {props.isTextArea ? (
-        <FormTextArea
-          name={name}
-          id={id}
-          rows={props.rows}
-          ref={props.ref}
-          onBlur={props.onBlur}
-          onChange={props.onChange}
-          placeholder={props.placeholder}
-          {...a11yProps}
-          {...props.textareaProps}
-          defaultValue={props.value ?? ""}
-        />
-      ) : (
-        <FormInput
-          type={props.type ?? "text"}
-          name={name}
-          id={id}
-          ref={props.ref}
-          autoComplete={props.autoComplete}
-          value={props.value}
-          onBlur={props.onBlur}
-          onChange={props.onChange}
-          placeholder={props.placeholder}
-          {...a11yProps}
-          {...props.inputProps}
-        />
-      )}
-      {error && <FieldError id={errorId}>{error}</FieldError>}
-    </div>
+    <FieldLayout id={id} label={label} required={required} error={error} className={className}>
+      <input
+        id={id}
+        name={name}
+        type={type}
+        className={CONTROL_CLASS}
+        {...getControlAriaProps({ id, error, required })}
+        {...props}
+      />
+    </FieldLayout>
   );
 }
 
@@ -389,6 +333,38 @@ export function Select({
   );
 }
 
+/**
+ * Labelled multi-line text box. Takes native textarea props and forwards `ref`, so it can be spread
+ * directly from React Hook Form's `register`.
+ *
+ * @example
+ * <TextAreaField label="Message" rows={5} required {...register("message")} error={errors.message?.message} />
+ */
+export function TextAreaField({
+  label,
+  name,
+  error,
+  required,
+  className,
+  rows = 4,
+  ...props
+}: TextAreaFieldProps) {
+  const id = kebabCase(name);
+
+  return (
+    <FieldLayout id={id} label={label} required={required} error={error} className={className}>
+      <textarea
+        id={id}
+        name={name}
+        rows={rows}
+        className={CONTROL_CLASS}
+        {...getControlAriaProps({ id, error, required })}
+        {...props}
+      />
+    </FieldLayout>
+  );
+}
+
 const fieldErrorVariants = cva("text-destructive text-sm", {
   variants: {
     variant: {
@@ -401,12 +377,25 @@ const fieldErrorVariants = cva("text-destructive text-sm", {
   },
 });
 
-function FormInput({ type = "text", ...props }: FormInputProps) {
-  return <input type={type} className={CONTROL_CLASS} {...props} />;
+interface FieldLayoutProps {
+  id: string;
+  label: string;
+  required?: boolean;
+  error?: string;
+  className?: string;
+  children: ReactNode;
 }
 
-function FormTextArea({ rows = 4, ...props }: ComponentProps<"textarea">) {
-  return <textarea rows={rows} className={CONTROL_CLASS} {...props} />;
+function FieldLayout({ id, label, required, error, className, children }: FieldLayoutProps) {
+  return (
+    <div className={cn("space-y-1", className)}>
+      <Label htmlFor={id} required={required}>
+        {label}
+      </Label>
+      {children}
+      {error && <FieldError id={`${id}-error`}>{error}</FieldError>}
+    </div>
+  );
 }
 
 function SelectItem({ option }: { option: SelectOption }) {
@@ -422,3 +411,14 @@ function SelectItem({ option }: { option: SelectOption }) {
     </SelectPrimitive.Item>
   );
 }
+
+const getControlAriaProps = ({
+  id,
+  error,
+  required,
+}: Pick<FieldLayoutProps, "id" | "error" | "required">) =>
+  ({
+    "aria-invalid": error ? true : undefined,
+    "aria-required": required ? true : undefined,
+    "aria-describedby": error ? `${id}-error` : undefined,
+  }) as const;

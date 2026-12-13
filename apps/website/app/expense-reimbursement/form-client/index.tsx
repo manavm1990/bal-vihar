@@ -110,7 +110,7 @@ export default function ExpenseForm() {
                   label="Amount (USD)"
                   placeholder="0.00"
                   required
-                  inputProps={{ inputMode: "decimal" }}
+                  inputMode="decimal"
                   {...register(`items.${index}.amount`)}
                   error={itemErrors?.amount?.message}
                 />

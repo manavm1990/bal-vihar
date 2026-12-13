@@ -1,7 +1,7 @@
 "use client";
 
 import ActionForm from "@components/ui/form";
-import { Checkbox, FormField } from "@components/ui/form/fields";
+import { Checkbox, FormField, TextAreaField } from "@components/ui/form/fields";
 import { MutedP } from "@components/ui/typography";
 import useDisclaimer from "./use-disclaimer";
 
@@ -24,9 +24,8 @@ export default function DisclaimerForm() {
         error={errors.parentsName?.message}
       />
 
-      <FormField
+      <TextAreaField
         label="Full address"
-        isTextArea
         rows={3}
         required
         className="sm:col-span-2"
@@ -51,9 +50,8 @@ export default function DisclaimerForm() {
         error={errors.signedDate?.message}
       />
 
-      <FormField
+      <TextAreaField
         label="Child(ren) name"
-        isTextArea
         rows={3}
         required
         className="sm:col-span-2"

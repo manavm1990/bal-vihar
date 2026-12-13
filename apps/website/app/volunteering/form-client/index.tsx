@@ -2,7 +2,7 @@
 
 import { Card } from "@components/ui/card";
 import ActionForm from "@components/ui/form";
-import { FieldError, FormField } from "@components/ui/form/fields";
+import { FieldError, FormField, TextAreaField } from "@components/ui/form/fields";
 import { H2, H3, MutedP } from "@components/ui/typography";
 import { motion, useReducedMotion } from "motion/react";
 import type { UseFormRegister } from "react-hook-form";
@@ -71,9 +71,8 @@ export default function VolunteerApplicationForm() {
           <motion.section className="space-y-5" {...getRevealProps(1, shouldReduceMotion)}>
             <StepHeading number="02" title="Where you would like to help" />
             <InterestChoices register={register} error={errors.interest?.message} />
-            <FormField
+            <TextAreaField
               label="Comments"
-              isTextArea
               rows={4}
               {...register("comments")}
               error={errors.comments?.message}
