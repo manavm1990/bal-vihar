@@ -1,6 +1,7 @@
 import { UserIcon } from "@sanity/icons/User";
 import { UsersIcon } from "@sanity/icons/Users";
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { personFields } from "../objects/person-fields";
 
 export const volunteersList = defineType({
   name: "volunteersList",
@@ -52,30 +53,9 @@ export const volunteersList = defineType({
                   title: "Volunteer",
                   type: "object",
                   icon: UserIcon,
-                  fields: [
-                    defineField({
-                      name: "name",
-                      title: "Name",
-                      type: "string",
-                      validation: (rule) => rule.required().min(1),
-                    }),
-                    defineField({
-                      name: "email",
-                      title: "Public email (optional)",
-                      type: "string",
-                      validation: (rule) => rule.email(),
-                    }),
-                    defineField({
-                      name: "phone",
-                      title: "Public phone (optional)",
-                      type: "string",
-                      description: "Include the area code, e.g. +1 (314) 555-0123.",
-                      validation: (rule) =>
-                        rule.regex(/^\+?[\d ()-]*\d[\d ()-]*$/).error("Enter a phone number."),
-                    }),
-                  ],
+                  fields: personFields(),
                   preview: {
-                    select: { title: "name", subtitle: "email" },
+                    select: { title: "name", subtitle: "email", media: "photo" },
                   },
                 }),
               ],

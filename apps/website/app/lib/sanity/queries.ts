@@ -242,7 +242,9 @@ export const VOLUNTEERS_LIST_QUERY = defineQuery(`*[_id == "volunteersList"][0]{
       _key,
       name,
       email,
-      phone
+      phone,
+      bio,
+      photo{ ${imageFields} }
     }
   }
 }`);

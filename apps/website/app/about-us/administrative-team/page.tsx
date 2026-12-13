@@ -52,7 +52,15 @@ function VolunteerContact({ member }: VolunteerContactProps) {
 
   return !member.name ? null : (
     <li className="min-w-0">
-      <PersonContact person={{ email, name: member.name, phone }} />
+      <PersonContact
+        person={{
+          bio: member.bio,
+          email,
+          name: member.name,
+          phone,
+          photo: member.photo?.asset ? member.photo : null,
+        }}
+      />
     </li>
   );
 }
@@ -71,7 +79,7 @@ function VolunteerTeamSection({ team }: VolunteerTeamSectionProps) {
       {members.length === 0 ? (
         <MutedP>Coming soon.</MutedP>
       ) : (
-        <Ul variant="unstyled" className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+        <Ul variant="unstyled" className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
           {members.map((member) => (
             <VolunteerContact key={member._key} member={member} />
           ))}

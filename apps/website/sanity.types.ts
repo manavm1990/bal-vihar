@@ -21,6 +21,13 @@ export type YouthAssistant = {
   level: "Y4" | "Y5";
 };
 
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
 export type VolunteersList = {
   _id: string;
   _type: "volunteersList";
@@ -35,12 +42,36 @@ export type VolunteersList = {
       name: string;
       email?: string;
       phone?: string;
+      photo?: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      };
+      bio?: string;
       _type: "volunteerContact";
       _key: string;
     }>;
     _type: "team";
     _key: string;
   }>;
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x: number;
+  y: number;
+  height: number;
+  width: number;
 };
 
 export type VolunteerRoster = {
@@ -143,7 +174,7 @@ export type SpreadsheetImport = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  kind: "calendar" | "classTeachers" | "volunteerRoster";
+  kind: "adminTeam" | "calendar" | "classTeachers" | "volunteerRoster";
   schoolYear?: "2027-28" | "2026-27" | "2025-26";
   file?: {
     asset?: SanityFileAssetReference;
@@ -310,13 +341,6 @@ export type PhotoGallery = {
     _type: "galleryPhoto";
     _key: string;
   }>;
-};
-
-export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
 };
 
 export type MediaImage = {
@@ -540,22 +564,6 @@ export type HomePage = {
   noticeUntil?: string;
 };
 
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x: number;
-  y: number;
-  height: number;
-  width: number;
-};
-
 export type Faqs = {
   _id: string;
   _type: "faqs";
@@ -774,7 +782,10 @@ export type Geopoint = {
 
 export type AllSanitySchemaTypes =
   | YouthAssistant
+  | SanityImageAssetReference
   | VolunteersList
+  | SanityImageCrop
+  | SanityImageHotspot
   | VolunteerRoster
   | TeachingFaculty
   | StudioMember
@@ -787,7 +798,6 @@ export type AllSanitySchemaTypes =
   | Policies
   | Slug
   | PhotoGallery
-  | SanityImageAssetReference
   | MediaImage
   | PhotoAlbum
   | PageCards
@@ -798,8 +808,6 @@ export type AllSanitySchemaTypes =
   | Page
   | ImpactAward
   | HomePage
-  | SanityImageCrop
-  | SanityImageHotspot
   | Faqs
   | ClassPage
   | ClassLink
@@ -1663,7 +1671,7 @@ export type VOLUNTEER_ROSTER_QUERY_RESULT =
 
 // Source: ../website/app/lib/sanity/queries.ts
 // Variable: VOLUNTEERS_LIST_QUERY
-// Query: *[_id == "volunteersList"][0]{  _id,  teams[]{    _key,    name,    description,    members[]{      _key,      name,      email,      phone    }  }}
+// Query: *[_id == "volunteersList"][0]{  _id,  teams[]{    _key,    name,    description,    members[]{      _key,      name,      email,      phone,      bio,      photo{ asset->{    _id,    url,    metadata {      lqip,      dimensions { width, height }    }  },  alt,  caption,  hotspot,  crop }    }  }}
 export type VOLUNTEERS_LIST_QUERY_RESULT =
   | {
       _id: "volunteersList";
@@ -1680,6 +1688,24 @@ export type VOLUNTEERS_LIST_QUERY_RESULT =
           name: string;
           email: string | null;
           phone: string | null;
+          bio: string | null;
+          photo: {
+            asset: {
+              _id: string;
+              url: string;
+              metadata: {
+                lqip: string | null;
+                dimensions: {
+                  width: number;
+                  height: number;
+                } | null;
+              } | null;
+            } | null;
+            alt: null;
+            caption: null;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+          } | null;
         }> | null;
       }> | null;
     }
@@ -1705,7 +1731,7 @@ declare global {
     '*[_id == "presidentsMessage"][0]{\n  date,\n  body,\n  signedBy\n}': PRESIDENTS_MESSAGE_QUERY_RESULT;
     '{\n  "classes": *[_type == "classPage" && (count(teachers) > 0 || count(assistants) > 0)] | order(sortOrder asc){\n    _id,\n    title,\n    "slug": slug.current,\n    group,\n    teachers[]{ _key, name, email, phone, bio, photo{ asset->{\n    _id,\n    url,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  alt,\n  caption,\n  hotspot,\n  crop } },\n    assistants[]{ _key, name, level }\n  },\n  "faculty": *[_id == "teachingFaculty"][0]{\n    schoolYear,\n    programs[]{\n      _key,\n      name,\n      coordinators[]{ _key, name, email, phone },\n      team[]{ _key, name, email, phone },\n      assistants[]{ _key, name, level }\n    }\n  }\n}': TEACHING_FACULTY_QUERY_RESULT;
     '*[_id == "volunteerRoster"][0]{\n  _id,\n  schoolYear,\n  activities[]{\n    _key,\n    name,\n    volunteers\n  }\n}': VOLUNTEER_ROSTER_QUERY_RESULT;
-    '*[_id == "volunteersList"][0]{\n  _id,\n  teams[]{\n    _key,\n    name,\n    description,\n    members[]{\n      _key,\n      name,\n      email,\n      phone\n    }\n  }\n}': VOLUNTEERS_LIST_QUERY_RESULT;
+    '*[_id == "volunteersList"][0]{\n  _id,\n  teams[]{\n    _key,\n    name,\n    description,\n    members[]{\n      _key,\n      name,\n      email,\n      phone,\n      bio,\n      photo{ asset->{\n    _id,\n    url,\n    metadata {\n      lqip,\n      dimensions { width, height }\n    }\n  },\n  alt,\n  caption,\n  hotspot,\n  crop }\n    }\n  }\n}': VOLUNTEERS_LIST_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
