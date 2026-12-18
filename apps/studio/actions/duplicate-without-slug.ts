@@ -1,3 +1,7 @@
+/**
+ * Allows users to create a new document by copying an existing one without
+ * carrying over the slug.
+ */
 import type { DuplicateActionProps, DuplicateDocumentActionComponent } from "sanity";
 
 const wrappedActions = new WeakMap<

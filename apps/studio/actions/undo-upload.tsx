@@ -1,3 +1,6 @@
+/**
+ * Allows user to undo the last upload of documents.
+ */
 import { singletonIds } from "@bv/schemas";
 import { apiVersion } from "@bv/schemas/constants";
 import { useState } from "react";
