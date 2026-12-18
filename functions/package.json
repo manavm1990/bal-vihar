@@ -11,12 +11,12 @@
   },
   "dependencies": {
     "@sanity/client": "^8.18.0",
-    "@sanity/functions": "^1.12.1",
-    "read-excel-file": "^9.3.26"
+    "@sanity/functions": "^1.13.0",
+    "read-excel-file": "^9.3.29"
   },
   "devDependencies": {
     "@bv/typescript-config": "workspace:*",
-    "@sanity/blueprints": "^0.40.0",
-    "typescript": "^7.0.2"
+    "@sanity/blueprints": "^0.41.2",
+    "typescript": "^7.1.2"
   }
 }

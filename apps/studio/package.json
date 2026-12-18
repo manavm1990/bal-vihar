@@ -20,18 +20,18 @@
     "sanity"
   ],
   "dependencies": {
-    "@sanity/themer": "^2.0.1",
+    "@sanity/themer": "^2.0.2",
     "@sanity/ui": "^4.4.16",
-    "@sanity/vision": "^7.0.0",
+    "@sanity/vision": "^7.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sanity": "^7.0.0",
+    "sanity": "^7.1.0",
     "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@bv/typescript-config": "workspace:*",
     "@bv/schemas": "workspace:*",
-    "@types/react": "^19.3.3",
-    "typescript": "^7.0.2"
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
   }
 }
