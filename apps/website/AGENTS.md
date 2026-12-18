@@ -6,6 +6,10 @@ The root [`../../AGENTS.md`](../../AGENTS.md) is canonical: read and follow it f
 
 From the repo root: `npx turbo run typecheck lint --filter=@bv/website`. Tests are `node:test` files with no `test` script; run `bun test app` from this directory. If you need a dev server, run `next dev --turbopack -p 3100`.
 
+## Next.js sources
+
+Call the `init` tool of the **next-devtools** MCP server first when starting work here, then use the docs bundled with this app's `next` install (`node_modules/next/dist/docs/`) over memory. Keep the `BEGIN:nextjs-agent-rules` block at the bottom of this file intact.
+
 ## Where things live
 
 - `app/lib/sanity/`: GROQ in `queries.ts` (`defineQuery`), fetching through `sanityFetch` from `live.ts`, and `maps/`, `policies.ts` and `directory.ts` shaping the results. Pages read Sanity only: an empty result renders an empty state, never other content.

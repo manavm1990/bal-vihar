@@ -45,6 +45,11 @@ Scope a task with `npx turbo run <task> --filter=@bv/<name>`. Pre-push runs type
 - **Prefer implicit function return types.** Let TypeScript infer them; do not annotate `: ReturnType` on functions unless a public contract truly needs a wider or nominal type that inference cannot express.
 - **Prefer `as const` (const assertion)** to tighten object and array types — literal keys, readonly tuples, narrow unions — over writing the widened type by hand or adding an explicit return annotation. `as const` is not a type assertion: it asks the compiler to infer more narrowly from a value it already checked, and needs no justifying comment.
 - **No comments, except where they carry weight.** Deliberate names carry intent. Comments are required to justify every `useEffect`, lint/type ignore (`biome-ignore`, `@ts-expect-error`) and type assertion (`as T`, `!`) — constructs that override or force a type the checker did not infer; remove the construct instead when it can't be justified. Framework boilerplate comments (Sanity, Next.js config) and the required TSDoc on UI primitives stay. Otherwise, add a comment only when asked.
+- **Clean code baseline.** Follow [Clean Code JavaScript](https://github.com/ryanmcdermott/clean-code-javascript) for naming, functions and error handling; every rule in this file wins where they differ (its comment and class advice does not apply here).
+- **Function parameters:** positional for one or two inputs; three or more take one object, destructured in the signature. Inline callbacks and framework-fixed signatures are exempt; destructure component props in the signature.
+- **Name utilities for what they do:** `get` reads existing state, `parse` interprets raw input, `derive` computes a value from other values, `find` searches a collection, `format` produces display text, `create` builds from input.
+- **Put one-use expressions where they are consumed** (build a payload field inside the object that receives it). Keep a local `const` only when it is reused or names a meaningful step.
+- **One owner per business rule.** Share logic when callers follow the same rule and should change together; similar-looking code that serves different contracts stays separate.
 - Accessibility rules are enforced; use semantic HTML, labelled form controls and proper heading order.
 - Imports are ordered and cycle-checked by Biome.
 - Prefer custom hooks over direct hook use in components.
@@ -83,6 +88,16 @@ The Studio and the website are used by volunteers and parents who are not techni
 - Optional fields never look like errors when empty. Pick a safe default (such as a notice that expires after 24 hours) instead of requiring a decision, and say the default in the field's description.
 - Say what happens next in plain language ("Your changes are not on the website yet"), not system terms (draft, document, singleton).
 - Studio behaviour that Sanity's defaults get wrong for these users is fixed once in `apps/studio/components/` rather than per field.
+
+## Testing
+
+- Test observable behavior through the interface callers use: realistic inputs, important failure paths, and regressions a user or downstream consumer would notice.
+- Each test covers a distinct risk; fold redundant assertions into an existing scenario. Keep tests for genuinely different contracts even when the examples look alike.
+- Assert call counts or ordering only when they protect behavior (such as no duplicate write); never pin private helpers or incidental details.
+
+## Finishing the Work
+
+Run the relevant checks for what changed, then look for conventions Biome misses: function parameters, alphabetical ordering and assertion comments. When the requested work is done and checks pass, stop and report. Do not start extra review or hardening rounds, or launch reviewer sub-agents, unless asked; if a deeper review looks worthwhile, say so at the end.
 
 ## Agent Skills
 
