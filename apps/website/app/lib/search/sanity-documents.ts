@@ -66,7 +66,7 @@ const createPageDocument = (page: SearchPage): SearchDocument => ({
   text: clean([page.description, extractText(page.body)].filter(Boolean).join(" ")),
 });
 
-function createPolicyDocuments(section: PolicySectionView): SearchDocument[] {
+function createPolicyDocuments(section: PolicySectionView) {
   const href = `/about-us/policies-procedures#${clean(section.slug)}`;
   const sectionTitle = clean(section.title);
 

@@ -36,7 +36,7 @@ type WithSchoolYear<T> = Omit<T, "schoolYear"> & { schoolYear: string };
 
 const LINK_PREVIEW_SIZE = { width: 1200, height: 630 };
 
-function createAlbum(album: AlbumResult): PhotoAlbum {
+function createAlbum(album: AlbumResult) {
   const photos = (album.photos ?? [])
     .filter((photo) => photo.asset)
     .map((photo, index) => createAlbumPhoto({ album, photo, index }));
@@ -49,7 +49,7 @@ function createAlbum(album: AlbumResult): PhotoAlbum {
   };
 }
 
-export function createAlbumMetadata(album: PhotoAlbum | null): Metadata {
+export function createAlbumMetadata(album: PhotoAlbum | null) {
   const cover = album?.photos[0];
   if (!album || !cover) return {};
 
@@ -71,7 +71,7 @@ function createAlbumPhoto({
   album: AlbumResult;
   photo: RawPhoto;
   index: number;
-}): AlbumPhoto {
+}) {
   const path = getPhotoPath(album.slug, photo._key);
 
   return {
@@ -115,7 +115,7 @@ const createMetadata = ({
     },
   }) satisfies Metadata;
 
-export function createPhotoMetadata(album: PhotoAlbum | null, index: number): Metadata {
+export function createPhotoMetadata(album: PhotoAlbum | null, index: number) {
   const photo = album?.photos[index];
   if (!album || !photo) return {};
 

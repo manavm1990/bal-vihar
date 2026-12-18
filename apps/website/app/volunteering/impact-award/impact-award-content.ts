@@ -5,7 +5,7 @@ export interface AwardStep {
   when: string;
   title: string;
   body: string;
-  details?: string[];
+  details?: readonly string[];
 }
 
 export const AWARD_AGE_GROUP_NOTE =
@@ -64,7 +64,7 @@ export const getAwardEligibility = ({ trackingStart, trackingEnd }: ImpactAwardV
     "You apply through one organization only. If you apply through Bal Vihar, you report all your volunteer hours, at Bal Vihar and elsewhere, to Bal Vihar.",
   ] as const;
 
-export function getAwardSteps(dates: ImpactAwardView["dates"]): AwardStep[] {
+export function getAwardSteps(dates: ImpactAwardView["dates"]) {
   const by = (date: string | null) => (date ? `By ${date}` : TO_BE_ANNOUNCED);
 
   return [

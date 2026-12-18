@@ -23,12 +23,7 @@ export interface PolicySectionView {
   items: PolicyItemView[];
 }
 
-interface PoliciesView {
-  intro: string;
-  sections: PolicySectionView[];
-}
-
-function createPolicies(data: NonNullable<POLICIES_QUERY_RESULT>): PoliciesView {
+function createPolicies(data: NonNullable<POLICIES_QUERY_RESULT>) {
   const sections = (data.sections ?? []).flatMap((section): PolicySectionView[] => {
     const slug = section.slug ? stegaClean(section.slug) : "";
     if (!section.title || !slug) return [];

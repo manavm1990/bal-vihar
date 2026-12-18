@@ -1,6 +1,6 @@
 import { algoliasearch } from "algoliasearch";
 import { connection } from "next/server";
-import type { HighlightPart, SearchResult } from "./search";
+import type { HighlightPart } from "./search";
 
 interface AlgoliaRecord {
   title: string;
@@ -23,7 +23,7 @@ const readHighlight = (result: unknown, attribute: string) => {
   return typeof value === "string" ? value : null;
 };
 
-export async function searchAlgolia(query: string, limit: number): Promise<SearchResult[]> {
+export async function searchAlgolia(query: string, limit: number) {
   await connection();
 
   const appId = process.env["ALGOLIA_APP_ID"];

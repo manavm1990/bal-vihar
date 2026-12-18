@@ -14,7 +14,7 @@ export function createAwardFormData(inputs: AwardApplicationInputs) {
   return formData;
 }
 
-export function parseAwardFormData(formData: FormData): unknown {
+export function parseAwardFormData(formData: FormData) {
   const fields = parseUploadFields(formData);
 
   if (typeof fields !== "object" || fields === null) return fields;

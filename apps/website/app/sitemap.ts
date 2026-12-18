@@ -10,11 +10,10 @@ import {
   PAGES_QUERY,
   PHOTO_ALBUMS_QUERY,
 } from "@lib/sanity/queries";
-import type { MetadataRoute } from "next";
 
 const appDir = join(process.cwd(), "app");
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default async function sitemap() {
   const [classPages, events, albums, pages, now] = await Promise.all([
     client.fetch(CLASS_PAGES_QUERY),
     client.fetch(CALENDAR_EVENTS_QUERY),

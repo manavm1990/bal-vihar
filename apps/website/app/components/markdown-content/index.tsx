@@ -108,7 +108,7 @@ function renderBlock(
   return <P key={blockKey}>{renderInline(block.text)}</P>;
 }
 
-function renderInline(text: string): React.ReactNode {
+function renderInline(text: string) {
   const nodes: React.ReactNode[] = [];
   const pattern = /\[([^\]]+)\]\(([^)]+)\)|\*\*\*([^*]+)\*\*\*|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
   let lastIndex = 0;

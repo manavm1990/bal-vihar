@@ -51,9 +51,7 @@ const richTextComponents: ComponentProps<typeof PortableText>["components"] = {
     ),
   },
   types: {
-    /**
-     *  The schema's `policyTable` object guarantees this shape; Portable Text types `value` as `any`.
-     */
+    // The schema's `policyTable` object guarantees this shape; Portable Text types `value` as `any`.
     policyTable: ({ value }) => <PolicyTable table={value as PolicyTableValue} />,
   },
 } as const;

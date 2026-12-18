@@ -14,7 +14,7 @@ export function createExpenseFormData({ items, ...claimant }: ExpenseFormInputs)
 
 const getReceiptKey = (index: number) => `receipt-${index}`;
 
-export function parseExpenseFormData(formData: FormData): unknown {
+export function parseExpenseFormData(formData: FormData) {
   const fields = parseUploadFields(formData);
 
   if (typeof fields !== "object" || fields === null || !("items" in fields)) return fields;

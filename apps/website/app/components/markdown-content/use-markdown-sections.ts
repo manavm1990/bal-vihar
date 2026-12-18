@@ -42,7 +42,7 @@ function collectRun({
   return run;
 }
 
-function groupBlocks(blocks: MarkdownBlock[]): MarkdownSection[] {
+function groupBlocks(blocks: MarkdownBlock[]) {
   const sections: MarkdownSection[] = [];
 
   for (const block of blocks) {
@@ -79,7 +79,7 @@ const isQuoteLine = (line: string) => line.startsWith(">");
 
 const isTableLine = (line: string) => line.startsWith("|") && line.endsWith("|");
 
-function parseMarkdown(content: string): MarkdownBlock[] {
+function parseMarkdown(content: string) {
   const blocks: MarkdownBlock[] = [];
   const lines = content.split("\n").map((line) => line.trim());
   let index = 0;
@@ -154,7 +154,7 @@ function parseMarkdown(content: string): MarkdownBlock[] {
   return blocks;
 }
 
-function parseTable(lines: string[]): MarkdownBlock | null {
+function parseTable(lines: string[]) {
   const rows = lines.map((line) =>
     line
       .replace(/^\|/, "")
@@ -196,5 +196,5 @@ function parseTable(lines: string[]): MarkdownBlock | null {
 
   if (!headers.some(Boolean) || body.length === 0) return null;
 
-  return { kind: "table", headers, rows: body };
+  return { kind: "table" as const, headers, rows: body };
 }

@@ -19,9 +19,9 @@ export const { sanityFetch, SanityLive } = defineLive({
   strict: true,
 });
 
-export async function getDynamicFetchOptions(): Promise<DynamicFetchOptions> {
+export async function getDynamicFetchOptions() {
   const { isEnabled: isDraftMode } = await draftMode();
-  if (!isDraftMode) return { perspective: "published", stega: false };
+  if (!isDraftMode) return { perspective: "published", stega: false } as const;
 
   return {
     perspective: (await resolvePerspectiveFromCookies({ cookies: await cookies() })) ?? "drafts",

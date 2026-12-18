@@ -257,6 +257,9 @@ const eyebrowVariants = cva("text-xs font-semibold tracking-wide uppercase", {
   },
 });
 
+/**
+ * @returns A string that identifies the node, so repeated table cells get distinct React keys.
+ */
 function getNodeSignature(node: ReactNode): string {
   if (node == null || typeof node === "boolean") return String(node);
 

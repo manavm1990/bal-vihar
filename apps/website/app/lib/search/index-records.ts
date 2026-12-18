@@ -2,7 +2,7 @@ import type { SearchDocument } from "./search";
 
 type AlgoliaSearchRecord = ReturnType<typeof createRecordWithText>;
 
-export function createAlgoliaRecord(document: SearchDocument): AlgoliaSearchRecord {
+export function createAlgoliaRecord(document: SearchDocument) {
   let text = document.text.slice(0, 8000);
   let record = createRecordWithText(document, text);
 

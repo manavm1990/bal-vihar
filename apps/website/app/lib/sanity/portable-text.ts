@@ -3,6 +3,9 @@ import type { ComponentProps } from "react";
 
 export type RichTextValue = ComponentProps<typeof PortableText>["value"];
 
+/**
+ * @returns All the plain text inside a Portable Text value, joined by spaces.
+ */
 export function extractText(value: unknown): string {
   if (Array.isArray(value)) return value.map(extractText).join(" ");
   if (!isRecord(value)) return "";

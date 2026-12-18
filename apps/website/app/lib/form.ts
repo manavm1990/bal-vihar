@@ -69,7 +69,7 @@ export function createUploadFormData(fields: unknown) {
   return formData;
 }
 
-export function parseUploadFields(formData: FormData): unknown {
+export function parseUploadFields(formData: FormData) {
   const fieldsJson = formData.get(FIELDS_KEY);
   if (typeof fieldsJson !== "string") return null;
 

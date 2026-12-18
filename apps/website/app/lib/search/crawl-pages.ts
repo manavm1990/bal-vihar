@@ -6,7 +6,7 @@ interface CrawledPage {
   section: string;
 }
 
-export async function crawlPageDocuments(origin: string): Promise<SearchDocument[]> {
+export async function crawlPageDocuments(origin: string) {
   const pages = [
     { path: "/donate", title: "Donate", section: "Get Involved" },
     { path: "/new-families", title: "New families", section: "Education" },
@@ -30,7 +30,7 @@ export async function crawlPageDocuments(origin: string): Promise<SearchDocument
   return documents.flat();
 }
 
-export function createPageDocuments(page: CrawledPage, html: string): SearchDocument[] {
+export function createPageDocuments(page: CrawledPage, html: string) {
   const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? html;
 
   return main.split(/(?=<h2[\s>])/i).flatMap((chunk, index): SearchDocument[] => {
