@@ -13,9 +13,6 @@ import {
 
 export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-export const isReducedMotionPreferred = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 export function createJsonLd(name: string, description = DESCRIPTION) {
   const jsonLdDisplayName =
     name === ORGANIZATION_LEGAL_NAME ? organizationName : `${organizationName} - ${name}`;
@@ -70,3 +67,6 @@ export function createPhoneHref(phone: string) {
 
 export const createWhatsAppShareUrl = (lines: readonly (string | null | undefined)[]) =>
   `https://wa.me/?text=${encodeURIComponent(lines.filter(Boolean).join("\n"))}`;
+
+export const isReducedMotionPreferred = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -2,15 +2,6 @@ import type { SearchDocument } from "./search";
 
 type AlgoliaSearchRecord = ReturnType<typeof createRecordWithText>;
 
-const createRecordWithText = (document: SearchDocument, text: string) => ({
-  objectID: document.id,
-  title: document.title,
-  section: document.section,
-  href: document.href,
-  text,
-  boost: document.boost ?? 0,
-});
-
 export function createAlgoliaRecord(document: SearchDocument): AlgoliaSearchRecord {
   let text = document.text.slice(0, 8000);
   let record = createRecordWithText(document, text);
@@ -26,3 +17,12 @@ export function createAlgoliaRecord(document: SearchDocument): AlgoliaSearchReco
 
 export const createAlgoliaRecords = (documents: readonly SearchDocument[]): AlgoliaSearchRecord[] =>
   documents.map(createAlgoliaRecord);
+
+const createRecordWithText = (document: SearchDocument, text: string) => ({
+  objectID: document.id,
+  title: document.title,
+  section: document.section,
+  href: document.href,
+  text,
+  boost: document.boost ?? 0,
+});

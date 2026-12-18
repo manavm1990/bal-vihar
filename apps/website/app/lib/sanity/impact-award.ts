@@ -17,6 +17,12 @@ type ImpactAwardData = NonNullable<IMPACT_AWARD_QUERY_RESULT>;
 
 const clean = (value: string | null | undefined) => stegaClean(value ?? "").trim() || null;
 
+export async function fetchImpactAward() {
+  const result = await fetchSanityOrNull(IMPACT_AWARD_QUERY, "the Impact Award");
+
+  return getImpactAward(result?.data);
+}
+
 function getContact(coordinator: ImpactAwardData["coordinator"] | undefined) {
   const name = clean(coordinator?.name);
   if (!name) return null;
@@ -40,15 +46,6 @@ function getDownloads(downloads: ImpactAwardData["downloads"] | undefined) {
     return label && href && /^https?:\/\//.test(href)
       ? [{ label, description: clean(item.description), href }]
       : [];
-  });
-}
-
-function getTiers(tiers: ImpactAwardData["tiers"] | undefined) {
-  return TIER_LEVELS.flatMap(({ key, name }) => {
-    const teens = clean(tiers?.[key]?.teens);
-    const youngAdults = clean(tiers?.[key]?.youngAdults);
-
-    return teens && youngAdults ? [{ name, tone: key, teens, youngAdults }] : [];
   });
 }
 
@@ -82,8 +79,11 @@ const getImpactAward = (data: IMPACT_AWARD_QUERY_RESULT | undefined) => ({
   downloads: getDownloads(data?.downloads),
 });
 
-export async function fetchImpactAward() {
-  const result = await fetchSanityOrNull(IMPACT_AWARD_QUERY, "the Impact Award");
+function getTiers(tiers: ImpactAwardData["tiers"] | undefined) {
+  return TIER_LEVELS.flatMap(({ key, name }) => {
+    const teens = clean(tiers?.[key]?.teens);
+    const youngAdults = clean(tiers?.[key]?.youngAdults);
 
-  return getImpactAward(result?.data);
+    return teens && youngAdults ? [{ name, tone: key, teens, youngAdults }] : [];
+  });
 }

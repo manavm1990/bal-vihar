@@ -257,6 +257,19 @@ const eyebrowVariants = cva("text-xs font-semibold tracking-wide uppercase", {
   },
 });
 
+function getNodeSignature(node: ReactNode): string {
+  if (node == null || typeof node === "boolean") return String(node);
+
+  if (typeof node === "string" || typeof node === "number" || typeof node === "bigint")
+    return String(node);
+
+  if (Array.isArray(node)) return node.map(getNodeSignature).join("|");
+
+  if (isValidElement(node) && node.key != null) return `react-key:${String(node.key)}`;
+
+  return typeof node;
+}
+
 const h2Variants = cva("scroll-m-20 font-bold first:mt-0", {
   variants: {
     size: {
@@ -285,19 +298,6 @@ const h3Variants = cva("scroll-m-20 font-semibold", {
     size: "default",
   },
 });
-
-function getNodeSignature(node: ReactNode): string {
-  if (node == null || typeof node === "boolean") return String(node);
-
-  if (typeof node === "string" || typeof node === "number" || typeof node === "bigint")
-    return String(node);
-
-  if (Array.isArray(node)) return node.map(getNodeSignature).join("|");
-
-  if (isValidElement(node) && node.key != null) return `react-key:${String(node.key)}`;
-
-  return typeof node;
-}
 
 const olVariants = cva("", {
   variants: {
@@ -349,6 +349,18 @@ function Tbody({ rows }: Pick<TableProps, "rows">) {
   );
 }
 
+const textLinkVariants = cva("", {
+  variants: {
+    variant: {
+      default: "",
+      inverse: "text-primary underline-offset-4 hover:underline",
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+});
+
 function Thead({ headers }: Pick<TableProps, "headers">) {
   const headerKeyCounts = new Map<string, number>();
 
@@ -373,18 +385,6 @@ function Thead({ headers }: Pick<TableProps, "headers">) {
     </thead>
   );
 }
-
-const textLinkVariants = cva("", {
-  variants: {
-    variant: {
-      default: "",
-      inverse: "text-primary underline-offset-4 hover:underline",
-    },
-  },
-  defaultVariants: {
-    variant: "default",
-  },
-});
 
 const ulVariants = cva("", {
   variants: {

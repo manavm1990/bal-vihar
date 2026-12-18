@@ -15,66 +15,8 @@ interface UpcomingOptions {
   now?: Date;
 }
 
-export function formatCalendarDate(date: string) {
-  const parsed = Date.parse(`${date}T12:00:00`);
-
-  return Number.isNaN(parsed)
-    ? date
-    : new Date(parsed).toLocaleDateString("en-US", {
-        weekday: "short",
-        month: "long",
-        day: "numeric",
-        year: "numeric",
-      });
-}
-
-export const createCalendarEventShareUrl = (event: CalendarEvent) =>
-  createWhatsAppShareUrl([
-    event.title,
-    formatCalendarEventMeta(event),
-    `${SITE_URL}/calendar/${event._id}`,
-  ]);
-
-export const formatCalendarEventMeta = (event: CalendarEvent) =>
-  [formatCalendarDate(event.date), event.time, event.location].filter(Boolean).join(" · ");
-
-export const mapCalendarEvents = (
-  events: readonly CalendarRow[] | null | undefined,
-): CalendarEvent[] =>
-  (events ?? []).flatMap(({ detailsSlug, ...event }) =>
-    !event.title || !event.date
-      ? []
-      : [
-          {
-            ...event,
-            date: stegaClean(event.date),
-            detailsHref: detailsSlug ? `/${stegaClean(detailsSlug)}` : null,
-            eventType: stegaClean(event.eventType),
-          },
-        ],
-  );
-
 export const chicagoToday = (now = new Date()) =>
   now.toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
-
-const escapeIcsText = (value: string) =>
-  value
-    .replaceAll("\\", "\\\\")
-    .replaceAll(";", "\\;")
-    .replaceAll(",", "\\,")
-    .replaceAll("\n", "\\n");
-
-const sortByDateAsc = (events: CalendarEvent[]) =>
-  [...events].sort((a, b) => a.date.localeCompare(b.date));
-
-export const getUpcomingCalendarEvents = (
-  events: CalendarEvent[],
-  { limit = 5, now = new Date() }: UpcomingOptions = {},
-) => {
-  const today = chicagoToday(now);
-
-  return sortByDateAsc(events.filter((event) => event.date >= today)).slice(0, limit);
-};
 
 export function createCalendarEventIcs(event: CalendarEvent) {
   const stamp = new Date()
@@ -109,3 +51,61 @@ export function createCalendarEventIcs(event: CalendarEvent) {
     .filter((line): line is string => Boolean(line))
     .join("\r\n");
 }
+
+export const createCalendarEventShareUrl = (event: CalendarEvent) =>
+  createWhatsAppShareUrl([
+    event.title,
+    formatCalendarEventMeta(event),
+    `${SITE_URL}/calendar/${event._id}`,
+  ]);
+
+const escapeIcsText = (value: string) =>
+  value
+    .replaceAll("\\", "\\\\")
+    .replaceAll(";", "\\;")
+    .replaceAll(",", "\\,")
+    .replaceAll("\n", "\\n");
+
+export function formatCalendarDate(date: string) {
+  const parsed = Date.parse(`${date}T12:00:00`);
+
+  return Number.isNaN(parsed)
+    ? date
+    : new Date(parsed).toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+      });
+}
+
+export const formatCalendarEventMeta = (event: CalendarEvent) =>
+  [formatCalendarDate(event.date), event.time, event.location].filter(Boolean).join(" · ");
+
+export const getUpcomingCalendarEvents = (
+  events: CalendarEvent[],
+  { limit = 5, now = new Date() }: UpcomingOptions = {},
+) => {
+  const today = chicagoToday(now);
+
+  return sortByDateAsc(events.filter((event) => event.date >= today)).slice(0, limit);
+};
+
+export const mapCalendarEvents = (
+  events: readonly CalendarRow[] | null | undefined,
+): CalendarEvent[] =>
+  (events ?? []).flatMap(({ detailsSlug, ...event }) =>
+    !event.title || !event.date
+      ? []
+      : [
+          {
+            ...event,
+            date: stegaClean(event.date),
+            detailsHref: detailsSlug ? `/${stegaClean(detailsSlug)}` : null,
+            eventType: stegaClean(event.eventType),
+          },
+        ],
+  );
+
+const sortByDateAsc = (events: CalendarEvent[]) =>
+  [...events].sort((a, b) => a.date.localeCompare(b.date));

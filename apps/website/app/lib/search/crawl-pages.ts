@@ -6,36 +6,6 @@ interface CrawledPage {
   section: string;
 }
 
-function decodeEntities(value: string) {
-  const named: Record<string, string> = {
-    amp: "&",
-    apos: "'",
-    gt: ">",
-    lt: "<",
-    nbsp: " ",
-    quot: '"',
-  } as const;
-
-  return value.replaceAll(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (match, code: string) => {
-    if (code.startsWith("#x")) return String.fromCodePoint(Number.parseInt(code.slice(2), 16));
-
-    if (code.startsWith("#")) return String.fromCodePoint(Number.parseInt(code.slice(1), 10));
-
-    return named[code.toLowerCase()] ?? match;
-  });
-}
-
-const stripHtml = (html: string) =>
-  decodeEntities(
-    html
-      .replaceAll(/<(script|style|svg|template|noscript)\b[\s\S]*?<\/\1>/gi, " ")
-      .replaceAll(/<!--[\s\S]*?-->/g, "")
-      .replaceAll(/<\/(?:p|div|li|h[1-6]|section|article|tr|ul|ol|dt|dd)>|<br\s*\/?>/gi, " ")
-      .replaceAll(/<[^>]+>/g, ""),
-  )
-    .replaceAll(/\s+/g, " ")
-    .trim();
-
 export async function crawlPageDocuments(origin: string): Promise<SearchDocument[]> {
   const pages = [
     { path: "/donate", title: "Donate", section: "Get Involved" },
@@ -82,3 +52,33 @@ export function createPageDocuments(page: CrawledPage, html: string): SearchDocu
     ] as const;
   });
 }
+
+function decodeEntities(value: string) {
+  const named: Record<string, string> = {
+    amp: "&",
+    apos: "'",
+    gt: ">",
+    lt: "<",
+    nbsp: " ",
+    quot: '"',
+  } as const;
+
+  return value.replaceAll(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (match, code: string) => {
+    if (code.startsWith("#x")) return String.fromCodePoint(Number.parseInt(code.slice(2), 16));
+
+    if (code.startsWith("#")) return String.fromCodePoint(Number.parseInt(code.slice(1), 10));
+
+    return named[code.toLowerCase()] ?? match;
+  });
+}
+
+const stripHtml = (html: string) =>
+  decodeEntities(
+    html
+      .replaceAll(/<(script|style|svg|template|noscript)\b[\s\S]*?<\/\1>/gi, " ")
+      .replaceAll(/<!--[\s\S]*?-->/g, "")
+      .replaceAll(/<\/(?:p|div|li|h[1-6]|section|article|tr|ul|ol|dt|dd)>|<br\s*\/?>/gi, " ")
+      .replaceAll(/<[^>]+>/g, ""),
+  )
+    .replaceAll(/\s+/g, " ")
+    .trim();

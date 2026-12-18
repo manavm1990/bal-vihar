@@ -11,6 +11,11 @@ interface AlgoliaRecord {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
+export const parseHighlightedText = (value: string): HighlightPart[] =>
+  value
+    .split(/⟦([^⟧]*)⟧/)
+    .flatMap((text, index) => (text === "" ? [] : [{ text, isMatch: index % 2 === 1 }]));
+
 const readHighlight = (result: unknown, attribute: string) => {
   const field = isRecord(result) ? result[attribute] : null;
   const value = isRecord(field) ? field["value"] : null;
@@ -58,8 +63,3 @@ export async function searchAlgolia(query: string, limit: number): Promise<Searc
     return [];
   }
 }
-
-export const parseHighlightedText = (value: string): HighlightPart[] =>
-  value
-    .split(/⟦([^⟧]*)⟧/)
-    .flatMap((text, index) => (text === "" ? [] : [{ text, isMatch: index % 2 === 1 }]));

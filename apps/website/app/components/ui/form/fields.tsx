@@ -83,22 +83,6 @@ interface TextAreaFieldProps extends Omit<ComponentProps<"textarea">, "id"> {
 }
 
 /**
- * FieldError — Error text under a control (`field`, default; link it with `aria-describedby`) or a whole form (`form`, announced as an alert).
- *
- * @example
- * <FieldError id="email-error">Enter a valid email address.</FieldError>
- */
-export function FieldError({ className, variant, ...props }: FieldErrorProps) {
-  return (
-    <p
-      role={variant === "form" ? "alert" : undefined}
-      className={cn(fieldErrorVariants({ variant }), className)}
-      {...props}
-    />
-  );
-}
-
-/**
  * Labelled checkbox for React Hook Form's `register`. Pass `value` for multi-select arrays.
  *
  * @example
@@ -128,6 +112,22 @@ export function Checkbox({ error, id, label, registration, value }: CheckboxProp
       </div>
       {error && <FieldError id={`${id}-error`}>{error}</FieldError>}
     </div>
+  );
+}
+
+/**
+ * FieldError — Error text under a control (`field`, default; link it with `aria-describedby`) or a whole form (`form`, announced as an alert).
+ *
+ * @example
+ * <FieldError id="email-error">Enter a valid email address.</FieldError>
+ */
+export function FieldError({ className, variant, ...props }: FieldErrorProps) {
+  return (
+    <p
+      role={variant === "form" ? "alert" : undefined}
+      className={cn(fieldErrorVariants({ variant }), className)}
+      {...props}
+    />
   );
 }
 
@@ -398,6 +398,17 @@ function FieldLayout({ id, label, required, error, className, children }: FieldL
   );
 }
 
+const getControlAriaProps = ({
+  id,
+  error,
+  required,
+}: Pick<FieldLayoutProps, "id" | "error" | "required">) =>
+  ({
+    "aria-invalid": error ? true : undefined,
+    "aria-required": required ? true : undefined,
+    "aria-describedby": error ? `${id}-error` : undefined,
+  }) as const;
+
 function SelectItem({ option }: { option: SelectOption }) {
   return (
     <SelectPrimitive.Item
@@ -411,14 +422,3 @@ function SelectItem({ option }: { option: SelectOption }) {
     </SelectPrimitive.Item>
   );
 }
-
-const getControlAriaProps = ({
-  id,
-  error,
-  required,
-}: Pick<FieldLayoutProps, "id" | "error" | "required">) =>
-  ({
-    "aria-invalid": error ? true : undefined,
-    "aria-required": required ? true : undefined,
-    "aria-describedby": error ? `${id}-error` : undefined,
-  }) as const;

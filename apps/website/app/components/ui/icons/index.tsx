@@ -1,12 +1,12 @@
-export { default as ThreeBarsIcon } from "./3-bars";
 export { default as BuildingOfficeIcon } from "./building-office";
 export { default as CalendarIcon } from "./calendar";
 export { default as CheckIcon } from "./check";
 export { default as ChevronDownIcon } from "./chevron-down";
+export { default as CloseIcon } from "./close";
 export { default as EnvelopeIcon } from "./envelope";
 export { default as ExternalIcon } from "./external";
 export { default as MinusIcon } from "./minus";
 export { default as PhoneIcon } from "./phone";
 export { default as PlusIcon } from "./plus";
 export { default as SchoolIcon } from "./school";
-export { default as CloseIcon } from "./x";
+export { default as ThreeBarsIcon } from "./three-bars";

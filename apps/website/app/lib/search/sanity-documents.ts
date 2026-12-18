@@ -34,20 +34,6 @@ interface SanitySearchSource {
 
 const clean = (value: string | null | undefined) => stegaClean(value ?? "");
 
-const describeAlbum = ({
-  schoolYear,
-  photoCount,
-}: {
-  schoolYear: string | null;
-  photoCount: number | null;
-}) =>
-  [
-    schoolYear ? `School year ${schoolYear}` : null,
-    `${photoCount ?? 0} ${photoCount === 1 ? "photo" : "photos"}`,
-  ]
-    .filter(Boolean)
-    .join(" · ");
-
 const createAlbumDocument = (album: SearchAlbum): SearchDocument => ({
   id: `album:${album._id}`,
   title: clean(album.title),
@@ -132,3 +118,17 @@ export function createSanitySearchDocuments({
     ...getPolicies(policies ?? null).sections.flatMap(createPolicyDocuments),
   ];
 }
+
+const describeAlbum = ({
+  schoolYear,
+  photoCount,
+}: {
+  schoolYear: string | null;
+  photoCount: number | null;
+}) =>
+  [
+    schoolYear ? `School year ${schoolYear}` : null,
+    `${photoCount ?? 0} ${photoCount === 1 ? "photo" : "photos"}`,
+  ]
+    .filter(Boolean)
+    .join(" · ");

@@ -42,13 +42,6 @@ interface Group {
 
 const PARENTS_LOUNGE_NOTE = "Pick-up is from the Parents’ lounge.";
 
-const slot = (time: string, kind: SlotKind, title: string, spot?: Spot): Slot => ({
-  time,
-  kind,
-  title,
-  spot,
-});
-
 const classroom = (number: RoomNumber): Spot => ({
   room: `room-${number}`,
   where: `Room #${number}`,
@@ -67,6 +60,13 @@ const lowerDay = (
   slot("11:45 a.m.", "practice", order[1], practiceSpot),
   slot("12:20 p.m.", "end", "Dismissal"),
 ];
+
+const slot = (time: string, kind: SlotKind, title: string, spot?: Spot): Slot => ({
+  time,
+  kind,
+  title,
+  spot,
+});
 
 const upperDay = (
   assembly: Spot,

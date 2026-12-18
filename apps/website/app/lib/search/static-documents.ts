@@ -163,42 +163,6 @@ const PAGE_ENTRIES = [
   },
 ] as const;
 
-const createEntryDocument = ({ href, title, section, text }: PageEntry): SearchDocument => ({
-  id: `page:${href}`,
-  title,
-  section,
-  href,
-  text,
-  boost: PAGE_BOOST,
-});
-
-const createResourceDocument = ({
-  href,
-  title,
-  description,
-}: {
-  href: string;
-  title: string;
-  description: string;
-}): SearchDocument => ({
-  id: `resource:${href}`,
-  title,
-  section: "About Us › Official Documents",
-  href,
-  text: description,
-});
-
-const stripMarkdown = (value: string) =>
-  value
-    .replaceAll(/!\[[^\]]*\]\([^)]*\)/g, " ")
-    .replaceAll(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-    .replaceAll(/^\s{0,3}(?:[-*+]|\d+\.)\s+/gm, "")
-    .replaceAll(/^>\s?/gm, "")
-    .replaceAll(/^\s*[-=|:\s]{3,}$/gm, " ")
-    .replaceAll(/[*_`|]/g, "")
-    .replaceAll(/\s+/g, " ")
-    .trim();
-
 function createContentDocuments({
   page,
   href,
@@ -234,6 +198,31 @@ function createContentDocuments({
   });
 }
 
+const createEntryDocument = ({ href, title, section, text }: PageEntry): SearchDocument => ({
+  id: `page:${href}`,
+  title,
+  section,
+  href,
+  text,
+  boost: PAGE_BOOST,
+});
+
+const createResourceDocument = ({
+  href,
+  title,
+  description,
+}: {
+  href: string;
+  title: string;
+  description: string;
+}): SearchDocument => ({
+  id: `resource:${href}`,
+  title,
+  section: "About Us › Official Documents",
+  href,
+  text: description,
+});
+
 function splitSections(content: string) {
   const sections: { heading: string | null; lines: string[] }[] = [{ heading: null, lines: [] }];
 
@@ -246,6 +235,17 @@ function splitSections(content: string) {
 
   return sections;
 }
+
+const stripMarkdown = (value: string) =>
+  value
+    .replaceAll(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replaceAll(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replaceAll(/^\s{0,3}(?:[-*+]|\d+\.)\s+/gm, "")
+    .replaceAll(/^>\s?/gm, "")
+    .replaceAll(/^\s*[-=|:\s]{3,}$/gm, " ")
+    .replaceAll(/[*_`|]/g, "")
+    .replaceAll(/\s+/g, " ")
+    .trim();
 
 export const staticSearchDocuments = [
   ...CONTENT_PAGES.flatMap(createContentDocuments),
