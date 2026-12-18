@@ -2,7 +2,7 @@ import { HelpCircleIcon } from "@sanity/icons/HelpCircle";
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { linkAnnotation } from "../objects/link-annotation";
 
-const faqAnswer = () => [
+const createFaqAnswer = () => [
   defineArrayMember({
     type: "block",
     styles: [{ title: "Normal", value: "normal" }],
@@ -52,7 +52,7 @@ export const faqs = defineType({
             defineField({
               name: "answer",
               type: "array",
-              of: faqAnswer(),
+              of: createFaqAnswer(),
               validation: (rule) => rule.required().min(1),
             }),
           ],

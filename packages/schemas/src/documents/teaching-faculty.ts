@@ -2,16 +2,16 @@ import { UserIcon } from "@sanity/icons/User";
 import { UsersIcon } from "@sanity/icons/Users";
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { describeCount } from "../describe-count";
-import { contactFields } from "../objects/contact-fields";
+import { createContactFields } from "../objects/contact-fields";
 import { getCurrentSchoolYear, SCHOOL_YEARS } from "../school-years";
 
-const facultyContact = () =>
+const createFacultyContact = () =>
   defineArrayMember({
     name: "facultyContact",
     title: "Person",
     type: "object",
     icon: UserIcon,
-    fields: contactFields(),
+    fields: createContactFields(),
     preview: { select: { title: "name", subtitle: "email" } },
   });
 
@@ -53,13 +53,13 @@ export const teachingFaculty = defineType({
               name: "coordinators",
               title: "Coordinators",
               type: "array",
-              of: [facultyContact()],
+              of: [createFacultyContact()],
             }),
             defineField({
               name: "team",
               title: "Team",
               type: "array",
-              of: [facultyContact()],
+              of: [createFacultyContact()],
             }),
             defineField({
               name: "assistants",
@@ -72,7 +72,11 @@ export const teachingFaculty = defineType({
             select: { title: "name", coordinators: "coordinators" },
             prepare: ({ title, coordinators }) => ({
               title: title || "Untitled program",
-              subtitle: describeCount(coordinators, "coordinator", "coordinators"),
+              subtitle: describeCount({
+                items: coordinators,
+                singular: "coordinator",
+                plural: "coordinators",
+              }),
             }),
           },
         }),

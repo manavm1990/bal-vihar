@@ -1,7 +1,7 @@
 import { UserIcon } from "@sanity/icons/User";
 import { UsersIcon } from "@sanity/icons/Users";
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { personFields } from "../objects/person-fields";
+import { createPersonFields } from "../objects/person-fields";
 
 export const volunteersList = defineType({
   name: "volunteersList",
@@ -53,7 +53,7 @@ export const volunteersList = defineType({
                   title: "Volunteer",
                   type: "object",
                   icon: UserIcon,
-                  fields: personFields(),
+                  fields: createPersonFields(),
                   preview: {
                     select: { title: "name", subtitle: "email", media: "photo" },
                   },

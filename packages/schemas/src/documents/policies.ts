@@ -3,7 +3,7 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 import { describeUnevenRows } from "../field-rules";
 import { createLinkRules, linkAnnotation } from "../objects/link-annotation";
 
-const policyBody = () => [
+const createPolicyBody = () => [
   defineArrayMember({
     type: "block",
     styles: [
@@ -140,7 +140,7 @@ export const policies = defineType({
               name: "intro",
               title: "Text before the items (optional)",
               type: "array",
-              of: policyBody(),
+              of: createPolicyBody(),
             }),
             defineField({
               name: "items",
@@ -164,7 +164,7 @@ export const policies = defineType({
                       name: "body",
                       title: "Policy text",
                       type: "array",
-                      of: policyBody(),
+                      of: createPolicyBody(),
                       validation: (rule) => rule.required().min(1),
                     }),
                   ],

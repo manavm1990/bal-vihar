@@ -8,7 +8,7 @@ import {
   defineType,
 } from "sanity";
 import { describeRepeatedDates, isAdminView } from "../field-rules";
-import { personFields } from "../objects/person-fields";
+import { createPersonFields } from "../objects/person-fields";
 import { getToday } from "../school-years";
 
 const GROUP_OPTIONS = [
@@ -127,7 +127,7 @@ export const classPage = defineType({
           title: "Teacher",
           type: "object",
           icon: UserIcon,
-          fields: personFields(),
+          fields: createPersonFields(),
           preview: { select: { title: "name", subtitle: "email", media: "photo" } },
         }),
       ],

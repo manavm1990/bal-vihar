@@ -1,6 +1,6 @@
 import { defineField } from "sanity";
 
-export const contactFields = () => [
+export const createContactFields = () => [
   defineField({
     name: "name",
     title: "Name",

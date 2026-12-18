@@ -1,8 +1,8 @@
 import { defineField } from "sanity";
-import { contactFields } from "./contact-fields";
+import { createContactFields } from "./contact-fields";
 
-export const personFields = () => [
-  ...contactFields(),
+export const createPersonFields = () => [
+  ...createContactFields(),
   defineField({
     name: "photo",
     title: "Headshot (optional)",

@@ -3,10 +3,18 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 
 const DATE_NOTE = "Leave blank until confirmed. The page then says “To be announced”.";
 
-const cell = (name: string, title: string) =>
+const createCell = (name: string, title: string) =>
   defineField({ name, title, type: "string", validation: (rule) => rule.required() });
 
-const dateField = (name: string, title: string, example: string) =>
+const createDateField = ({
+  name,
+  title,
+  example,
+}: {
+  name: string;
+  title: string;
+  example: string;
+}) =>
   defineField({
     name,
     title,
@@ -14,7 +22,7 @@ const dateField = (name: string, title: string, example: string) =>
     description: `For example “${example}”. ${DATE_NOTE}`,
   });
 
-const hoursFields = () => [
+const createHoursFields = () => [
   defineField({
     name: "teens",
     title: "Teens (11–15)",
@@ -59,13 +67,25 @@ export const impactAward = defineType({
         "Update these every year. Each one is optional, and any you leave blank show as “To be announced”.",
       options: { collapsible: false },
       fields: [
-        dateField("trackingStart", "Tracking starts", "April 1"),
-        dateField("trackingEnd", "Tracking ends", "March 31"),
-        dateField("intent", "Tell us you plan to apply by", "September 30"),
-        dateField("touchpointOne", "Touchpoint meeting 1", "Late September"),
-        dateField("touchpointTwo", "Touchpoint meeting 2", "Early March"),
-        dateField("apply", "Applications due", "April 6"),
-        dateField("awards", "Awards presented", "May/June"),
+        createDateField({ name: "trackingStart", title: "Tracking starts", example: "April 1" }),
+        createDateField({ name: "trackingEnd", title: "Tracking ends", example: "March 31" }),
+        createDateField({
+          name: "intent",
+          title: "Tell us you plan to apply by",
+          example: "September 30",
+        }),
+        createDateField({
+          name: "touchpointOne",
+          title: "Touchpoint meeting 1",
+          example: "Late September",
+        }),
+        createDateField({
+          name: "touchpointTwo",
+          title: "Touchpoint meeting 2",
+          example: "Early March",
+        }),
+        createDateField({ name: "apply", title: "Applications due", example: "April 6" }),
+        createDateField({ name: "awards", title: "Awards presented", example: "May/June" }),
       ],
     }),
     defineField({
@@ -111,9 +131,19 @@ export const impactAward = defineType({
       description: "Check these each year before the award opens.",
       options: { collapsible: false },
       fields: [
-        defineField({ name: "bronze", title: "Bronze", type: "object", fields: hoursFields() }),
-        defineField({ name: "silver", title: "Silver", type: "object", fields: hoursFields() }),
-        defineField({ name: "gold", title: "Gold", type: "object", fields: hoursFields() }),
+        defineField({
+          name: "bronze",
+          title: "Bronze",
+          type: "object",
+          fields: createHoursFields(),
+        }),
+        defineField({
+          name: "silver",
+          title: "Silver",
+          type: "object",
+          fields: createHoursFields(),
+        }),
+        defineField({ name: "gold", title: "Gold", type: "object", fields: createHoursFields() }),
       ],
     }),
     defineField({
@@ -127,12 +157,12 @@ export const impactAward = defineType({
           title: "Activity",
           type: "object",
           fields: [
-            cell("activity", "Activity"),
-            cell("classesY4", "Classes to lead (Y4)"),
-            cell("classesY5", "Classes to lead (Y5)"),
-            cell("prepHours", "Prep hours per class taught"),
-            cell("presentingHours", "Presenting hours per class"),
-            cell("attendedHours", "Hours per class attended without teaching"),
+            createCell("activity", "Activity"),
+            createCell("classesY4", "Classes to lead (Y4)"),
+            createCell("classesY5", "Classes to lead (Y5)"),
+            createCell("prepHours", "Prep hours per class taught"),
+            createCell("presentingHours", "Presenting hours per class"),
+            createCell("attendedHours", "Hours per class attended without teaching"),
           ],
           preview: { select: { title: "activity" } },
         }),
@@ -157,10 +187,10 @@ export const impactAward = defineType({
           title: "Project",
           type: "object",
           fields: [
-            cell("project", "Project"),
-            cell("participating", "Hours for participating"),
-            cell("onTheTeam", "Hours on the team"),
-            cell("leading", "Hours for leading the project"),
+            createCell("project", "Project"),
+            createCell("participating", "Hours for participating"),
+            createCell("onTheTeam", "Hours on the team"),
+            createCell("leading", "Hours for leading the project"),
           ],
           preview: { select: { title: "project" } },
         }),

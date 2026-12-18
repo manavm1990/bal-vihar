@@ -53,7 +53,11 @@ export const volunteerRoster = defineType({
             select: { title: "name", volunteers: "volunteers" },
             prepare: ({ title, volunteers }) => ({
               title: title || "Untitled",
-              subtitle: describeCount(volunteers, "volunteer", "volunteers"),
+              subtitle: describeCount({
+                items: volunteers,
+                singular: "volunteer",
+                plural: "volunteers",
+              }),
             }),
           },
         }),
