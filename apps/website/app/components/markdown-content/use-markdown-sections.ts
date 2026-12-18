@@ -23,7 +23,15 @@ export const cleanInlineText = (text: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
-function collectRun(lines: string[], start: number, isInRun: (line: string) => boolean) {
+function collectRun({
+  lines,
+  start,
+  isInRun,
+}: {
+  lines: string[];
+  start: number;
+  isInRun: (line: string) => boolean;
+}) {
   const run: string[] = [];
 
   for (const line of lines.slice(start)) {
@@ -99,7 +107,7 @@ function parseMarkdown(content: string): MarkdownBlock[] {
     }
 
     if (isQuoteLine(line)) {
-      const run = collectRun(lines, index, isQuoteLine);
+      const run = collectRun({ lines, start: index, isInRun: isQuoteLine });
       index += run.length;
       blocks.push({
         kind: "quote",
@@ -109,7 +117,7 @@ function parseMarkdown(content: string): MarkdownBlock[] {
     }
 
     if (isTableLine(line)) {
-      const run = collectRun(lines, index, isTableLine);
+      const run = collectRun({ lines, start: index, isInRun: isTableLine });
       index += run.length;
       const table = parseTable(run);
       if (table) blocks.push(table);
@@ -117,7 +125,7 @@ function parseMarkdown(content: string): MarkdownBlock[] {
     }
 
     if (isOrderedListLine(line)) {
-      const run = collectRun(lines, index, isOrderedListLine);
+      const run = collectRun({ lines, start: index, isInRun: isOrderedListLine });
       index += run.length;
       blocks.push({
         kind: "ordered-list",
@@ -128,7 +136,7 @@ function parseMarkdown(content: string): MarkdownBlock[] {
     }
 
     if (isListLine(line)) {
-      const run = collectRun(lines, index, isListLine);
+      const run = collectRun({ lines, start: index, isInRun: isListLine });
       index += run.length;
       blocks.push({
         kind: "list",
@@ -137,7 +145,7 @@ function parseMarkdown(content: string): MarkdownBlock[] {
       continue;
     }
 
-    const run = collectRun(lines, index, (current) => !isBlockBreak(current));
+    const run = collectRun({ lines, start: index, isInRun: (current) => !isBlockBreak(current) });
     index += run.length;
     const paragraph = cleanInlineText(run.join(" "));
     if (paragraph) blocks.push({ kind: "paragraph", text: paragraph });

@@ -42,45 +42,64 @@ interface Group {
 
 const PARENTS_LOUNGE_NOTE = "Pick-up is from the Parents’ lounge.";
 
-const classroom = (number: RoomNumber): Spot => ({
+const createClassroomSpot = (number: RoomNumber): Spot => ({
   room: `room-${number}`,
   where: `Room #${number}`,
 });
 
-const lowerDay = (
-  classSpot: Spot,
-  practiceSpot: Spot,
-  order: readonly [string, string],
-): Slot[] => [
-  slot("10:00 a.m.", "class", "Arathi", classSpot),
-  slot("10:05 a.m.", "class", "Class instruction", classSpot),
-  slot("10:55 a.m.", "pause", "Break"),
-  slot("11:05 a.m.", "pause", "Transition to yoga / bhajan"),
-  slot("11:15 a.m.", "practice", order[0], practiceSpot),
-  slot("11:45 a.m.", "practice", order[1], practiceSpot),
-  slot("12:20 p.m.", "end", "Dismissal"),
+const createLowerDaySlots = ({
+  classSpot,
+  practiceSpot,
+  order,
+}: {
+  classSpot: Spot;
+  practiceSpot: Spot;
+  order: readonly [string, string];
+}): Slot[] => [
+  createSlot({ time: "10:00 a.m.", kind: "class", title: "Arathi", spot: classSpot }),
+  createSlot({ time: "10:05 a.m.", kind: "class", title: "Class instruction", spot: classSpot }),
+  createSlot({ time: "10:55 a.m.", kind: "pause", title: "Break" }),
+  createSlot({ time: "11:05 a.m.", kind: "pause", title: "Transition to yoga / bhajan" }),
+  createSlot({ time: "11:15 a.m.", kind: "practice", title: order[0], spot: practiceSpot }),
+  createSlot({ time: "11:45 a.m.", kind: "practice", title: order[1], spot: practiceSpot }),
+  createSlot({ time: "12:20 p.m.", kind: "end", title: "Dismissal" }),
 ];
 
-const slot = (time: string, kind: SlotKind, title: string, spot?: Spot): Slot => ({
+const createSlot = ({
+  time,
+  kind,
+  title,
+  spot,
+}: {
+  time: string;
+  kind: SlotKind;
+  title: string;
+  spot?: Spot;
+}): Slot => ({
   time,
   kind,
   title,
   spot,
 });
 
-const upperDay = (
-  assembly: Spot,
-  first: readonly [string, Spot],
-  second: readonly [string, Spot],
-  classSpot: Spot,
-): Slot[] => [
-  slot("10:00 a.m.", "class", "Assembly", assembly),
-  slot("10:05 a.m.", "practice", first[0], first[1]),
-  slot("10:35 a.m.", "practice", second[0], second[1]),
-  slot("11:05 a.m.", "pause", "Transition to class"),
-  slot("11:10 a.m.", "pause", "Break"),
-  slot("11:20 a.m.", "class", "Class instruction", classSpot),
-  slot("12:30 p.m.", "end", "Dismissal"),
+const createUpperDaySlots = ({
+  assembly,
+  first,
+  second,
+  classSpot,
+}: {
+  assembly: Spot;
+  first: readonly [string, Spot];
+  second: readonly [string, Spot];
+  classSpot: Spot;
+}): Slot[] => [
+  createSlot({ time: "10:00 a.m.", kind: "class", title: "Assembly", spot: assembly }),
+  createSlot({ time: "10:05 a.m.", kind: "practice", title: first[0], spot: first[1] }),
+  createSlot({ time: "10:35 a.m.", kind: "practice", title: second[0], spot: second[1] }),
+  createSlot({ time: "11:05 a.m.", kind: "pause", title: "Transition to class" }),
+  createSlot({ time: "11:10 a.m.", kind: "pause", title: "Break" }),
+  createSlot({ time: "11:20 a.m.", kind: "class", title: "Class instruction", spot: classSpot }),
+  createSlot({ time: "12:30 p.m.", kind: "end", title: "Dismissal" }),
 ];
 
 const HALL_1: Spot = { room: "hall-1", where: "Hall Area 1" };
@@ -92,10 +111,11 @@ const DEFAULT_GROUP: Group = {
   key: "K",
   label: "K",
   note: PARENTS_LOUNGE_NOTE,
-  slots: lowerDay(classroom(5), { room: "room-6", where: "Stage Right, Room #6" }, [
-    "Bhajan",
-    "Yoga",
-  ]),
+  slots: createLowerDaySlots({
+    classSpot: createClassroomSpot(5),
+    practiceSpot: { room: "room-6", where: "Stage Right, Room #6" },
+    order: ["Bhajan", "Yoga"],
+  }),
 };
 
 const GROUPS: readonly Group[] = [
@@ -104,43 +124,69 @@ const GROUPS: readonly Group[] = [
     key: "1",
     label: "1",
     note: PARENTS_LOUNGE_NOTE,
-    slots: lowerDay(classroom(10), { room: "room-9", where: "Stage Left, Room #9" }, [
-      "Yoga",
-      "Bhajan",
-    ]),
+    slots: createLowerDaySlots({
+      classSpot: createClassroomSpot(10),
+      practiceSpot: { room: "room-9", where: "Stage Left, Room #9" },
+      order: ["Yoga", "Bhajan"],
+    }),
   },
   {
     key: "2",
     label: "2",
-    slots: lowerDay(classroom(11), { room: "room-8", where: "Stage Area Center, Room #8" }, [
-      "Bhajan",
-      "Yoga",
-    ]),
+    slots: createLowerDaySlots({
+      classSpot: createClassroomSpot(11),
+      practiceSpot: { room: "room-8", where: "Stage Area Center, Room #8" },
+      order: ["Bhajan", "Yoga"],
+    }),
   },
   {
     key: "3",
     label: "3",
-    slots: lowerDay(classroom(4), HALL_1, ["Yoga", "Bhajan"]),
+    slots: createLowerDaySlots({
+      classSpot: createClassroomSpot(4),
+      practiceSpot: HALL_1,
+      order: ["Yoga", "Bhajan"],
+    }),
   },
   {
     key: "4",
     label: "4",
-    slots: upperDay(STAGE, ["Bhajan", STAGE], ["Yoga", STAGE], classroom(10)),
+    slots: createUpperDaySlots({
+      assembly: STAGE,
+      first: ["Bhajan", STAGE],
+      second: ["Yoga", STAGE],
+      classSpot: createClassroomSpot(10),
+    }),
   },
   {
     key: "5",
     label: "5",
-    slots: upperDay(HALL_1, ["Yoga", HALL_1], ["Bhajan", classroom(3)], classroom(3)),
+    slots: createUpperDaySlots({
+      assembly: HALL_1,
+      first: ["Yoga", HALL_1],
+      second: ["Bhajan", createClassroomSpot(3)],
+      classSpot: createClassroomSpot(3),
+    }),
   },
   {
     key: "6",
     label: "6",
-    slots: upperDay(HALL_2, ["Yoga", HALL_2], ["Bhajan", classroom(2)], classroom(2)),
+    slots: createUpperDaySlots({
+      assembly: HALL_2,
+      first: ["Yoga", HALL_2],
+      second: ["Bhajan", createClassroomSpot(2)],
+      classSpot: createClassroomSpot(2),
+    }),
   },
   {
     key: "7",
     label: "7",
-    slots: upperDay(STAGE_LEFT, ["Bhajan", STAGE_LEFT], ["Yoga", STAGE_LEFT], classroom(11)),
+    slots: createUpperDaySlots({
+      assembly: STAGE_LEFT,
+      first: ["Bhajan", STAGE_LEFT],
+      second: ["Yoga", STAGE_LEFT],
+      classSpot: createClassroomSpot(11),
+    }),
   },
 ];
 

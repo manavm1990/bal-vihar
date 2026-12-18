@@ -39,7 +39,7 @@ const LINK_PREVIEW_SIZE = { width: 1200, height: 630 };
 function createAlbum(album: AlbumResult): PhotoAlbum {
   const photos = (album.photos ?? [])
     .filter((photo) => photo.asset)
-    .map((photo, index) => createAlbumPhoto(album, photo, index));
+    .map((photo, index) => createAlbumPhoto({ album, photo, index }));
 
   return {
     ...album,
@@ -55,15 +55,23 @@ export function createAlbumMetadata(album: PhotoAlbum | null): Metadata {
 
   const year = album.schoolYear ? ` (school year ${album.schoolYear})` : "";
 
-  return createMetadata(
-    `${album.title} | ${BASE_TITLE}`,
-    `Photos from ${album.title} at ${BASE_TITLE}${year}.`,
-    album.path,
-    cover,
-  );
+  return createMetadata({
+    title: `${album.title} | ${BASE_TITLE}`,
+    description: `Photos from ${album.title} at ${BASE_TITLE}${year}.`,
+    path: album.path,
+    photo: cover,
+  });
 }
 
-function createAlbumPhoto(album: AlbumResult, photo: RawPhoto, index: number): AlbumPhoto {
+function createAlbumPhoto({
+  album,
+  photo,
+  index,
+}: {
+  album: AlbumResult;
+  photo: RawPhoto;
+  index: number;
+}): AlbumPhoto {
   const path = getPhotoPath(album.slug, photo._key);
 
   return {
@@ -82,7 +90,17 @@ const createAlbumSummary = (album: SummaryResult): PhotoAlbumSummary => ({
   path: getAlbumPath(album.slug),
 });
 
-const createMetadata = (title: string, description: string, path: string, photo: AlbumPhoto) =>
+const createMetadata = ({
+  title,
+  description,
+  path,
+  photo,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  photo: AlbumPhoto;
+}) =>
   ({
     title,
     description,
@@ -101,12 +119,13 @@ export function createPhotoMetadata(album: PhotoAlbum | null, index: number): Me
   const photo = album?.photos[index];
   if (!album || !photo) return {};
 
-  return createMetadata(
-    `${album.title}, photo ${index + 1} | ${BASE_TITLE}`,
-    photo.caption?.trim() || `Photo ${index + 1} of ${album.photos.length} from ${album.title}.`,
-    photo.path,
+  return createMetadata({
+    title: `${album.title}, photo ${index + 1} | ${BASE_TITLE}`,
+    description:
+      photo.caption?.trim() || `Photo ${index + 1} of ${album.photos.length} from ${album.title}.`,
+    path: photo.path,
     photo,
-  );
+  });
 }
 
 const createPhotoWhatsAppShareUrl = ({ schoolYear, title }: AlbumResult, path: string) =>

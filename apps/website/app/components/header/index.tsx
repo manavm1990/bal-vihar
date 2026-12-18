@@ -149,7 +149,10 @@ async function getNotice() {
     now,
   });
 
-  if (homeNotice?.noticeText && !isNoticeExpired(homeNotice, chicagoToday(now), now))
+  if (
+    homeNotice?.noticeText &&
+    !isNoticeExpired({ home: homeNotice, today: chicagoToday(now), now })
+  )
     return {
       text: homeNotice.noticeText,
       href: homeNotice.noticeHref,
@@ -167,7 +170,7 @@ async function getNotice() {
   return { text: FALLBACK_NOTICE_TEXT } as const;
 }
 
-const isNoticeExpired = (home: HomeNotice, today: string, now: Date) =>
+const isNoticeExpired = ({ home, today, now }: { home: HomeNotice; today: string; now: Date }) =>
   home.noticeUntil
     ? home.noticeUntil < today
     : now.getTime() > new Date(home.noticeUpdatedAt).getTime() + NOTICE_DEFAULT_MS;
