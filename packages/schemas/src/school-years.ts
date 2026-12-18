@@ -10,15 +10,15 @@ export function getSchoolYear(date: string) {
   return formatSchoolYear(getStartYear(date));
 }
 
-export const getToday = () =>
-  new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
-
 function getStartYear(date: string) {
   const year = Number(date.slice(0, 4));
   const month = Number(date.slice(5, 7));
 
   return month >= august ? year : year - 1;
 }
+
+export const getToday = () =>
+  new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
 
 export const SCHOOL_YEARS = [
   formatSchoolYear(getStartYear(getToday()) + 1),

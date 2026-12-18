@@ -3,6 +3,9 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 
 const DATE_NOTE = "Leave blank until confirmed. The page then says “To be announced”.";
 
+const cell = (name: string, title: string) =>
+  defineField({ name, title, type: "string", validation: (rule) => rule.required() });
+
 const dateField = (name: string, title: string, example: string) =>
   defineField({
     name,
@@ -27,9 +30,6 @@ const hoursFields = () => [
     validation: (rule) => rule.required(),
   }),
 ];
-
-const cell = (name: string, title: string) =>
-  defineField({ name, title, type: "string", validation: (rule) => rule.required() });
 
 export const impactAward = defineType({
   name: "impactAward",

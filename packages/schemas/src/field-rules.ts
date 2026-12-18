@@ -55,6 +55,9 @@ export const isAdministrator = (user: User) =>
 
 export const isAdminView = (user: User) => isAdministrator(user) && getViewAs() === null;
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null;
+
 export function parseSitePath(href: unknown) {
   if (typeof href !== "string") return null;
   if (href.startsWith("/")) return href;
@@ -63,6 +66,3 @@ export function parseSitePath(href: unknown) {
   const { hash, hostname, pathname, search } = new URL(href);
   return SITE_HOSTS.includes(hostname) ? `${pathname}${search}${hash}` : null;
 }
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null;

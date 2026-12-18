@@ -6,6 +6,24 @@ import { RESERVED_SLUGS } from "../route-config";
 const LINK_SCHEMES = ["http", "https", "mailto", "tel"];
 const PUBLIC_FOLDERS = ["documents"];
 
+async function checkSitePage(href: string | undefined, context: ValidationContext) {
+  const path = parseSitePath(href);
+  if (!path) return true;
+  if (!href?.startsWith("/"))
+    return `Use ${path} instead of the full address, so the link also works in Preview.`;
+
+  const segment = getFirstSegment(path);
+  if (segment === "" || isKnownRoute(segment)) return true;
+
+  const pages = await context
+    .getClient({ apiVersion })
+    .fetch<number>(`count(*[_type == "page" && slug.current == $slug])`, { slug: segment });
+
+  return pages > 0
+    ? true
+    : `Nothing on this site lives at /${segment}. Check the spelling, or copy the address from the page itself.`;
+}
+
 export const createLinkRules = (rule: UrlRule) => [
   rule.uri({ allowRelative: true, scheme: LINK_SCHEMES }),
   rule.custom((href) => describeMissingSlash(href) ?? true),
@@ -26,24 +44,6 @@ export const linkAnnotation = defineArrayMember({
     }),
   ],
 });
-
-async function checkSitePage(href: string | undefined, context: ValidationContext) {
-  const path = parseSitePath(href);
-  if (!path) return true;
-  if (!href?.startsWith("/"))
-    return `Use ${path} instead of the full address, so the link also works in Preview.`;
-
-  const segment = getFirstSegment(path);
-  if (segment === "" || isKnownRoute(segment)) return true;
-
-  const pages = await context
-    .getClient({ apiVersion })
-    .fetch<number>(`count(*[_type == "page" && slug.current == $slug])`, { slug: segment });
-
-  return pages > 0
-    ? true
-    : `Nothing on this site lives at /${segment}. Check the spelling, or copy the address from the page itself.`;
-}
 
 const isKnownRoute = (segment: string) =>
   PUBLIC_FOLDERS.includes(segment) || RESERVED_SLUGS.some((route) => route === segment);

@@ -45,11 +45,6 @@ const INSTRUCTIONS = {
   { effect: readonly [string, string]; headings: string }
 >;
 
-const getKind = (value: unknown) => IMPORT_KINDS.find((kind) => kind.value === value);
-
-const hasSchoolYear = (document?: Record<string, unknown>) =>
-  document?.["kind"] === "classTeachers" || document?.["kind"] === "volunteerRoster";
-
 const createInstructionLine = (label: string, text: string) =>
   createElement("div", null, createElement("strong", null, `${label} `), text);
 
@@ -80,6 +75,11 @@ const createUploadInstructions = ({
     createInstructionLine("Column headings.", headings),
     createElement("br"),
   );
+
+const getKind = (value: unknown) => IMPORT_KINDS.find((kind) => kind.value === value);
+
+const hasSchoolYear = (document?: Record<string, unknown>) =>
+  document?.["kind"] === "classTeachers" || document?.["kind"] === "volunteerRoster";
 
 export const spreadsheetImport = defineType({
   name: "spreadsheetImport",
