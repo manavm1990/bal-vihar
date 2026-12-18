@@ -41,6 +41,7 @@ export const singletonIds = {
   volunteersList: "volunteersList",
 } as const;
 
+// Object.keys widens to string[]; these are exactly the keys of singletonIds.
 export const singletonTypes = Object.keys(singletonIds) as (keyof typeof singletonIds)[];
 
 export const schemaTypes = [
